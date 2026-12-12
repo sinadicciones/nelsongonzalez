@@ -10,6 +10,9 @@ export type PublishedFact = { value: string; label: string; source: string; chec
 /** Video público de YouTube. Se carga solo al hacer clic (youtube-nocookie). */
 export type ProjectVideo = { id: string; title: string; channel: string };
 
+/** Perfil social oficial del proyecto. `followers` reportado por Nelson en `reportedAt`. */
+export type ProjectSocial = { network: "Facebook" | "Instagram" | "TikTok" | "YouTube" | "LinkedIn"; handle: string; url: string; followers: number; reportedAt: string };
+
 /** Pieza audiovisual producida por Nelson, alojada en el sitio. */
 export type ProjectReel = {
   file: string;
@@ -55,6 +58,7 @@ export type Project = {
   urlNote?: string;
   videos?: ProjectVideo[];
   reels?: ProjectReel[];
+  socials?: ProjectSocial[];
   seo: { title: string; description: string };
 };
 
@@ -152,6 +156,11 @@ export const projects: Project[] = [
     ],
     learnings: null,
     screenshot: "/projects/sinadicciones.webp",
+    socials: [
+      { network: "Facebook", handle: "SinAdiccionescl", url: "https://www.facebook.com/people/SinAdiccionescl/61585407995202/", followers: 167000, reportedAt: CHECKED },
+      { network: "Instagram", handle: "@sinadicciones_org", url: "https://www.instagram.com/sinadicciones_org/", followers: 45000, reportedAt: CHECKED },
+      { network: "TikTok", handle: "@sinadicciones.org", url: "https://www.tiktok.com/@sinadicciones.org", followers: 23000, reportedAt: CHECKED },
+    ],
     reels: [
       { file: "sinadicciones-dos-lobos", title: "Los dos lobos", description: "Relato visual vertical de 60 segundos con imágenes generadas con IA, pensado para redes sociales.", format: "vertical", width: 576, height: 1024, duration: 60, aiGenerated: true },
     ],

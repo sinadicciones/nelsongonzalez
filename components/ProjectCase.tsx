@@ -142,6 +142,29 @@ export function ProjectCase({ p }: { p: Project }) {
         </section>
       )}
 
+      {p.socials && p.socials.length > 0 && (
+        <section className="border-t hairline py-24 md:py-32" aria-labelledby="socials-title">
+          <div className="container-x">
+            <p className="eyebrow"><span className="text-lime">Comunidad en redes</span></p>
+            <h2 id="socials-title" className="mt-6 max-w-3xl font-display text-[clamp(2rem,4vw,3.5rem)] leading-tight">
+              ≈ {Math.round(p.socials.reduce((a, x) => a + x.followers, 0) / 1000)}K seguidores en {p.socials.length} redes.
+            </h2>
+            <ul className="mt-12 grid gap-px bg-paper/10 sm:grid-cols-2 lg:grid-cols-3">
+              {p.socials.map((x) => (
+                <li key={x.network}>
+                  <a href={x.url} target="_blank" rel="noopener" className="group block bg-ink p-8 transition-colors hover:bg-coal" data-event="social_profile_click">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-mute">{x.network}</p>
+                    <p className="mt-6 font-display text-5xl tracking-tight text-lime">{Math.round(x.followers / 1000)}K</p>
+                    <p className="mt-3 text-sm text-paper/80">seguidores · <span className="group-hover:text-lime">{x.handle} ↗</span></p>
+                    <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.14em] text-mute">Reportada por Nelson · {x.reportedAt}</p>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {p.reels && p.reels.length > 0 && (
         <section className="border-t hairline py-24 md:py-32" aria-labelledby="reels-title">
           <div className="container-x grid gap-12 md:grid-cols-12">

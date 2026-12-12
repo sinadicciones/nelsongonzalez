@@ -46,6 +46,7 @@ export const projectSchema = (p: Project) => ({
   url: p.url,
   description: p.summary,
   founder: { "@id": personId },
+  ...(p.socials?.length ? { sameAs: p.socials.map((x) => x.url) } : {}),
   ...(p.slug === "avizora" ? { applicationCategory: "BusinessApplication", operatingSystem: "Web" } : {}),
   ...(p.slug === "analizatext" || p.slug === "borrame" ? { applicationCategory: "LifestyleApplication", operatingSystem: "Web" } : {}),
 });
