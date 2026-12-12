@@ -10,6 +10,19 @@ export type PublishedFact = { value: string; label: string; source: string; chec
 /** Video público de YouTube. Se carga solo al hacer clic (youtube-nocookie). */
 export type ProjectVideo = { id: string; title: string; channel: string };
 
+/** Pieza audiovisual producida por Nelson, alojada en el sitio. */
+export type ProjectReel = {
+  file: string;
+  title: string;
+  description: string;
+  format: "vertical" | "cuadrado";
+  width: number;
+  height: number;
+  duration: number;
+  /** Solo cuando la pieza se generó con IA de imagen/video. */
+  aiGenerated?: boolean;
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -41,6 +54,7 @@ export type Project = {
   /** Nota visible sobre la URL (p. ej. sitio no activo). */
   urlNote?: string;
   videos?: ProjectVideo[];
+  reels?: ProjectReel[];
   seo: { title: string; description: string };
 };
 
@@ -138,6 +152,9 @@ export const projects: Project[] = [
     ],
     learnings: null,
     screenshot: "/projects/sinadicciones.webp",
+    reels: [
+      { file: "sinadicciones-dos-lobos", title: "Los dos lobos", description: "Relato visual vertical de 60 segundos con imágenes generadas con IA, pensado para redes sociales.", format: "vertical", width: 576, height: 1024, duration: 60, aiGenerated: true },
+    ],
     seo: {
       title: "SinAdicciones.org: growth marketing e impacto social",
       description:
@@ -183,6 +200,9 @@ export const projects: Project[] = [
     learnings:
       "Migrar a una plataforma propia reduce la dependencia de proveedores externos, pero no implica costo operativo cero: mover la plataforma también traslada responsabilidades.",
     screenshot: "/projects/basededatoschile.webp",
+    reels: [
+      { file: "basededatoschile-desafio-50000", title: "Desafío $50.000", description: "¿Qué negocio crearías con $50.000 e inteligencia artificial? Una base de datos, cinco ideas de negocio y cómo validarlas.", format: "vertical", width: 720, height: 1280, duration: 60 },
+    ],
     seo: {
       title: "BaseDeDatosChile.cl: ecommerce B2B y resultados comerciales",
       description:
@@ -250,6 +270,10 @@ export const projects: Project[] = [
     publishedFacts: [],
     learnings: "Es una herramienta de comunicación y autoconocimiento. No es un diagnóstico psicológico ni reemplaza una terapia.",
     screenshot: "/projects/analizatext.webp",
+    reels: [
+      { file: "analizatext-ex", title: "Ex: «¿solo jaja?»", description: "Presentación de Lino, el personaje de marca, y de lo que mide en un chat: quién escribe primero, tiempos de respuesta y cambios de tono.", format: "cuadrado", width: 720, height: 720, duration: 36 },
+      { file: "analizatext-quien-quiere-mas", title: "¿Quién quiere más a quién?", description: "Formato vertical para TikTok: el problema, el personaje y los pasos para subir un chat.", format: "vertical", width: 540, height: 960, duration: 30 },
+    ],
     seo: {
       title: "Analizatext.com: IA aplicada a la comunicación",
       description: "Analizatext.com, plataforma de análisis de conversaciones con IA creada por Nelson González Rodríguez.",
@@ -286,6 +310,9 @@ export const projects: Project[] = [
     publishedFacts: [],
     learnings: "Bórrame gestiona solicitudes; no puede garantizar la eliminación efectiva ni plazos legales, que dependen de cada tercero.",
     screenshot: "/projects/borrame.webp",
+    reels: [
+      { file: "borrame-molestia", title: "¿Tú les diste tu número?", description: "Un día de llamadas de spam convertido en el problema que resuelve Bórrame: solicitudes legales a bancos, telcos, AFP y más, en un solo pago.", format: "cuadrado", width: 720, height: 720, duration: 40 },
+    ],
     seo: {
       title: "Bórrame (borra-me.com): privacidad digital centrada en el usuario",
       description: "Bórrame, plataforma para gestionar solicitudes de eliminación de datos personales, creada por Nelson González Rodríguez.",

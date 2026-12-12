@@ -7,6 +7,7 @@ import { WordReveal } from "./WordReveal";
 import { Reveal } from "./Reveal";
 import { Evolution } from "./Evolution";
 import { YouTubeLite } from "./YouTubeLite";
+import { ReelPlayer } from "./ReelPlayer";
 
 const P = "Pendiente de confirmar";
 
@@ -137,6 +138,29 @@ export function ProjectCase({ p }: { p: Project }) {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+      )}
+
+      {p.reels && p.reels.length > 0 && (
+        <section className="border-t hairline py-24 md:py-32" aria-labelledby="reels-title">
+          <div className="container-x grid gap-12 md:grid-cols-12">
+            <div className="md:col-span-5">
+              <div className="md:sticky md:top-32">
+                <p className="eyebrow"><span className="text-lime">Contenido audiovisual</span> · producido por Nelson</p>
+                <h2 id="reels-title" className="mt-6 font-display text-[clamp(2rem,4vw,3.5rem)] leading-tight">
+                  Guion, edición y mensaje: el producto contado en segundos.
+                </h2>
+                <p className="mt-4 text-mute">Piezas para redes sociales creadas para {p.name}. Se descargan solo al reproducirlas.</p>
+              </div>
+            </div>
+            <div className={`grid items-start gap-10 md:col-span-7 ${p.reels.length > 1 ? "sm:grid-cols-2" : ""}`}>
+              {p.reels.map((r) => (
+                <div key={r.file} className={p.reels!.length === 1 && r.format === "vertical" ? "mx-auto w-full max-w-sm" : ""}>
+                  <ReelPlayer r={r} project={p.slug} />
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       )}
