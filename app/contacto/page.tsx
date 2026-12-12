@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/content/site";
 import { PageHero } from "@/components/PageHero";
 import { Magnetic } from "@/components/Magnetic";
@@ -20,11 +21,9 @@ export default function Contacto() {
             <p className="eyebrow text-lime">Agendar una conversación</p>
             <p className="mt-6 font-display text-3xl leading-tight">30 minutos para conocer tu desafío.</p>
             <div className="mt-10">
-              {site.bookingUrl ? (
-                <Magnetic><a href={site.bookingUrl} className="btn-primary" data-event="interview_started" target="_blank" rel="noopener">Elegir horario →</a></Magnetic>
-              ) : (
-                <p className="font-mono text-xs leading-relaxed text-mute">El agendamiento en línea se activa en la Fase 4 (calendario + confirmación automática).</p>
-              )}
+              <Magnetic><Link href="/entrevista" className="btn-primary" data-event="interview_cta_click">Solicitar entrevista →</Link></Magnetic>
+              {site.bookingUrl && <a href={site.bookingUrl} className="btn-ghost mt-4 inline-flex" data-event="booking_calendar_click" target="_blank" rel="noopener">Elegir horario directo ↗</a>}
+              <p className="mt-6 font-mono text-xs leading-relaxed text-mute">Dos pasos, confirmación automática y aviso inmediato a Nelson.</p>
             </div>
           </div>
           <div className="bg-ink p-8 md:p-12">

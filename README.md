@@ -3,7 +3,7 @@
 Portafolio ejecutivo de **Nelson González Rodríguez**: marketing digital, growth, data e IA.
 Este no es un currículum. Es una campaña de marketing.
 
-**Dominio objetivo:** nelsongonzalez.online · **Estado:** Fase 2 (Marketing X-Ray y Laboratorio)
+**Dominio objetivo:** nelsongonzalez.online · **Estado:** Fase 4 (Automatización · en prueba)
 
 ## Stack
 
@@ -102,3 +102,30 @@ En construcción (`noindex`): `/lab`, `/insights`.
 3. A/B con medición, GA4 y dashboard · 4. Resend, suscripciones, flujos y agendamiento · 5. Asistente IA con base de conocimiento · 6. Insights (CMS editorial) · 7. Validación.
 
 > **Nota sobre avizora.cl:** el sitio es una SPA que entrega el mismo HTML (solo el JSON-LD de Organization) en todas las URLs. Si eso no se resuelve con prerender o SSR, es probable que debilite su SEO escalable, y conviene revisarlo.
+
+
+## Funcionalidades de la Fase 4 · Automatización
+
+Estado: **en prueba**. El código está integrado; se declara operativo solo después de probarlo con envíos reales en producción.
+
+- `/lab/automatizacion` (indexable): suscripción real con doble opt-in, simulador de 6 días (sin envíos), tabla de flujos y reglas.
+- `/entrevista` (noindex): solicitud en dos pasos. Si se inicia, no se termina y se autorizó, envía un único recordatorio a las 24 h («¿Dejaste un candidato en tu carrito?»).
+- `/confirmar`, `/baja` (noindex): confirmación y baja con botón (POST), para que los escáneres de enlaces no actúen por la persona.
+- Cada correo incluye «Detrás de este email»: trigger, condición, segmentación, tecnología, objetivo, skills y variante.
+
+| Flujo | Disparador | Cuándo | Se detiene si |
+|---|---|---|---|
+| 000 Confirmación | Formulario de suscripción | Inmediato | — |
+| 001 Bienvenida (A/B de asunto) | Confirmación | Inmediato | Baja |
+| 002 Contenido por interés | Bienvenida | +2 días | Baja o entrevista |
+| 004 Caso relevante | Bienvenida | +5 días | Baja o entrevista |
+| 003 Carrito abandonado | Entrevista iniciada sin terminar (con permiso) | +24 h | Entrevista completada o baja |
+| 005 Solicitud recibida + aviso a Nelson | Entrevista completada | Inmediato | — |
+
+Reglas: máximo 1 correo de marketing cada 20 h · List-Unsubscribe de un clic (RFC 8058) · rebotes y reclamos (webhook firmado de Resend) dan de baja · honeypot + rate limit con hash de IP.
+
+**Arquitectura:** `lib/server/*` (Neon, Resend por REST, flujos), `lib/email/templates.ts` (plantillas puras compartidas con el simulador), `content/automation.ts` (intereses y flujos). Las tablas se crean solas (`create table if not exists`) en la primera llamada.
+
+**Rutas API:** `POST /api/subscribe`, `POST /api/subscribe/confirm`, `POST /api/unsubscribe`, `POST /api/booking/start`, `POST /api/booking/complete`, `GET /api/cron/flows` (Bearer CRON_SECRET; Vercel Cron diario en `vercel.json`), `POST /api/webhooks/resend`, `GET /api/health` (solo booleanos).
+
+En el plan Hobby de Vercel el cron corre una vez al día; además, cada interacción procesa pasos vencidos. Por eso un correo «+24 h» puede llegar hasta un día más tarde.

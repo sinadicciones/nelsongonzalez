@@ -1,0 +1,99 @@
+import "server-only";
+import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
+import { env } from "./env";
+
+let _sql: NeonQueryFunction<false, false> | null = null;
+let _schema: Promise<void> | null = null;
+
+export function db() {
+  if (!env.databaseUrl) throw new Error("DATABASE_URL no configurada");
+  _sql ??= neon(env.databaseUrl);
+  return _sql;
+}
+
+const SCHEMA = [
+  `create table if not exists subscribers (
+    id bigserial primary key,
+    email text not null unique,
+    name text,
+    interests text[] not null default '{}',
+    status text not null default 'pending',
+    confirm_hash text,
+    confirm_sent_at timestamptz,
+    unsub_token text not null,
+    consent_text text not null,
+    consent_at timestamptz not null default now(),
+    confirmed_at timestamptz,
+    unsubscribed_at timestamptz,
+    last_marketing_at timestamptz,
+    source text,
+    variant text,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now()
+  )`,
+  `create table if not exists flow_runs (
+    id bigserial primary key,
+    email text not null,
+    flow text not null,
+    ref text not null default '',
+    status text not null default 'scheduled',
+    scheduled_for timestamptz not null,
+    sent_at timestamptz,
+    resend_id text,
+    attempts int not null default 0,
+    last_error text,
+    created_at timestamptz not null default now(),
+    unique (email, flow, ref)
+  )`,
+  `create index if not exists flow_runs_due on flow_runs (scheduled_for) where status = 'scheduled'`,
+  `create table if not exists bookings (
+    id bigserial primary key,
+    token text not null unique,
+    email text not null,
+    name text not null,
+    company text,
+    role text,
+    preferred text,
+    message text,
+    status text not null default 'started',
+    reminder_consent boolean not null default false,
+    created_at timestamptz not null default now(),
+    completed_at timestamptz
+  )`,
+  `create table if not exists email_log (
+    id bigserial primary key,
+    email text not null,
+    flow text not null,
+    subject text,
+    variant text,
+    resend_id text,
+    status text not null,
+    created_at timestamptz not null default now()
+  )`,
+  `create table if not exists email_events (
+    id bigserial primary key,
+    svix_id text unique,
+    type text not null,
+    resend_id text,
+    email text,
+    created_at timestamptz not null default now()
+  )`,
+  `create table if not exists rate_events (
+    id bigserial primary key,
+    key text not null,
+    created_at timestamptz not null default now()
+  )`,
+  `create index if not exists rate_events_key on rate_events (key, created_at)`,
+];
+
+/** Crea las tablas si no existen (idempotente, una vez por instancia). */
+export function ensureSchema() {
+  _schema ??= (async () => {
+    const sql = db();
+    for (const q of SCHEMA) await sql.query(q);
+  })().catch((e) => {
+    _schema = null;
+    throw e;
+  });
+  return _schema;
+}

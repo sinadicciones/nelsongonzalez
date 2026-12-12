@@ -20,12 +20,12 @@ export default function Lab() {
   const url = `${site.url}/lab`;
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", "@id": url, url, name: "Laboratorio de marketing", inLanguage: "es-CL", author: { "@id": personId }, about: ["Growth Marketing", "Funnel de conversión", "Sales Intelligence", "Lead Scoring", "SEO", "GEO"] }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", "@id": url, url, name: "Laboratorio de marketing", inLanguage: "es-CL", author: { "@id": personId }, about: ["Growth Marketing", "Funnel de conversión", "Sales Intelligence", "Lead Scoring", "SEO", "GEO", "Marketing automation"] }} />
       <PageHero
         crumbs={[{ name: "Laboratorio", path: "/lab" }]}
         kicker="Laboratorio de marketing"
         title="El marketing como sistema."
-        intro="Adquisición, captación, automatización y conversión no son departamentos: son piezas de una misma máquina. Aquí puedes tocarlas. Cada módulo dice si es real, una demostración o algo planificado."
+        intro="Adquisición, captación, automatización y conversión no son departamentos: son piezas de una misma máquina. Aquí puedes tocarlas. Cada módulo dice si es real, está en prueba, es una demostración o algo planificado."
       />
 
       <section id="ecosistema" className="scroll-mt-24 border-t hairline py-24 md:py-32">
@@ -39,7 +39,7 @@ export default function Lab() {
 
       <section className="border-t hairline py-24 md:py-32">
         <div className="container-x">
-          <SectionHead n="02" kicker="Módulos" title="Lo que puedes probar hoy." intro="Real: funciona hoy en este sitio o en un proyecto publicado. Demo: interactiva, con datos ficticios. Planificado: llega en una fase siguiente." />
+          <SectionHead n="02" kicker="Módulos" title="Lo que puedes probar hoy." intro="Real: funciona hoy en este sitio o en un proyecto publicado. En prueba: construido e integrado, pendiente de validarse con envíos reales. Demo: interactiva, con datos ficticios. Planificado: llega en una fase siguiente." />
           <ul className="mt-16 grid gap-px bg-paper/10 sm:grid-cols-2 lg:grid-cols-3">
             {labModules.map((m, i) => (
               <Reveal as="li" key={m.id} delay={(i % 3) * 0.05} className="bg-ink">

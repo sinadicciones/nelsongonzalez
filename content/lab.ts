@@ -3,7 +3,8 @@
  * el laboratorio separa siempre las demostraciones de los resultados reales.
  */
 
-export type LabStatus = "Real" | "Demo" | "Planificado";
+/** «En prueba»: construido e integrado, pendiente de validarse con envíos reales en producción. */
+export type LabStatus = "Real" | "En prueba" | "Demo" | "Planificado";
 
 /* ───────── Mapa del ecosistema ───────── */
 
@@ -37,17 +38,17 @@ export const ecosystem: EcoNode[] = [
   { id: "senales", stage: "adquisicion", label: "Señales B2B", what: "Detectar acontecimientos públicos que abren una conversación comercial.", applied: [{ label: "Avizora", href: "/proyectos/avizora" }], here: { status: "Demo", note: "Pruébalo en «De una señal a una oportunidad»." }, links: ["scoring", "segmentacion"] },
   // Captación
   { id: "landing", stage: "captacion", label: "Landing y CRO", what: "Páginas con un objetivo, una propuesta y un CTA, mejoradas con experimentos.", applied: [{ label: "PlanSobrio", href: "/proyectos/plansobrio" }, { label: "Este sitio · EXP-001", href: "/#exp-001" }], here: { status: "Real", note: "EXP-001 asigna variantes hoy; la medición llega en la Fase 3." }, links: ["registro", "formularios"] },
-  { id: "registro", stage: "captacion", label: "Registro y suscripción", what: "Convertir visitas anónimas en una relación: cuenta gratis, newsletter o reto.", applied: [{ label: "SinAdicciones", href: "/proyectos/sinadicciones" }, { label: "TuCumpleañosFeliz", href: "/proyectos/tucumpleanosfeliz" }, { label: "PlanSobrio", href: "/proyectos/plansobrio" }], here: { status: "Planificado", note: "Suscripciones con consentimiento en la Fase 4." }, links: ["email", "segmentacion"] },
-  { id: "formularios", stage: "captacion", label: "Formularios", what: "Capturar el contexto mínimo para responder bien, sin fricción.", applied: [], here: { status: "Planificado", note: "Formulario de contacto en la Fase 4." }, links: ["scoring", "email"] },
+  { id: "registro", stage: "captacion", label: "Registro y suscripción", what: "Convertir visitas anónimas en una relación: cuenta gratis, newsletter o reto.", applied: [{ label: "SinAdicciones", href: "/proyectos/sinadicciones" }, { label: "TuCumpleañosFeliz", href: "/proyectos/tucumpleanosfeliz" }, { label: "PlanSobrio", href: "/proyectos/plansobrio" }], here: { status: "En prueba", note: "Suscripción con doble opt-in en /lab/automatizacion." }, links: ["email", "segmentacion"] },
+  { id: "formularios", stage: "captacion", label: "Formularios", what: "Capturar el contexto mínimo para responder bien, sin fricción.", applied: [], here: { status: "En prueba", note: "Solicitud de entrevista en dos pasos, con recuperación si no se termina." }, links: ["scoring", "email"] },
   // Automatización
   { id: "segmentacion", stage: "automatizacion", label: "Segmentación", what: "Agrupar por necesidad, no solo por datos demográficos.", applied: [{ label: "Avizora", href: "/proyectos/avizora" }, { label: "BaseDeDatosChile", href: "/proyectos/basededatoschile" }], here: { status: "Demo", note: "La demo de Avizora reinterpreta una señal según lo que vendes." }, links: ["email", "ventas"] },
   { id: "scoring", stage: "automatizacion", label: "Lead scoring", what: "Priorizar a quién llamar hoy combinando señales.", applied: [{ label: "Avizora", href: "/proyectos/avizora" }], here: { status: "Demo", note: "Modelo ilustrativo en el caso Avizora." }, links: ["ventas", "agenda"] },
-  { id: "email", stage: "automatizacion", label: "Email y flujos", what: "Secuencias que responden a lo que hace cada persona, no solo a aperturas.", applied: [{ label: "SinAdicciones · suscriptores", href: "/proyectos/sinadicciones" }], here: { status: "Planificado", note: "Resend, flujos y simulador en la Fase 4." }, links: ["ventas", "ecommerce", "agenda"] },
+  { id: "email", stage: "automatizacion", label: "Email y flujos", what: "Secuencias que responden a lo que hace cada persona, no solo a aperturas.", applied: [{ label: "SinAdicciones · suscriptores", href: "/proyectos/sinadicciones" }, { label: "Este sitio · flujos", href: "/lab/automatizacion" }], here: { status: "En prueba", note: "Flujos reales con Resend y un simulador en /lab/automatizacion." }, links: ["ventas", "ecommerce", "agenda"] },
   // Conversión
   { id: "ecommerce", stage: "conversion", label: "Ecommerce", what: "Venta en línea con pago inmediato y entrega automática.", applied: [{ label: "BaseDeDatosChile", href: "/proyectos/basededatoschile" }], here: { status: "Planificado", note: "Este sitio no vende." }, links: [] },
   { id: "saas", stage: "conversion", label: "SaaS por suscripción", what: "Plan gratis para probar y planes pagados para crecer.", applied: [{ label: "Avizora", href: "/proyectos/avizora" }], here: { status: "Planificado", note: "Este sitio no vende." }, links: [] },
   { id: "ventas", stage: "conversion", label: "Venta consultiva", what: "Conversación comercial preparada con contexto y una razón para llamar.", applied: [{ label: "Avizora", href: "/proyectos/avizora" }, { label: "TuCumpleañosFeliz", href: "/proyectos/tucumpleanosfeliz" }], here: { status: "Demo", note: "Ángulos de contacto en «De una señal a una oportunidad»." }, links: [] },
-  { id: "agenda", stage: "conversion", label: "Agendamiento", what: "Que «me interesa» se convierta en una reunión sin ida y vuelta de correos.", applied: [{ label: "Contacto", href: "/contacto" }], here: { status: "Planificado", note: "Calendario y confirmación automática en la Fase 4." }, links: [] },
+  { id: "agenda", stage: "conversion", label: "Agendamiento", what: "Que «me interesa» se convierta en una reunión sin ida y vuelta de correos.", applied: [{ label: "Solicitar entrevista", href: "/entrevista" }], here: { status: "En prueba", note: "Solicitud con confirmación automática y aviso inmediato; calendario externo pendiente." }, links: [] },
 ];
 
 /* ───────── Módulos del laboratorio ───────── */
@@ -63,8 +64,9 @@ export const labModules: { id: string; label: string; what: string; status: LabS
   { id: "product", label: "Product Development", what: "Nueve proyectos construidos de la idea al mercado.", status: "Real", href: "/proyectos", cta: "Ver proyectos" },
   { id: "ia", label: "IA aplicada", what: "Productos construidos con IA a una fracción del costo anterior.", status: "Real", href: "/proyectos/analizatext", cta: "Ver Analizatext" },
   { id: "analitica", label: "Analítica", what: "Eventos ya instrumentados; dashboard con consentimiento.", status: "Planificado", phase: "Fase 3" },
-  { id: "automatizacion", label: "Automatización", what: "Flujos por comportamiento, con simulador para verlos sin esperar días.", status: "Planificado", phase: "Fase 4" },
-  { id: "email", label: "Email Marketing", what: "Suscripciones con consentimiento y envíos con Resend.", status: "Planificado", phase: "Fase 4" },
+  { id: "automatizacion", label: "Automatización", what: "Flujos por comportamiento, con simulador para verlos sin esperar días.", status: "Demo", href: "/lab/automatizacion", cta: "Simular 6 días" },
+  { id: "email", label: "Email Marketing", what: "Suscripción real con doble opt-in y envíos con Resend.", status: "En prueba", phase: "Fase 4", href: "/lab/automatizacion#suscribirse", cta: "Suscribirme" },
+  { id: "carrito", label: "Carrito abandonado", what: "Inicia una solicitud de entrevista, no la termines y mira qué pasa.", status: "En prueba", phase: "Fase 4", href: "/entrevista", cta: "Probar" },
 ];
 
 /* ───────── De una señal a una oportunidad (todo ficticio) ───────── */
