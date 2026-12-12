@@ -1,0 +1,271 @@
+/**
+ * Marketing X-Ray · el brief detrás de cada página.
+ * Es el documento que un equipo de marketing escribiría antes de diseñarla.
+ * Lo técnico (título, canonical, H1/H2, JSON-LD) NO se escribe aquí:
+ * el panel lo lee en vivo del HTML real para que nunca se desactualice.
+ */
+import { getProject, type Project } from "./projects";
+
+export type Funnel = "Atracción" | "Consideración" | "Conversión" | "Retención" | "Marca";
+
+export type PageBrief = {
+  code: string;
+  page: string;
+  objective: string;
+  audience: string[];
+  insight: string;
+  message: string;
+  searchIntent: string;
+  entities: string[];
+  /** Esqueleto de la estrategia: cada capa responde a una pregunta del visitante. */
+  layers: { layer: string; question: string; answer: string }[];
+  cta: string;
+  kpi: string;
+  funnel: Funnel;
+  tools: string[];
+  skills: string[];
+  status: "Implementado" | "Parcial" | "Planificado";
+};
+
+const CORE_TOOLS = ["Next.js · SSG", "React", "Tailwind CSS", "Motion", "JSON-LD", "Vercel"];
+
+const briefs: Record<string, PageBrief> = {
+  "/": {
+    code: "BRIEF-HOME",
+    page: "Inicio",
+    objective: "Que una persona de selección entienda en segundos quién es Nelson, qué rol busca y por qué vale una entrevista.",
+    audience: ["Reclutadores", "Headhunters", "Gerencias comerciales y de marketing"],
+    insight: "Un CV cuenta lo que alguien dice que sabe hacer. Un reclutador necesita evidencia y diferenciación en menos de un minuto.",
+    message: "No leas lo que sé hacer: experiméntalo. El sitio es en sí mismo una campaña funcionando.",
+    searchIntent: "Navegacional · «Nelson González Rodríguez» y variantes de marca personal",
+    entities: ["Nelson González Rodríguez", "Marketing digital", "Growth", "Avizora", "SinAdicciones"],
+    layers: [
+      { layer: "Captar", question: "¿Quién es?", answer: "Hero con propuesta de valor, retrato real y disponibilidad visible." },
+      { layer: "Diferenciar", question: "¿Por qué él?", answer: "Manifiesto, escena real y el propio sitio como prueba (X-Ray y A/B)." },
+      { layer: "Probar", question: "¿Qué ha logrado?", answer: "Métricas con ficha de evidencia y proyectos con URL propia." },
+      { layer: "Profundizar", question: "¿Cómo trabaja?", answer: "IA aplicada, trayectoria y liderazgo enlazados a sus páginas." },
+      { layer: "Convertir", question: "¿Y ahora qué?", answer: "Cierre «¿Hacemos match?» con un único CTA." },
+    ],
+    cta: "Conversemos → /contacto",
+    kpi: "Clics al CTA principal y profundidad de scroll",
+    funnel: "Atracción",
+    tools: [...CORE_TOOLS, "localStorage (A/B)", "dataLayer"],
+    skills: ["Marca personal", "Copywriting", "CRO", "UX/UI", "Dirección creativa"],
+    status: "Parcial",
+  },
+  "/proyectos": {
+    code: "BRIEF-PROJECTS",
+    page: "Proyectos",
+    objective: "Demostrar que Nelson construye negocios digitales completos, no solo campañas.",
+    audience: ["Reclutadores", "Gerencias", "Socios potenciales"],
+    insight: "La credibilidad de un marketer crece cuando ha tenido que vender su propio producto.",
+    message: "Nueve proyectos, un patrón: detectar una necesidad, construir el producto y conseguir la demanda.",
+    searchIntent: "Informacional · «proyectos de Nelson González», nombres de cada proyecto",
+    entities: ["Avizora", "SinAdicciones", "BaseDeDatosChile", "Analizatext", "Bórrame", "PlanSobrio"],
+    layers: [
+      { layer: "Ordenar", question: "¿Qué ha construido?", answer: "Índice con insignias primero y estado real de cada proyecto." },
+      { layer: "Probar", question: "¿Es real?", answer: "Cada ficha con dominio, estado, rol y capturas reales." },
+      { layer: "Profundizar", question: "¿Cómo lo hizo?", answer: "Un caso de estudio indexable por proyecto." },
+    ],
+    cta: "Abrir un caso de estudio",
+    kpi: "Vistas de proyecto por sesión",
+    funnel: "Consideración",
+    tools: [...CORE_TOOLS, "CollectionPage (schema)"],
+    skills: ["Product Development", "Storytelling", "Arquitectura de información", "SEO"],
+    status: "Implementado",
+  },
+  "/trayectoria": {
+    code: "BRIEF-TIMELINE",
+    page: "Trayectoria",
+    objective: "Mostrar una carrera coherente: cada etapa suma una capacidad que hoy se combina.",
+    audience: ["Reclutadores", "Headhunters"],
+    insight: "Una trayectoria no lineal se lee como dispersión si nadie explica el hilo conductor.",
+    message: "Del inbound marketing antes de la IA a productos construidos con IA: la misma obsesión por la demanda.",
+    searchIntent: "Informacional · experiencia y carrera de Nelson González",
+    entities: ["Nelson González Rodríguez", "INACAP", "Inbound marketing", "TuCumpleañosFeliz"],
+    layers: [
+      { layer: "Contexto", question: "¿De dónde viene?", answer: "Capítulos cronológicos con un aprendizaje por etapa." },
+      { layer: "Hilo", question: "¿Qué conecta todo?", answer: "Cada capítulo enlaza a los proyectos que lo prueban." },
+    ],
+    cta: "Ver proyectos de cada etapa",
+    kpi: "Clics a proyectos desde la línea de tiempo",
+    funnel: "Consideración",
+    tools: [...CORE_TOOLS],
+    skills: ["Storytelling", "Marca personal"],
+    status: "Implementado",
+  },
+  "/sobre-mi": {
+    code: "BRIEF-ABOUT",
+    page: "Sobre mí",
+    objective: "Responder las preguntas que haría un reclutador y que una IA pueda citarlas textualmente.",
+    audience: ["Reclutadores", "Buscadores con IA (ChatGPT, Perplexity, Google)"],
+    insight: "Las IA responden con frases autocontenidas y verificables; las preguntas frecuentes son su formato natural.",
+    message: "Quién es Nelson, qué resultados reporta y qué busca, dicho con precisión y con fuentes.",
+    searchIntent: "Informacional · «quién es Nelson González Rodríguez»",
+    entities: ["Nelson González Rodríguez", "Marketing digital", "Chile"],
+    layers: [
+      { layer: "Responder", question: "¿Qué necesito saber?", answer: "Preguntas frecuentes con respuestas citables." },
+      { layer: "Probar", question: "¿Con qué evidencia?", answer: "Las 13 métricas con su estado de verificación." },
+      { layer: "Humanizar", question: "¿Quién es la persona?", answer: "Historia personal: reinventarse también es una competencia." },
+    ],
+    cta: "Conversemos → /contacto",
+    kpi: "Aperturas de fichas de evidencia",
+    funnel: "Consideración",
+    tools: [...CORE_TOOLS, "FAQPage (schema)", "ProfilePage (schema)"],
+    skills: ["GEO", "SEO", "Copywriting", "Transparencia de datos"],
+    status: "Implementado",
+  },
+  "/skills": {
+    code: "BRIEF-SKILLS",
+    page: "Skills",
+    objective: "Separar competencias de herramientas y mostrar dónde se aplicó cada una.",
+    audience: ["Reclutadores", "Equipos técnicos"],
+    insight: "Una lista de logos no dice nada; una habilidad conectada a un proyecto sí.",
+    message: "Competencias por área, con herramientas como medio y proyectos como prueba.",
+    searchIntent: "Informacional · habilidades de marketing digital, growth, IA",
+    entities: ["Growth Marketing", "SEO", "Automatización", "IA aplicada"],
+    layers: [
+      { layer: "Agrupar", question: "¿En qué es fuerte?", answer: "Áreas de competencia." },
+      { layer: "Conectar", question: "¿Dónde lo usó?", answer: "Herramientas filtrables por área y nivel autoevaluado." },
+    ],
+    cta: "Explorar por área",
+    kpi: "Interacciones con el explorador",
+    funnel: "Consideración",
+    tools: [...CORE_TOOLS, "simple-icons"],
+    skills: ["Arquitectura de información", "UX/UI"],
+    status: "Implementado",
+  },
+  "/liderazgo": {
+    code: "BRIEF-LEAD",
+    page: "Liderazgo",
+    objective: "Demostrar capacidad de liderar personas para un rol de jefatura o subgerencia.",
+    audience: ["Gerencias", "Recursos humanos"],
+    insight: "En un cargo de dirección se contrata criterio y forma de liderar, no solo ejecución.",
+    message: "Liderar personas, no solamente proyectos, y un plan concreto para los primeros 90 días.",
+    searchIntent: "Informacional · liderazgo en marketing digital",
+    entities: ["Liderazgo", "Gestión de equipos", "Plan de 90 días"],
+    layers: [
+      { layer: "Principios", question: "¿Cómo lidera?", answer: "Pilares de liderazgo y tamaño de los equipos liderados." },
+      { layer: "Plan", question: "¿Qué haría en mi empresa?", answer: "Plan de 90 días: entender, potenciar y ejecutar." },
+    ],
+    cta: "Agendar una conversación",
+    kpi: "Clics al CTA tras el plan de 90 días",
+    funnel: "Conversión",
+    tools: [...CORE_TOOLS],
+    skills: ["Liderazgo", "Gestión de equipos", "Planificación estratégica"],
+    status: "Implementado",
+  },
+  "/contacto": {
+    code: "BRIEF-CONTACT",
+    page: "Contacto",
+    objective: "Convertir el interés en una conversación con la menor fricción posible.",
+    audience: ["Reclutadores", "Headhunters", "Gerencias"],
+    insight: "Cada paso extra entre «me interesa» y «hablemos» pierde candidatos… y empresas.",
+    message: "30 minutos para conocer tu desafío.",
+    searchIntent: "Transaccional · contactar a Nelson González",
+    entities: ["Nelson González Rodríguez", "LinkedIn"],
+    layers: [
+      { layer: "Elegir", question: "¿Cómo lo contacto?", answer: "Agendar, escribir o LinkedIn: tres caminos claros." },
+      { layer: "Calificar", question: "¿Calzo con lo que busca?", answer: "Roles objetivo visibles." },
+    ],
+    cta: "Escribir por LinkedIn / agendar",
+    kpi: "Clics de contacto por visita",
+    funnel: "Conversión",
+    tools: [...CORE_TOOLS, "Agendamiento (Fase 4)"],
+    skills: ["CRO", "UX writing"],
+    status: "Parcial",
+  },
+  "/lab": {
+    code: "BRIEF-LAB",
+    page: "Laboratorio",
+    objective: "Dejar que el visitante pruebe cómo piensa Nelson, en vez de leerlo.",
+    audience: ["Reclutadores", "Gerencias", "Marketers"],
+    insight: "Una demostración interactiva se recuerda más que una lista de logros.",
+    message: "El marketing como sistema: cada pieza se puede tocar y medir.",
+    searchIntent: "Informacional · laboratorio de marketing, ecosistema de marketing digital",
+    entities: ["Growth Marketing", "Funnel", "Automatización", "Lead Scoring", "Avizora"],
+    layers: [
+      { layer: "Mapear", question: "¿Cómo encaja todo?", answer: "Mapa del ecosistema: adquisición, captación, automatización y conversión." },
+      { layer: "Experimentar", question: "¿Puedo probarlo?", answer: "Módulos interactivos con demostraciones etiquetadas." },
+      { layer: "Separar", question: "¿Qué es real?", answer: "Cada módulo declara si es demostración, real o planificado." },
+    ],
+    cta: "Probar «De una señal a una oportunidad»",
+    kpi: "Módulos explorados por sesión",
+    funnel: "Consideración",
+    tools: [...CORE_TOOLS, "SVG animado"],
+    skills: ["Growth Marketing", "Pensamiento sistémico", "UX/UI"],
+    status: "Parcial",
+  },
+  "/lab/inteligencia-comercial": {
+    code: "BRIEF-LAB-SIGNAL",
+    page: "De una señal a una oportunidad",
+    objective: "Mostrar la lógica de Avizora: un acontecimiento público convertido en una hipótesis comercial.",
+    audience: ["Gerencias comerciales", "Equipos de ventas B2B"],
+    insight: "Los equipos de venta no necesitan más datos, necesitan saber por qué llamar hoy.",
+    message: "Cada señal es una razón para conversar, si sabes leerla.",
+    searchIntent: "Informacional · inteligencia comercial, señales de compra B2B",
+    entities: ["Inteligencia comercial", "Señales de compra", "Prospección B2B", "Avizora"],
+    layers: [
+      { layer: "Elegir", question: "¿Qué vendo?", answer: "El visitante elige una industria." },
+      { layer: "Detectar", question: "¿Qué pasó?", answer: "Una señal ficticia, como las que detecta Avizora." },
+      { layer: "Interpretar", question: "¿Qué significa para mí?", answer: "Hipótesis comercial, ángulo de contacto y prioridad." },
+    ],
+    cta: "Ver el caso Avizora",
+    kpi: "Señales exploradas por sesión",
+    funnel: "Consideración",
+    tools: [...CORE_TOOLS],
+    skills: ["Sales Intelligence", "Segmentación", "ABM", "Copywriting comercial"],
+    status: "Implementado",
+  },
+  "/privacidad": {
+    code: "BRIEF-PRIVACY",
+    page: "Privacidad",
+    objective: "Explicar qué se mide y qué no, sin letra chica.",
+    audience: ["Visitantes"],
+    insight: "Un sitio de marketing que mide todo tiene que ser el más transparente.",
+    message: "Hoy no se envía ningún dato a terceros; el A/B vive solo en tu navegador.",
+    searchIntent: "Informacional · política de privacidad",
+    entities: ["Privacidad", "Consentimiento"],
+    layers: [{ layer: "Informar", question: "¿Qué saben de mí?", answer: "Lista concreta de lo que se guarda y dónde." }],
+    cta: "—",
+    kpi: "—",
+    funnel: "Retención",
+    tools: [...CORE_TOOLS],
+    skills: ["Privacidad por diseño"],
+    status: "Implementado",
+  },
+};
+
+const projectBrief = (p: Project): PageBrief => ({
+  code: `BRIEF-${p.slug.toUpperCase()}`,
+  page: p.name,
+  objective: p.tier === "insignia" ? `Usar ${p.name} como prueba central de capacidad: problema, producto y demanda.` : `Mostrar qué aportó ${p.name} a la trayectoria de Nelson.`,
+  audience: ["Reclutadores", "Gerencias", "Buscadores con IA"],
+  insight: p.problem.startsWith("Pendiente") ? "Pendiente de documentar." : p.problem,
+  message: p.headline,
+  searchIntent: `Navegacional e informacional · «${p.name}», «${p.domain}»`,
+  entities: [p.name, p.domain, "Nelson González Rodríguez", ...p.skills.slice(0, 2)],
+  layers: [
+    { layer: "Problema", question: "¿Qué resolvía?", answer: p.problem },
+    { layer: "Solución", question: "¿Qué se construyó?", answer: p.solution },
+    { layer: "Aporte", question: "¿Qué hizo Nelson?", answer: p.contribution.length ? p.contribution.join(" · ") : "Pendiente de documentar." },
+    { layer: "Prueba", question: "¿Qué lo respalda?", answer: [p.screenshot && "captura real", p.reels?.length && `${p.reels.length} video(s) propios`, p.videos?.length && "archivo en YouTube", p.socials?.length && "redes oficiales", (p.reportedResults.length || p.publishedFacts.length) && "cifras con fuente"].filter(Boolean).join(" · ") || "Pendiente" },
+  ],
+  cta: p.status === "activo" ? `Visitar ${p.domain}` : "Ver otros proyectos",
+  kpi: "Tiempo en el caso y clics a otros proyectos",
+  funnel: "Consideración",
+  tools: [...CORE_TOOLS, "WebPage + " + (p.slug === "avizora" || p.slug === "analizatext" || p.slug === "borrame" ? "SoftwareApplication" : "Organization")],
+  skills: p.skills,
+  status: "Implementado",
+});
+
+export function getBrief(path: string): PageBrief | null {
+  const clean = path.replace(/\/$/, "") || "/";
+  if (briefs[clean]) return briefs[clean];
+  const m = clean.match(/^\/proyectos\/([^/]+)$/);
+  if (m) {
+    const p = getProject(m[1]);
+    if (p) return projectBrief(p);
+  }
+  return null;
+}

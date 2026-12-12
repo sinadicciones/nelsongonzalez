@@ -2,11 +2,12 @@ import { areas } from "@/content/skills";
 import { PageHero } from "@/components/PageHero";
 import { SkillsExplorer } from "@/components/SkillsExplorer";
 import { Reveal } from "@/components/Reveal";
+import { XRay } from "@/components/XRay";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta({
   title: "Skills: competencias y tecnologías",
-  description: "Mapa de competencias de Nelson González Rodríguez: inbound marketing, SEO, marketing automation, sales intelligence, data, IA, ecommerce y liderazgo, con niveles autoevaluados.",
+  description: "Competencias de Nelson González Rodríguez: inbound, SEO, automatización, sales intelligence, data, IA, ecommerce y liderazgo, con niveles autoevaluados.",
   path: "/skills",
 });
 
@@ -31,7 +32,7 @@ export default function Skills() {
       <section className="pb-32">
         <div className="container-x">
           <h2 className="mb-10 font-display text-[clamp(2rem,4vw,3.6rem)] font-medium">Herramientas y habilidades</h2>
-          <SkillsExplorer />
+          <XRay id="SKILLS-001"><SkillsExplorer /></XRay>
           <p className="mt-6 font-mono text-[11px] text-mute">Logos oficiales vía Simple Icons cuando están disponibles; si no, se muestra solo el nombre. Las marcas pertenecen a sus respectivos dueños.</p>
         </div>
       </section>

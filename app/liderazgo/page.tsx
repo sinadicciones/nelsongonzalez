@@ -3,10 +3,11 @@ import { NinetyDays } from "@/components/NinetyDays";
 import { Reveal } from "@/components/Reveal";
 import { WordReveal } from "@/components/WordReveal";
 import { pageMeta } from "@/lib/meta";
+import { XRay } from "@/components/XRay";
 import Link from "next/link";
 
 export const metadata = pageMeta({
-  title: "Liderazgo: liderar personas, no solamente proyectos",
+  title: "Liderazgo: liderar personas, no solo proyectos",
   description: "Filosofía de liderazgo de Nelson González Rodríguez y su metodología para los primeros 90 días en una organización: entender, potenciar y ejecutar.",
   path: "/liderazgo",
 });
@@ -47,7 +48,7 @@ export default function Liderazgo() {
         <div className="container-x">
           <p className="eyebrow"><span className="text-lime">Metodología</span></p>
           <h2 className="mt-6 font-display text-[clamp(2.4rem,6vw,5.6rem)] font-medium leading-[0.92]">Mis primeros 90 días en tu empresa.</h2>
-          <div className="mt-14"><NinetyDays /></div>
+          <XRay id="PLAN90-001" className="mt-14"><NinetyDays /></XRay>
         </div>
       </section>
       <section className="border-t hairline py-32">

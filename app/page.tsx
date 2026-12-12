@@ -81,6 +81,7 @@ export default function Home() {
 
       {/* ── LOGOS ─────────────────────────────────────── */}
       <section aria-label="Plataformas con las que trabajo" className="border-y hairline py-10">
+        <XRay id="LOGOS-001">
         <Marquee label="Plataformas y tecnologías" speed={50}>
           {logos.map((t) => (
             <span key={t.name} className="flex items-center gap-3 text-paper/55 transition-colors hover:text-paper">
@@ -89,6 +90,7 @@ export default function Home() {
             </span>
           ))}
         </Marquee>
+        </XRay>
       </section>
 
       {/* ── MANIFIESTO ─────────────────────────────────── */}
@@ -131,9 +133,9 @@ export default function Home() {
           </XRay>
           <ul className="grid border-l border-t hairline sm:grid-cols-2 lg:grid-cols-3">
             {complementary.map((p, i) => (
-              <Reveal as="li" key={p.slug} delay={(i % 3) * 0.06} className="border-b border-r hairline">
+              <Reveal as="li" key={p.slug} delay={(i % 3) * 0.06} className="min-w-0 border-b border-r hairline">
                 <Link href={`/proyectos/${p.slug}`} className="group flex h-full flex-col p-7 transition-colors hover:bg-coal md:p-9">
-                  <div className="flex justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-mute">
+                  <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-[0.16em] text-mute">
                     <span>{p.category}</span>
                     <span className={p.status === "activo" ? "text-lime" : ""}>{p.status}</span>
                   </div>
@@ -152,9 +154,11 @@ export default function Home() {
       <section className="py-24 md:py-32" aria-labelledby="ia">
         <div className="container-x">
           <SectionHead n="03" kicker="El impacto empresarial de la IA" title="De USD 10.000 a USD 500." intro="Antes, muchas de mis ideas dependían de los recursos disponibles. Hoy puedo convertirlas en productos, probarlas y evolucionarlas con mucha mayor autonomía." />
-          <Reveal className="mt-16">
-            <AIImpact />
-          </Reveal>
+          <XRay id="AI-001" className="mt-16">
+            <Reveal>
+              <AIImpact />
+            </Reveal>
+          </XRay>
           <p className="mt-6 max-w-3xl font-mono text-[11px] leading-relaxed text-mute">
             Comparación ilustrativa entre proyectos diferentes, con cifras aproximadas reportadas por Nelson. No es un experimento controlado. La IA reduce costos de desarrollo, pero el contenido y las decisiones siguen pasando por validación humana.
           </p>
@@ -165,7 +169,8 @@ export default function Home() {
       <section className="py-24 md:py-32" aria-labelledby="trayectoria">
         <div className="container-x">
           <SectionHead n="04" kicker="Evolución profesional" title="Ocho capítulos. Una constante: crear." />
-          <ol className="mt-16 grid border-l border-t hairline sm:grid-cols-2 lg:grid-cols-4">
+          <XRay id="TIMELINE-001" className="mt-16">
+          <ol className="grid border-l border-t hairline sm:grid-cols-2 lg:grid-cols-4">
             {chapters.map((c, i) => (
               <Reveal as="li" key={c.n} delay={(i % 4) * 0.06} className="border-b border-r hairline">
                 <Link href={`/trayectoria#capitulo-${c.n}`} className="group flex h-full min-h-60 flex-col p-7 transition-colors hover:bg-coal">
@@ -176,12 +181,13 @@ export default function Home() {
               </Reveal>
             ))}
           </ol>
+          </XRay>
         </div>
       </section>
 
       {/* ── LIDERAZGO ─────────────────────────────── */}
       <section className="py-24 md:py-32" aria-labelledby="liderazgo">
-        <div className="container-x grid gap-16 md:grid-cols-12">
+        <XRay id="LEAD-001" className="container-x grid gap-16 md:grid-cols-12">
           <div className="md:col-span-6">
             <p className="eyebrow"><span className="text-lime">05</span> · Liderazgo</p>
             <h2 className="mt-6 font-display text-[clamp(2.4rem,5vw,4.6rem)] font-medium leading-[0.95]">Liderar personas, no solamente proyectos.</h2>
@@ -196,12 +202,12 @@ export default function Home() {
               </Reveal>
             ))}
           </ul>
-        </div>
+        </XRay>
       </section>
 
       {/* ── EXP-001 ─────────────────────────────── */}
       <section id="exp-001" className="scroll-mt-24 border-y hairline bg-coal py-20" aria-labelledby="exp-h">
-        <div className="container-x grid gap-10 md:grid-cols-12">
+        <XRay id="EXP-001-INFO" className="container-x grid gap-10 md:grid-cols-12" align="right">
           <div className="md:col-span-4">
             <p className="eyebrow text-lime">Experimento 001</p>
             <h2 id="exp-h" className="mt-4 font-display text-4xl">Sí, este sitio te está testeando.</h2>
@@ -213,7 +219,7 @@ export default function Home() {
             <div><dt className="text-xs uppercase tracking-[0.16em] text-mute">Métricas</dt><dd className="mt-2 text-paper/90">Primaria: clic en el CTA principal. Secundarias: exploración de proyectos, descarga del CV y entrevistas.</dd></div>
             <div className="md:col-span-2 border-t hairline pt-6"><dt className="text-xs uppercase tracking-[0.16em] text-mute">Estado</dt><dd className="mt-2 text-paper/90">Asignación aleatoria persistente activa. La medición de resultados (con consentimiento) se habilita en la Fase 3; hasta entonces no se publica ningún ganador. Para ver cada variante sin contaminar la muestra: <Link className="text-lime underline" href="/?variante=A">A</Link> · <Link className="text-lime underline" href="/?variante=B">B</Link>.</dd></div>
           </dl>
-        </div>
+        </XRay>
       </section>
 
       {/* ── MATCH ─────────────────────────────── */}

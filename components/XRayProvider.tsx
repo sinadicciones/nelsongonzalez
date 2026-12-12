@@ -2,6 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { track } from "@/lib/track";
+import { XRayHUD } from "./XRayHUD";
 
 const Ctx = createContext<{ on: boolean; toggle: () => void }>({ on: false, toggle: () => {} });
 export const useXRay = () => useContext(Ctx);
@@ -44,6 +45,7 @@ export function XRayProvider({ children }: { children: React.ReactNode }) {
   return (
     <Ctx.Provider value={{ on, toggle }}>
       {children}
+      <XRayHUD on={on} />
       <AnimatePresence>
         {scan > 0 && on && !reduce && (
           <motion.div
@@ -56,7 +58,9 @@ export function XRayProvider({ children }: { children: React.ReactNode }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 1.1, ease: [0.65, 0, 0.35, 1] }}
             onAnimationComplete={() => setScan(0)}
-          />
+          >
+            <span className="absolute bottom-1 right-4 font-mono text-[10px] uppercase tracking-[0.2em] text-lime">Escaneando estrategia…</span>
+          </motion.div>
         )}
       </AnimatePresence>
     </Ctx.Provider>

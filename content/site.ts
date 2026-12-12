@@ -12,9 +12,9 @@ export const site = {
   locale: "es_CL",
   country: "Chile",
   role: "Marketing Executive · Growth · Data · AI Innovation",
-  title: "Nelson González Rodríguez | Marketing Digital, Growth, Data e Inteligencia Artificial",
+  title: "Nelson González Rodríguez | Marketing Digital, Growth e IA",
   description:
-    "Profesional chileno de marketing digital con 15 años de experiencia en inbound marketing, SEO, automatización, inteligencia comercial e inteligencia artificial. Descubre su trayectoria y proyectos.",
+    "Marketer chileno con 15 años en inbound, SEO, automatización, inteligencia comercial e IA. Fundador de Avizora y SinAdicciones. Trayectoria y proyectos.",
   tagline: "Pienso como estratega. Creo como emprendedor. Ejecuto con tecnología. Lidero con empatía.",
   /** Indicador configurable de disponibilidad laboral. */
   availability: {

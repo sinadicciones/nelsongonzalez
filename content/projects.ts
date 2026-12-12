@@ -107,9 +107,9 @@ export const projects: Project[] = [
     learnings: null,
     screenshot: "/projects/avizora.webp",
     seo: {
-      title: "Avizora: de vender datos a inteligencia comercial B2B",
+      title: "Avizora: inteligencia comercial B2B",
       description:
-        "Caso de estudio de Avizora.cl, plataforma de Sales Intelligence B2B creada por Nelson González Rodríguez: señales empresariales, arquitectura de datos, scoring, SaaS y SEO escalable.",
+        "Caso de estudio de Avizora.cl, plataforma de Sales Intelligence B2B creada por Nelson González Rodríguez: señales empresariales, datos, scoring y SEO escalable.",
     },
   },
   {
@@ -165,7 +165,7 @@ export const projects: Project[] = [
       { file: "sinadicciones-dos-lobos", title: "Los dos lobos", description: "Relato visual vertical de 60 segundos con imágenes generadas con IA, pensado para redes sociales.", format: "vertical", width: 576, height: 1024, duration: 60, aiGenerated: true },
     ],
     seo: {
-      title: "SinAdicciones.org: growth marketing e impacto social",
+      title: "SinAdicciones.org: growth e impacto social",
       description:
         "Cómo Nelson González Rodríguez construyó SinAdicciones.org: crecimiento orgánico, comunidad, contenido audiovisual, automatización y el Reto de 21 días.",
     },
@@ -213,7 +213,7 @@ export const projects: Project[] = [
       { file: "basededatoschile-desafio-50000", title: "Desafío $50.000", description: "¿Qué negocio crearías con $50.000 e inteligencia artificial? Una base de datos, cinco ideas de negocio y cómo validarlas.", format: "vertical", width: 720, height: 1280, duration: 60 },
     ],
     seo: {
-      title: "BaseDeDatosChile.cl: ecommerce B2B y resultados comerciales",
+      title: "BaseDeDatosChile.cl: ecommerce B2B",
       description:
         "Caso de BaseDeDatosChile.cl: SEO, inbound marketing, ecommerce y la evolución Wix → Shopify → plataforma propia con IA. Por Nelson González Rodríguez.",
     },
@@ -248,7 +248,7 @@ export const projects: Project[] = [
     learnings: null,
     screenshot: "/projects/findatos.webp",
     seo: {
-      title: "Findatos.com: data, SEO y monetización por acceso",
+      title: "Findatos.com: data, SEO y monetización",
       description: "Findatos.com, plataforma de búsqueda de información creada por Nelson González Rodríguez: producto, SEO, GEO y monetización.",
     },
   },
@@ -323,7 +323,7 @@ export const projects: Project[] = [
       { file: "borrame-molestia", title: "¿Tú les diste tu número?", description: "Un día de llamadas de spam convertido en el problema que resuelve Bórrame: solicitudes legales a bancos, telcos, AFP y más, en un solo pago.", format: "cuadrado", width: 720, height: 720, duration: 40 },
     ],
     seo: {
-      title: "Bórrame (borra-me.com): privacidad digital centrada en el usuario",
+      title: "Bórrame (borra-me.com): privacidad digital",
       description: "Bórrame, plataforma para gestionar solicitudes de eliminación de datos personales, creada por Nelson González Rodríguez.",
     },
   },
@@ -365,7 +365,7 @@ export const projects: Project[] = [
       { id: "bhAkUB8Db7U", title: "Yerko Puchento recomienda Tu Cumpleaños Feliz", channel: "Tu cumpleaños feliz" },
     ],
     seo: {
-      title: "TuCumpleañosFeliz.cl: inbound marketing antes de la IA",
+      title: "TuCumpleañosFeliz: inbound antes de la IA",
       description: "Proyecto histórico de Nelson González Rodríguez: directorio de cumpleaños con más de 50.000 suscriptores reportados.",
     },
   },
@@ -401,7 +401,7 @@ export const projects: Project[] = [
     learnings: null,
     screenshot: "/projects/plansobrio.webp",
     seo: {
-      title: "PlanSobrio: app para conocer personas sin alcohol ni drogas",
+      title: "PlanSobrio: conocer gente sin alcohol ni drogas",
       description: "PlanSobrio, proyecto de Nelson González Rodríguez: app gratuita de citas, amistad, apoyo y grupos sin alcohol ni drogas, en beta abierta en 22 países.",
     },
   },
@@ -435,7 +435,7 @@ export const projects: Project[] = [
     screenshot: null,
     videos: [{ id: "s_k1GsPlrig", title: "Inbound Marketing Chile", channel: "Nelson González" }],
     seo: {
-      title: "InboundMarketingChile.cl: divulgación del inbound marketing en Chile",
+      title: "InboundMarketingChile: divulgar el inbound",
       description: "Proyecto histórico de Nelson González Rodríguez para educar al mercado chileno sobre inbound marketing.",
     },
   },

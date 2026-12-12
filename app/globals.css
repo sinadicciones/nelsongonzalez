@@ -68,3 +68,30 @@ html[data-xray="on"] body { background-image: linear-gradient(rgba(193,255,56,.0
 
 @keyframes scan { 0% { transform: translateY(-100%); } 100% { transform: translateY(600%); } }
 .scanline { animation: scan 5s cubic-bezier(.65,0,.35,1) infinite; }
+
+/* ───────── Marketing X-Ray · modo plano (blueprint) ───────── */
+html[data-xray="on"] main img,
+html[data-xray="on"] main video { filter: grayscale(1) brightness(.55) contrast(1.1); transition: filter .6s ease; }
+html[data-xray="on"] main section { outline: 1px dashed rgba(193,255,56,.14); outline-offset: -1px; }
+html[data-xray="on"] main :is(h1, h2, h3)::before {
+  display: inline-block; margin-right: .6em; padding: .15em .4em; vertical-align: .35em;
+  border: 1px solid rgba(193,255,56,.6); color: #C1FF38; background: rgba(8,8,8,.85);
+  font: 600 9px/1 var(--font-plex), ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase;
+}
+html[data-xray="on"] main h1::before { content: "H1"; }
+html[data-xray="on"] main h2::before { content: "H2"; }
+html[data-xray="on"] main h3::before { content: "H3"; }
+html[data-xray="on"] main a[href^="http"]:not([href*="nelsongonzalez"]) { text-decoration: underline dotted rgba(193,255,56,.6); text-underline-offset: 3px; }
+
+@keyframes xray-sweep { from { left: -4rem; } to { left: 100%; } }
+.xray-sweep { background: linear-gradient(90deg, transparent, rgba(193,255,56,.35), transparent); animation: xray-sweep 2.8s ease-in-out infinite; }
+
+@keyframes xray-scan-once { 0% { top: 0; opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+.xray-scanline { position: absolute; left: 0; right: 0; height: 2px; background: #C1FF38; box-shadow: 0 0 18px 4px rgba(193,255,56,.45); animation: xray-scan-once 1.4s cubic-bezier(.65,0,.35,1) forwards; }
+
+.xray-scroll { scrollbar-width: thin; scrollbar-color: rgba(193,255,56,.4) transparent; }
+/* En pantallas anchas el panel de brief empuja el contenido, como unas herramientas de desarrollo. */
+@media (min-width: 1100px) {
+  html[data-xray="on"][data-hud="open"] main,
+  html[data-xray="on"][data-hud="open"] footer { padding-right: 404px; transition: padding .45s cubic-bezier(.22,1,.36,1); }
+}

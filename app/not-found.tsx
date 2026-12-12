@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { XRay } from "@/components/XRay";
 
 export const metadata = { title: "Página no encontrada", robots: { index: false } };
 
@@ -14,7 +15,8 @@ export default function NotFound() {
           <Link className="btn-ghost" href="/proyectos">Ver proyectos</Link>
         </div>
       </div>
-      <figure className="md:col-span-5">
+      <XRay id="EXP-404" className="md:col-span-5" align="right">
+      <figure>
         <div className="relative aspect-square overflow-hidden rounded-2xl border border-paper/10 bg-black">
           <video
             className="h-full w-full object-cover motion-reduce:hidden"
@@ -34,6 +36,7 @@ export default function NotFound() {
         </div>
         <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-mute">EXP-404 · Animación generada con IA (Higgsfield)</figcaption>
       </figure>
+      </XRay>
     </section>
   );
 }

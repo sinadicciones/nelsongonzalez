@@ -8,6 +8,8 @@ import { Reveal } from "./Reveal";
 import { Evolution } from "./Evolution";
 import { YouTubeLite } from "./YouTubeLite";
 import { ReelPlayer } from "./ReelPlayer";
+import { XRay } from "./XRay";
+import { projectXray } from "@/content/xray";
 
 const P = "Pendiente de confirmar";
 
@@ -50,7 +52,7 @@ export function ProjectCase({ p }: { p: Project }) {
       </header>
 
       <section className="py-24 md:py-32">
-        <div className="container-x"><div className="grid gap-px bg-paper/10 md:grid-cols-2">
+        <div className="container-x"><XRay entry={projectXray(p, "case")} className="grid gap-px bg-paper/10 md:grid-cols-2">
           {[
             ["01", "Problema detectado", p.problem],
             ["02", "Oportunidad de mercado", p.opportunity],
@@ -63,7 +65,7 @@ export function ProjectCase({ p }: { p: Project }) {
  
             </Reveal>
           ))}
-        </div></div>
+        </XRay></div>
       </section>
 
       {p.slug === "basededatoschile" && (
@@ -122,7 +124,8 @@ export function ProjectCase({ p }: { p: Project }) {
         <section className="border-t hairline py-24 md:py-32">
           <div className="container-x">
             <p className="eyebrow"><span className="text-lime">Resultados y evidencia</span></p>
-            <ul className="mt-10 grid gap-px bg-paper/10 sm:grid-cols-2 lg:grid-cols-4">
+            <XRay entry={projectXray(p, "evidence")} className="mt-10">
+            <ul className="grid gap-px bg-paper/10 sm:grid-cols-2 lg:grid-cols-4">
               {p.reportedResults.map((r) => (
                 <li key={r.label} className="bg-ink p-8">
                   <p className="font-display text-5xl tracking-tight text-lime">{r.value}</p>
@@ -138,6 +141,7 @@ export function ProjectCase({ p }: { p: Project }) {
                 </li>
               ))}
             </ul>
+            </XRay>
           </div>
         </section>
       )}
@@ -149,7 +153,8 @@ export function ProjectCase({ p }: { p: Project }) {
             <h2 id="socials-title" className="mt-6 max-w-3xl font-display text-[clamp(2rem,4vw,3.5rem)] leading-tight">
               ≈ {Math.round(p.socials.reduce((a, x) => a + x.followers, 0) / 1000)}K seguidores en {p.socials.length} redes.
             </h2>
-            <ul className="mt-12 grid gap-px bg-paper/10 sm:grid-cols-2 lg:grid-cols-3">
+            <XRay entry={projectXray(p, "socials")} className="mt-12">
+            <ul className="grid gap-px bg-paper/10 sm:grid-cols-2 lg:grid-cols-3">
               {p.socials.map((x) => (
                 <li key={x.network}>
                   <a href={x.url} target="_blank" rel="noopener" className="group block bg-ink p-8 transition-colors hover:bg-coal" data-event="social_profile_click">
@@ -161,6 +166,7 @@ export function ProjectCase({ p }: { p: Project }) {
                 </li>
               ))}
             </ul>
+            </XRay>
           </div>
         </section>
       )}
@@ -177,13 +183,13 @@ export function ProjectCase({ p }: { p: Project }) {
                 <p className="mt-4 text-mute">Piezas para redes sociales creadas para {p.name}. Se descargan solo al reproducirlas.</p>
               </div>
             </div>
-            <div className={`grid items-start gap-10 md:col-span-7 ${p.reels.length > 1 ? "sm:grid-cols-2" : ""}`}>
+            <XRay entry={projectXray(p, "reels")} className={`grid items-start gap-10 md:col-span-7 ${p.reels.length > 1 ? "sm:grid-cols-2" : ""}`} align="right">
               {p.reels.map((r) => (
                 <div key={r.file} className={p.reels!.length === 1 && r.format === "vertical" ? "mx-auto w-full max-w-sm" : ""}>
                   <ReelPlayer r={r} project={p.slug} />
                 </div>
               ))}
-            </div>
+            </XRay>
           </div>
         </section>
       )}
@@ -196,9 +202,9 @@ export function ProjectCase({ p }: { p: Project }) {
               {p.videos.length > 1 ? "Así se comunicaba el proyecto." : "El proyecto en video."}
             </h2>
             <p className="mt-4 max-w-2xl text-mute">Videos públicos originales en YouTube. Se cargan solo al reproducirlos.</p>
-            <div className={`mt-12 grid gap-10 ${p.videos.length > 1 ? "md:grid-cols-2 lg:grid-cols-3" : "max-w-3xl"}`}>
+            <XRay entry={projectXray(p, "videos")} className={`mt-12 grid gap-10 ${p.videos.length > 1 ? "md:grid-cols-2 lg:grid-cols-3" : "max-w-3xl"}`}>
               {p.videos.map((v) => <YouTubeLite key={v.id} v={v} project={p.slug} />)}
-            </div>
+            </XRay>
           </div>
         </section>
       )}

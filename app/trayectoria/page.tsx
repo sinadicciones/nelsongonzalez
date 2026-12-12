@@ -3,11 +3,12 @@ import { chapters } from "@/content/timeline";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { WordReveal } from "@/components/WordReveal";
+import { XRay } from "@/components/XRay";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta({
   title: "Trayectoria: 15 años de marketing digital",
-  description: "La evolución profesional de Nelson González Rodríguez en ocho capítulos: diseño, marketing digital, inbound marketing, emprendimiento, ecommerce, inteligencia comercial e IA.",
+  description: "La evolución profesional de Nelson González Rodríguez en ocho capítulos: diseño, marketing digital, inbound, emprendimiento, ecommerce, inteligencia comercial e IA.",
   path: "/trayectoria",
 });
 
@@ -15,6 +16,7 @@ export default function Trayectoria() {
   return (
     <>
       <PageHero crumbs={[{ name: "Trayectoria", path: "/trayectoria" }]} kicker="Evolución profesional · en 60 segundos de lectura" title="El marketing ha evolucionado. Yo también." intro="Desde los primeros sitios web, pasando por el inbound marketing, el ecommerce, los datos y la automatización, hasta la inteligencia artificial y la inteligencia comercial." />
+      <XRay id="TIMELINE-PAGE">
       <ol className="relative pb-32">
         <div className="absolute bottom-0 left-[clamp(1.25rem,4vw,3.5rem)] top-0 w-px bg-paper/10 md:left-1/2" aria-hidden />
         {chapters.map((c, i) => (
@@ -39,6 +41,7 @@ export default function Trayectoria() {
           </li>
         ))}
       </ol>
+      </XRay>
       <section className="border-t hairline py-24">
         <div className="container-x flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <p className="max-w-3xl font-display text-[clamp(2rem,4vw,3.6rem)] leading-[1]">Mi mayor diferenciador no es una herramienta. <span className="text-lime">Es la creatividad.</span></p>

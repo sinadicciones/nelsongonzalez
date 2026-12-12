@@ -8,11 +8,12 @@ import { Reveal } from "@/components/Reveal";
 import { SectionHead } from "@/components/SectionHead";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMeta } from "@/lib/meta";
+import { XRay } from "@/components/XRay";
 import { personId } from "@/lib/schema";
 
 export const metadata = pageMeta({
   title: "¿Quién es Nelson González Rodríguez?",
-  description: "Nelson González Rodríguez es un profesional chileno de marketing digital con cerca de 15 años de experiencia en inbound marketing, SEO, automatización, inteligencia comercial e inteligencia artificial.",
+  description: "Nelson González Rodríguez es un marketer chileno con cerca de 15 años en inbound marketing, SEO, automatización, inteligencia comercial e inteligencia artificial.",
   path: "/sobre-mi",
 });
 
@@ -75,7 +76,8 @@ export default function SobreMi() {
                 <div key={k} className="bg-ink p-5"><dt className="uppercase tracking-[0.14em] text-mute">{k}</dt><dd className="mt-2 text-sm text-paper/90">{v}</dd></div>
               ))}
             </dl>
-            <div className="mt-16 divide-y divide-paper/10 border-y hairline">
+            <XRay id="FAQ-001" className="mt-16">
+            <div className="divide-y divide-paper/10 border-y hairline">
               {FAQ.map((f, i) => (
                 <details key={f.q} className="group py-6" open={i === 0}>
                   <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 [&::-webkit-details-marker]:hidden">
@@ -86,6 +88,7 @@ export default function SobreMi() {
                 </details>
               ))}
             </div>
+            </XRay>
           </div>
         </div>
       </section>
