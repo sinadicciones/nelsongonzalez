@@ -45,7 +45,7 @@ export function HeroAB() {
         <motion.p
           key={v}
           aria-live="polite"
-          className="font-display text-[clamp(2.6rem,7.4vw,7.6rem)] font-medium leading-[0.92] tracking-[-0.045em]"
+          className="font-display text-[clamp(2.5rem,5.6vw,6rem)] font-medium leading-[0.92] tracking-[-0.045em]"
           initial={false}
           exit={reduce ? undefined : { opacity: 0 }}
         >

@@ -23,7 +23,7 @@ export const site = {
   },
   /** Fotografía real de Nelson. Reemplazar `src` por la foto oficial (blanco y negro) en /public. */
   portrait: {
-    src: null as string | null, // p. ej. "/nelson/portrait-bw.jpg"
+    src: "/nelson/portrait-bw.webp" as string | null,
     alt: "Nelson González Rodríguez, retrato en blanco y negro",
   },
   /** Visibilidad de la sección «La persona detrás del profesional» (administrable). */

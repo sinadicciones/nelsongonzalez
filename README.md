@@ -39,7 +39,7 @@ Todo el contenido vive en `content/`, tipado. En una fase posterior estos tipos 
 | `content/skills.ts` | Herramientas, niveles autoevaluados y áreas |
 | `content/xray.ts` | Fichas de Marketing X-Ray por componente |
 
-**Foto real:** copia la imagen a `public/nelson/portrait-bw.jpg` y define `portrait.src` en `content/site.ts`. Mientras no exista, se muestra una composición tipográfica (nunca un rostro generado).
+**Fotos y video reales** (`public/nelson/`), convertidos a blanco y negro de alto contraste: retrato circular (hero e imagen Open Graph), dos fotos en escenario (sección «En escena» y /sobre-mi) y un loop de video silencioso en cámara lenta, recortado para que solo aparezca Nelson. No hay rostros generados.
 
 ## Mapa del sitio
 
@@ -79,7 +79,6 @@ En construcción (`noindex`): `/lab`, `/insights`.
 
 ## Pendiente (información de Nelson)
 
-- Fotografía oficial en blanco y negro
 - Correo público de contacto y link de agendamiento
 - Perfiles oficiales para `sameAs` (LinkedIn, etc.)
 - Fechas de creación de cada proyecto y URL de TuCumpleañosFeliz, PlanSobrio e InboundMarketingChile

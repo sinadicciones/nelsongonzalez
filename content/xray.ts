@@ -45,6 +45,18 @@ export const xray: Record<string, XRayEntry> = {
     funnel: "Marca",
     status: "Implementado",
   },
+  "SCENE-001": {
+    id: "SCENE-001",
+    name: "En escena",
+    objective: "Mostrar a la persona real detrás de la marca y su faceta de divulgador.",
+    strategy: "Prueba social visual: fotografía y video reales en B/N, sin retoque generativo.",
+    tech: ["next/image (AVIF/WebP)", "Video H.264 silencioso en loop", "Parallax con Motion"],
+    skills: ["Dirección de arte", "Storytelling", "Marca personal"],
+    kpi: "Scroll hasta la sección de resultados",
+    events: ["video_start"],
+    funnel: "Marca",
+    status: "Implementado",
+  },
   "METRICS-001": {
     id: "METRICS-001",
     name: "Resultados con evidencia",

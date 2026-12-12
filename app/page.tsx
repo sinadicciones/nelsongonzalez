@@ -5,7 +5,8 @@ import { flagship, complementary } from "@/content/projects";
 import { chapters } from "@/content/timeline";
 import { tools } from "@/content/skills";
 import { HeroAB } from "@/components/HeroAB";
-import { Portrait } from "@/components/Portrait";
+import { HeroPortrait } from "@/components/HeroPortrait";
+import { StageScene } from "@/components/StageScene";
 import { Magnetic } from "@/components/Magnetic";
 import { Marquee } from "@/components/Marquee";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -47,7 +48,7 @@ export default function Home() {
       <section className="relative min-h-[100svh] overflow-hidden pt-36 md:pt-40" aria-labelledby="hero-name">
         <div className="grid-bg absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_at_30%_30%,black,transparent_70%)]" aria-hidden />
         <div className="container-x relative grid gap-12 pb-20 lg:grid-cols-12">
-          <XRay id="HERO-001" className="lg:col-span-8">
+          <XRay id="HERO-001" className="lg:col-span-7">
             <p className="eyebrow">{site.role}</p>
             <h1 id="hero-name" className="mt-5 font-mono text-sm uppercase tracking-[0.3em] text-paper/90 md:text-base">
               {site.person}
@@ -72,8 +73,8 @@ export default function Home() {
               </div>
             </Reveal>
           </XRay>
-          <Reveal delay={0.3} className="lg:col-span-4 lg:pt-24">
-            <Portrait priority />
+          <Reveal delay={0.3} className="lg:col-span-5 lg:pt-10">
+            <HeroPortrait />
           </Reveal>
         </div>
       </section>
@@ -102,6 +103,9 @@ export default function Home() {
           </div>
         </XRay>
       </section>
+
+      {/* ── EN ESCENA ─────────────────────────────────── */}
+      <StageScene />
 
       {/* ── RESULTADOS ─────────────────────────────────── */}
       <section className="py-24 md:py-32" aria-labelledby="resultados">
