@@ -8,7 +8,7 @@ export const site = {
   name: "THE NELSON EXPERIMENT",
   person: "Nelson González Rodríguez",
   shortName: "Nelson González",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://nelsongonzalez.cl").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://nelsongonzalez.online").replace(/\/$/, ""),
   locale: "es_CL",
   country: "Chile",
   role: "Marketing Executive · Growth · Data · AI Innovation",

@@ -3,7 +3,7 @@
 Portafolio ejecutivo de **Nelson González Rodríguez**: marketing digital, growth, data e IA.
 Este no es un currículum. Es una campaña de marketing.
 
-**Dominio objetivo:** nelsongonzalez.cl · **Estado:** Fase 1 (experiencia visual y SEO)
+**Dominio objetivo:** nelsongonzalez.online · **Estado:** Fase 1 (experiencia visual y SEO)
 
 ## Stack
 
@@ -23,7 +23,7 @@ npm run dev        # http://localhost:3000
 npm run build      # build de producción (verifica tipos)
 ```
 
-Variable opcional: `NEXT_PUBLIC_SITE_URL` (por defecto `https://nelsongonzalez.cl`).
+Variable opcional: `NEXT_PUBLIC_SITE_URL` (por defecto `https://nelsongonzalez.online`).
 
 ## Dónde se edita el contenido (Fase 1)
 
