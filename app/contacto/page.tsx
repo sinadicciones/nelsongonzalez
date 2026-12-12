@@ -36,6 +36,7 @@ export default function Contacto() {
               ) : (
                 <p className="font-mono text-xs leading-relaxed text-mute">Correo público pendiente de confirmar.</p>
               )}
+              <a href={site.linkedin} target="_blank" rel="noopener me" className="btn-ghost mt-6 inline-flex" data-event="linkedin_click">Escribir por LinkedIn ↗</a>
             </div>
           </div>
           <div className="bg-ink p-8 md:col-span-2 md:p-12">

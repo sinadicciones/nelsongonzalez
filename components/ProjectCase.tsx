@@ -6,6 +6,7 @@ import { Breadcrumbs } from "./Breadcrumbs";
 import { WordReveal } from "./WordReveal";
 import { Reveal } from "./Reveal";
 import { Evolution } from "./Evolution";
+import { YouTubeLite } from "./YouTubeLite";
 
 const P = "Pendiente de confirmar";
 
@@ -27,7 +28,7 @@ export function ProjectCase({ p }: { p: Project }) {
           </Reveal>
           <dl className="mt-12 grid gap-px bg-paper/10 font-mono text-xs sm:grid-cols-2 lg:grid-cols-5">
             {[
-              ["URL", linkable ? <a key="u" href={p.url} target="_blank" rel="noopener" className="text-lime underline-offset-4 hover:underline">{p.domain} ↗</a> : p.domain],
+              ["URL", linkable ? <a key="u" href={p.url} target="_blank" rel="noopener" className="text-lime underline-offset-4 hover:underline">{p.domain} ↗</a> : <span key="u">{p.domain}{p.urlNote && <span className="mt-1 block text-mute">{p.urlNote}</span>}</span>],
               ["Estado", p.status],
               ["Rol", p.role],
               ["Relación", p.relation],
@@ -136,6 +137,21 @@ export function ProjectCase({ p }: { p: Project }) {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+      )}
+
+      {p.videos && p.videos.length > 0 && (
+        <section className="border-t hairline py-24 md:py-32" aria-labelledby="videos-title">
+          <div className="container-x">
+            <p className="eyebrow"><span className="text-lime">Archivo audiovisual</span></p>
+            <h2 id="videos-title" className="mt-6 max-w-3xl font-display text-[clamp(2rem,4vw,3.5rem)] leading-tight">
+              {p.videos.length > 1 ? "Así se comunicaba el proyecto." : "El proyecto en video."}
+            </h2>
+            <p className="mt-4 max-w-2xl text-mute">Videos públicos originales en YouTube. Se cargan solo al reproducirlos.</p>
+            <div className={`mt-12 grid gap-10 ${p.videos.length > 1 ? "md:grid-cols-2 lg:grid-cols-3" : "max-w-3xl"}`}>
+              {p.videos.map((v) => <YouTubeLite key={v.id} v={v} project={p.slug} />)}
+            </div>
           </div>
         </section>
       )}

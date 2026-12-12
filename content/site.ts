@@ -36,7 +36,8 @@ export const site = {
    * Perfiles oficiales confirmados. Se usan en JSON-LD `sameAs`.
    * Solo agregar perfiles verificados por Nelson.
    */
-  sameAs: [] as string[],
+  sameAs: ["https://cl.linkedin.com/in/nelsongonzalezr"] as string[],
+  linkedin: "https://cl.linkedin.com/in/nelsongonzalezr",
   targetRoles: [
     "Subgerente de Marketing Digital",
     "Jefe de Marketing Digital",

@@ -80,7 +80,7 @@ En construcción (`noindex`): `/lab`, `/insights`.
 ## Pendiente (información de Nelson)
 
 - Correo público de contacto y link de agendamiento
-- Perfiles oficiales para `sameAs` (LinkedIn, etc.)
+- Otros perfiles oficiales para `sameAs` (LinkedIn ya agregado)
 - Fechas de creación de cada proyecto y URL de TuCumpleañosFeliz, PlanSobrio e InboundMarketingChile
 - Evidencias (capturas o documentos) de cada métrica
 - Stack real de cada proyecto

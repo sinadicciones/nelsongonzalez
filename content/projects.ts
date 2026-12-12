@@ -7,6 +7,9 @@ export type ProjectStatus = "activo" | "histórico" | "en desarrollo" | "por con
 
 export type PublishedFact = { value: string; label: string; source: string; checkedAt: string };
 
+/** Video público de YouTube. Se carga solo al hacer clic (youtube-nocookie). */
+export type ProjectVideo = { id: string; title: string; channel: string };
+
 export type Project = {
   slug: string;
   name: string;
@@ -35,6 +38,9 @@ export type Project = {
   publishedFacts: PublishedFact[];
   learnings: string | null;
   screenshot: string | null;
+  /** Nota visible sobre la URL (p. ej. sitio no activo). */
+  urlNote?: string;
+  videos?: ProjectVideo[];
   seo: { title: string; description: string };
 };
 
@@ -294,7 +300,8 @@ export const projects: Project[] = [
     status: "histórico",
     role: "Fundador · Inbound, desarrollo y ventas",
     relation: "Proyecto propio (fundador)",
-    createdAt: null,
+    createdAt: "≈ 2014 (hace unos 12 años)",
+    urlNote: "Sitio ya no activo",
     category: "Inbound antes de la IA",
     headline: "Inbound marketing antes de la IA.",
     summary: "Directorio de proveedores y ofertas de cumpleaños que conectaba la demanda de las personas con empresas proveedoras.",
@@ -316,6 +323,11 @@ export const projects: Project[] = [
     publishedFacts: [],
     learnings: "Fue la primera experiencia importante de liderazgo, coordinando desarrollo, ventas y operación al mismo tiempo.",
     screenshot: null,
+    videos: [
+      { id: "RFWXVGVNFL0", title: "Tu Cumpleaños Feliz - Directorio de ofertas de Cumpleaños", channel: "Tu cumpleaños feliz" },
+      { id: "4MoADkmR_I8", title: "Tu cumpleaños feliz - Ofertas, descuentos y cosas gratis en tu cumpleaños", channel: "Tu cumpleaños feliz" },
+      { id: "bhAkUB8Db7U", title: "Yerko Puchento recomienda Tu Cumpleaños Feliz", channel: "Tu cumpleaños feliz" },
+    ],
     seo: {
       title: "TuCumpleañosFeliz.cl: inbound marketing antes de la IA",
       description: "Proyecto histórico de Nelson González Rodríguez: directorio de cumpleaños con más de 50.000 suscriptores reportados.",
@@ -325,32 +337,36 @@ export const projects: Project[] = [
     slug: "plansobrio",
     name: "PlanSobrio",
     domain: "plansobrio.com",
-    url: "https://plansobrio.com",
+    url: "https://plansobrio.com/promocion",
     tier: "complementario",
-    status: "por confirmar",
+    status: "activo",
     role: "Fundador",
     relation: "Proyecto propio",
     createdAt: null,
-    category: "Comunidad · Estilos de vida sobrios",
-    headline: "Comunidad y productos para estilos de vida sobrios.",
-    summary: "Comunidad y desarrollo de productos relacionados con estilos de vida sobrios.",
-    problem: "Pendiente de documentar.",
-    opportunity: "Pendiente de documentar.",
-    valueProp: "Pendiente de documentar.",
-    solution: "Pendiente de documentar.",
-    contribution: [],
+    category: "App · Comunidad sin alcohol ni drogas",
+    headline: "Conocer personas por el plan, no por la copa.",
+    summary: "App para conocer personas que viven sin alcohol ni drogas: citas, amistad, apoyo entre pares y grupos con planes reales. Nace desde el ecosistema de SinAdicciones.org.",
+    problem: "Para quien vive sin alcohol, la mayoría de los espacios para conocer gente giran en torno al trago: bares, fiestas y apps donde hay que explicar por qué no se toma.",
+    opportunity: "Una comunidad hispanohablante que busca vínculos sanos (personas en recuperación, sobriedad consciente o simple preferencia) sin una app pensada para ella.",
+    valueProp: "Match por afinidad de planes, no solo por foto: café, caminatas, ferias, cine o conversar online, en un entorno sin alcohol ni drogas.",
+    solution: "App gratuita en beta abierta con cuatro modos de conexión (citas, amistad, apoyo y grupos), comunidad moderada, información sensible privada por defecto, reporte y bloqueo en un clic, y enlaces visibles a líneas de ayuda.",
+    contribution: ["Concepto y posicionamiento del producto", "Estrategia de captación y contenidos", "Conexión con el ecosistema SinAdicciones.org"],
     stack: null,
     commercial: null,
-    funnel: null,
+    funnel: ["Contenido y blog", "Landing de promoción", "Registro gratuito", "Perfil y modo de conexión", "Plan compartido"],
     monetization: null,
-    skills: ["Community Building", "Product Development"],
+    skills: ["Product Development", "Community Building", "Growth", "Marketing de contenidos"],
     reportedResults: [],
-    publishedFacts: [],
+    publishedFacts: [
+      { value: "22", label: "países de Latinoamérica y España con disponibilidad declarada", source: "plansobrio.com/promocion", checkedAt: CHECKED },
+      { value: "4", label: "modos de conexión: citas, amistad, apoyo y grupos", source: "plansobrio.com/promocion", checkedAt: CHECKED },
+      { value: "Gratis", label: "beta abierta · solo mayores de 18 años", source: "plansobrio.com/promocion", checkedAt: CHECKED },
+    ],
     learnings: null,
-    screenshot: null,
+    screenshot: "/projects/plansobrio.webp",
     seo: {
-      title: "PlanSobrio.com",
-      description: "PlanSobrio.com: comunidad y productos relacionados con estilos de vida sobrios.",
+      title: "PlanSobrio: app para conocer personas sin alcohol ni drogas",
+      description: "PlanSobrio, proyecto de Nelson González Rodríguez: app gratuita de citas, amistad, apoyo y grupos sin alcohol ni drogas, en beta abierta en 22 países.",
     },
   },
   {
@@ -363,6 +379,7 @@ export const projects: Project[] = [
     role: "Creador y autor",
     relation: "Proyecto propio",
     createdAt: null,
+    urlNote: "Sitio no activo · blog personal",
     category: "Divulgación · Inbound marketing",
     headline: "Educar a un mercado antes de venderle.",
     summary: "Blog creado para divulgar y posicionar el inbound marketing en Chile cuando la metodología aún era poco conocida.",
@@ -380,6 +397,7 @@ export const projects: Project[] = [
     publishedFacts: [],
     learnings: "La inspiración llegó tras una conferencia de Brian Halligan, fundador de HubSpot, quien le entregó y autografió su libro.",
     screenshot: null,
+    videos: [{ id: "s_k1GsPlrig", title: "Inbound Marketing Chile", channel: "Nelson González" }],
     seo: {
       title: "InboundMarketingChile.cl: divulgación del inbound marketing en Chile",
       description: "Proyecto histórico de Nelson González Rodríguez para educar al mercado chileno sobre inbound marketing.",
