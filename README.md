@@ -3,7 +3,7 @@
 Portafolio ejecutivo de **Nelson González Rodríguez**: marketing digital, growth, data e IA.
 Este no es un currículum. Es una campaña de marketing.
 
-**Dominio objetivo:** nelsongonzalez.online · **Estado:** Fase 1 (experiencia visual y SEO)
+**Dominio objetivo:** nelsongonzalez.online · **Estado:** Fase 2 (Marketing X-Ray y Laboratorio)
 
 ## Stack
 
@@ -86,8 +86,19 @@ En construcción (`noindex`): `/lab`, `/insights`.
 - Stack real de cada proyecto
 - Confirmar fuentes y algoritmo de Avizora con su backend
 
+## Funcionalidades de la Fase 2
+
+- **Marketing X-Ray completo** (interruptor en la navegación):
+  - **Brief de la página** (`content/briefs.ts`): objetivo, audiencia, insight, mensaje, esqueleto de la estrategia por capas, CTA, KPI, funnel, intención de búsqueda, herramientas y skills. Las fichas de proyecto se generan desde `content/projects.ts`.
+  - **Esqueleto**: componentes instrumentados (`data-xray-id`) con seguimiento de scroll y estructura H1/H2/H3, clicables.
+  - **SEO en vivo**: título, descripción, canonical, robots, H1, palabras, alt, enlaces, Open Graph y tipos JSON-LD leídos del HTML real.
+  - **Modo plano**: etiquetas H1/H2/H3, medidas reales de cada bloque, escaneo animado y fichas por componente (`content/xray.ts`, con fichas generadas por proyecto).
+- **/lab**: mapa interactivo del ecosistema (adquisición → captación → automatización → conversión) y 12 módulos marcados como Real, Demo o Planificado (`content/lab.ts`).
+- **/lab/inteligencia-comercial**: «De una señal a una oportunidad», con 5 industrias y 15 señales ficticias.
+- **/llms.txt** generado desde el contenido del sitio.
+
 ## Próximas fases
 
-2. Marketing X-Ray ampliado y `/lab` · 3. A/B con medición, GA4 y dashboard · 4. Resend, suscripciones, flujos y agendamiento · 5. Asistente IA con base de conocimiento · 6. Insights (CMS editorial) · 7. Validación.
+3. A/B con medición, GA4 y dashboard · 4. Resend, suscripciones, flujos y agendamiento · 5. Asistente IA con base de conocimiento · 6. Insights (CMS editorial) · 7. Validación.
 
 > **Nota sobre avizora.cl:** el sitio es una SPA que entrega el mismo HTML (solo el JSON-LD de Organization) en todas las URLs. Si eso no se resuelve con prerender o SSR, es probable que debilite su SEO escalable, y conviene revisarlo.

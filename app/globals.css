@@ -95,3 +95,7 @@ html[data-xray="on"] main a[href^="http"]:not([href*="nelsongonzalez"]) { text-d
   html[data-xray="on"][data-hud="open"] main,
   html[data-xray="on"][data-hud="open"] footer { padding-right: 404px; transition: padding .45s cubic-bezier(.22,1,.36,1); }
 }
+
+/* Laboratorio · flujo animado en el mapa del ecosistema */
+@keyframes eco-flow { to { stroke-dashoffset: -40; } }
+.eco-flow { animation: eco-flow 1.2s linear infinite; }

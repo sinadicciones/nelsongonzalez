@@ -35,7 +35,7 @@ export function Footer() {
         </nav>
         <div className="md:col-span-2">
           <p className="eyebrow mb-4">Estado</p>
-          <p className="font-mono text-xs leading-relaxed text-mute">Fase 1 · Experiencia visual y SEO.<br />Laboratorio, A/B con medición, automatización e IA: próximas fases.</p>
+          <p className="font-mono text-xs leading-relaxed text-mute">Fase 2 · Marketing X-Ray y Laboratorio.<br />A/B con medición, automatización e IA: próximas fases.</p>
         </div>
       </div>
       <div className="container-x flex flex-col justify-between gap-2 border-t hairline py-6 font-mono text-[10px] uppercase tracking-[0.18em] text-mute sm:flex-row">

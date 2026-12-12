@@ -68,12 +68,12 @@ export const nav = [
   { href: "/trayectoria", label: "Trayectoria" },
   { href: "/proyectos", label: "Proyectos" },
   { href: "/skills", label: "Skills" },
-  { href: "/lab", label: "Laboratorio", soon: true },
+  { href: "/lab", label: "Laboratorio" },
   { href: "/insights", label: "Insights", soon: true },
   { href: "/contacto", label: "Contacto" },
 ] as const;
 
-/** Páginas públicas activas en la Fase 1 (alimenta sitemap). */
+/** Páginas públicas indexables (alimenta sitemap). */
 export const publicRoutes = [
   { path: "/", priority: 1.0 },
   { path: "/sobre-mi", priority: 0.9 },
@@ -81,6 +81,8 @@ export const publicRoutes = [
   { path: "/proyectos", priority: 0.9 },
   { path: "/skills", priority: 0.7 },
   { path: "/liderazgo", priority: 0.7 },
+  { path: "/lab", priority: 0.8 },
+  { path: "/lab/inteligencia-comercial", priority: 0.7 },
   { path: "/contacto", priority: 0.6 },
   { path: "/privacidad", priority: 0.2 },
 ] as const;
