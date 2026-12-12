@@ -30,8 +30,8 @@ export const site = {
   showPersonalStory: true,
   /** Link de agendamiento (Cal.com, Calendly, Google Calendar). Pendiente de configurar. */
   bookingUrl: null as string | null,
-  /** Correo público de contacto. Pendiente de confirmar por Nelson antes de publicar. */
-  contactEmail: null as string | null,
+  /** Correo público de contacto (confirmado por Nelson). */
+  contactEmail: "contratame@nelsongonzalez.online" as string | null,
   /**
    * Perfiles oficiales confirmados. Se usan en JSON-LD `sameAs`.
    * Solo agregar perfiles verificados por Nelson.

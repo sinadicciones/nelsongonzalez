@@ -24,6 +24,7 @@ export const personSchema = () => ({
   ],
   ...(site.portrait.src ? { image: `${site.url}${site.portrait.src}` } : {}),
   ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
+  ...(site.contactEmail ? { email: `mailto:${site.contactEmail}` } : {}),
 });
 
 export const websiteSchema = () => ({
