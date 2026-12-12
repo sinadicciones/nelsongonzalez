@@ -1,0 +1,75 @@
+"use client";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { track } from "@/lib/track";
+
+/**
+ * EXP-001 — Titular del hero.
+ * El HTML del servidor siempre entrega la variante A (identidad indexable estable, sin cloaking).
+ * En el navegador se asigna una variante aleatoria persistente y se declara al visitante.
+ */
+const VARIANTS = {
+  A: ["Los conocimientos se adquieren.", "Las herramientas evolucionan.", "La creatividad hace la diferencia."],
+  B: ["Tu próximo desafío de marketing", "es mi próximo", "caso de éxito."],
+} as const;
+type V = keyof typeof VARIANTS;
+const KEY = "ne:exp-001";
+
+export function HeroAB() {
+  const [v, setV] = useState<V>("A");
+  const [assigned, setAssigned] = useState(false);
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const forced = url.searchParams.get("variante")?.toUpperCase();
+    let variant: V;
+    let preview = false;
+    if (forced === "A" || forced === "B") {
+      variant = forced; // vista manual: se excluye de la medición
+      preview = true;
+    } else {
+      const stored = localStorage.getItem(KEY);
+      variant = stored === "A" || stored === "B" ? stored : Math.random() < 0.5 ? "A" : "B";
+      localStorage.setItem(KEY, variant);
+    }
+    setV(variant);
+    setAssigned(true);
+    if (!preview) track("experiment_exposure", { experiment: "EXP-001", variant });
+  }, []);
+
+  const lines = VARIANTS[v];
+  return (
+    <div>
+      <AnimatePresence mode="wait">
+        <motion.p
+          key={v}
+          aria-live="polite"
+          className="font-display text-[clamp(2.6rem,7.4vw,7.6rem)] font-medium leading-[0.92] tracking-[-0.045em]"
+          initial={false}
+          exit={reduce ? undefined : { opacity: 0 }}
+        >
+          {lines.map((l, i) => (
+            <span key={l} className="block overflow-hidden pb-[0.06em]">
+              <motion.span
+                data-reveal
+                className={`block ${i === lines.length - 1 ? "text-lime" : i === 1 ? "text-paper/55" : ""}`}
+                initial={reduce ? false : { y: "110%" }}
+                animate={{ y: "0%" }}
+                transition={{ duration: 1, delay: 0.15 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
+              >
+                {l}
+              </motion.span>
+            </span>
+          ))}
+        </motion.p>
+      </AnimatePresence>
+
+      <div className="mt-8 inline-flex flex-wrap items-center gap-x-3 gap-y-1 border border-lime/30 bg-lime/[0.04] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em]">
+        <span className="text-lime">● Estás participando en un test A/B</span>
+        <span className="text-mute">Experimento 001 — Variante {assigned ? v : "…"}</span>
+        <a href="/#exp-001" className="text-paper/70 underline decoration-dotted underline-offset-4 hover:text-lime">¿Qué se mide?</a>
+      </div>
+    </div>
+  );
+}

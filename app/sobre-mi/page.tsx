@@ -1,0 +1,117 @@
+import Link from "next/link";
+import { site } from "@/content/site";
+import { metrics } from "@/content/metrics";
+import { PageHero } from "@/components/PageHero";
+import { Portrait } from "@/components/Portrait";
+import { MetricsGrid } from "@/components/MetricsGrid";
+import { Reveal } from "@/components/Reveal";
+import { SectionHead } from "@/components/SectionHead";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMeta } from "@/lib/meta";
+import { personId } from "@/lib/schema";
+
+export const metadata = pageMeta({
+  title: "¿Quién es Nelson González Rodríguez?",
+  description: "Nelson González Rodríguez es un profesional chileno de marketing digital con cerca de 15 años de experiencia en inbound marketing, SEO, automatización, inteligencia comercial e inteligencia artificial.",
+  path: "/sobre-mi",
+});
+
+/** Respuestas claras y verificables: pensadas para personas, buscadores y asistentes de IA (GEO). */
+const FAQ: { q: string; a: React.ReactNode; plain: string }[] = [
+  {
+    q: "¿Quién es Nelson González Rodríguez?",
+    plain: "Nelson González Rodríguez es un profesional chileno de marketing digital con aproximadamente 15 años de experiencia. Se especializa en inbound marketing, SEO, growth, automatización, inteligencia comercial B2B e inteligencia artificial aplicada a negocios. Es fundador de Avizora.cl, SinAdicciones.org y BaseDeDatosChile.cl, entre otros proyectos.",
+    a: <>Nelson González Rodríguez es un profesional chileno de marketing digital con aproximadamente 15 años de experiencia. Se especializa en inbound marketing, SEO, growth, automatización, inteligencia comercial B2B e inteligencia artificial aplicada a negocios. Es fundador de <Link href="/proyectos/avizora">Avizora.cl</Link>, <Link href="/proyectos/sinadicciones">SinAdicciones.org</Link> y <Link href="/proyectos/basededatoschile">BaseDeDatosChile.cl</Link>, entre otros proyectos.</>,
+  },
+  {
+    q: "¿Cuál es su trayectoria profesional?",
+    plain: "Se formó en diseño y en Diseño y Programación Multimedia en INACAP. Comenzó desarrollando sitios web y, alrededor de 2011, inició su carrera en marketing digital como Community Manager en Brasil Cacao. Luego se especializó en SEO, Google AdWords, inbound marketing, publicidad digital y automatización, gestionando cuentas de telecomunicaciones, retail y automotoras a través de agencias, y fundó varios negocios digitales.",
+    a: <>Se formó en diseño y en Diseño y Programación Multimedia en INACAP. Comenzó desarrollando sitios web y, alrededor de 2011, inició su carrera en marketing digital como Community Manager en Brasil Cacao. Luego se especializó en SEO, Google AdWords, inbound marketing, publicidad digital y automatización, gestionando cuentas de telecomunicaciones, retail y automotoras a través de agencias, y fundó varios negocios digitales. <Link href="/trayectoria">Ver la trayectoria completa</Link>.</>,
+  },
+  {
+    q: "¿Cuál es su experiencia en inbound marketing?",
+    plain: "Tras asistir a una conferencia de Brian Halligan, fundador de HubSpot, creó InboundMarketingChile.cl para divulgar la metodología en Chile cuando aún era poco conocida. Fue columnista de Startup Daily, dio charlas en la Universidad Mayor y desarrolló contenidos para empresas y plataformas, entre ellas Entel.",
+    a: <>Tras asistir a una conferencia de Brian Halligan, fundador de HubSpot, creó <Link href="/proyectos/inbound-marketing-chile">InboundMarketingChile.cl</Link> para divulgar la metodología en Chile cuando aún era poco conocida. Fue columnista de Startup Daily, dio charlas en la Universidad Mayor y desarrolló contenidos para empresas y plataformas, entre ellas Entel.</>,
+  },
+  {
+    q: "¿Qué es Avizora y cuál es su relación con Nelson?",
+    plain: "Avizora.cl es una plataforma chilena de Sales Intelligence B2B que detecta acontecimientos empresariales en fuentes públicas y los convierte en oportunidades comerciales contextualizadas. Nelson González Rodríguez es su fundador.",
+    a: <><Link href="/proyectos/avizora">Avizora.cl</Link> es una plataforma chilena de Sales Intelligence B2B que detecta acontecimientos empresariales en fuentes públicas y los convierte en oportunidades comerciales contextualizadas. Nelson González Rodríguez es su fundador.</>,
+  },
+  {
+    q: "¿Qué resultados ha conseguido en marketing digital?",
+    plain: "Según cifras reportadas por él: entre USD 25.000 y USD 50.000 mensuales de presupuesto publicitario gestionado para agencias; USD 15.000 de facturación mensual y más de 1.000 clientes en BaseDeDatosChile durante la pandemia; cerca de 200.000 seguidores orgánicos en cuatro meses y 20.000 suscriptores en seis meses en SinAdicciones; y más de 50.000 suscriptores en TuCumpleañosFeliz.",
+    a: <>Según cifras reportadas por él: entre USD 25.000 y USD 50.000 mensuales de presupuesto publicitario gestionado para agencias; USD 15.000 de facturación mensual y más de 1.000 clientes en BaseDeDatosChile durante la pandemia; cerca de 200.000 seguidores orgánicos en cuatro meses y 20.000 suscriptores en seis meses en SinAdicciones; y más de 50.000 suscriptores en TuCumpleañosFeliz. <a href="#metricas">Ver las fichas de evidencia</a>.</>,
+  },
+  {
+    q: "¿Cómo utiliza la inteligencia artificial?",
+    plain: "Usa IA para desarrollar productos digitales, automatizar procesos, producir contenido con validación humana e interpretar datos empresariales. Analizatext y Bórrame se desarrollaron con una inversión aproximada de USD 500 y un mes de trabajo cada uno, frente a los cerca de USD 10.000 y tres meses de un proyecto anterior, TuCumpleañosFeliz.",
+    a: <>Usa IA para desarrollar productos digitales, automatizar procesos, producir contenido con validación humana e interpretar datos empresariales. <Link href="/proyectos/analizatext">Analizatext</Link> y <Link href="/proyectos/borrame">Bórrame</Link> se desarrollaron con una inversión aproximada de USD 500 y un mes de trabajo cada uno, frente a los cerca de USD 10.000 y tres meses de un proyecto anterior, TuCumpleañosFeliz.</>,
+  },
+  {
+    q: "¿Qué experiencia tiene en inteligencia comercial?",
+    plain: "Evolucionó desde la comercialización de información empresarial (BaseDeDatosChile, Findatos) hacia la interpretación de señales empresariales y oportunidades B2B con Avizora: cruce de fuentes públicas, clasificación de señales, priorización y alertas.",
+    a: <>Evolucionó desde la comercialización de información empresarial (BaseDeDatosChile, Findatos) hacia la interpretación de señales empresariales y oportunidades B2B con Avizora: cruce de fuentes públicas, clasificación de señales, priorización y alertas.</>,
+  },
+  {
+    q: "¿Cuál es su estilo de liderazgo?",
+    plain: "Lidera personas, no solo proyectos: busca conocer el propósito y las motivaciones de cada profesional y conectarlos con los objetivos del negocio. Ha liderado directamente equipos de tres a cinco profesionales y coordinado indirectamente hasta quince.",
+    a: <>Lidera personas, no solo proyectos: busca conocer el propósito y las motivaciones de cada profesional y conectarlos con los objetivos del negocio. Ha liderado directamente equipos de tres a cinco profesionales y coordinado indirectamente hasta quince. <Link href="/liderazgo">Ver su metodología</Link>.</>,
+  },
+];
+
+export default function SobreMi() {
+  return (
+    <>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", about: { "@id": personId }, mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.plain } })) }} />
+      <PageHero crumbs={[{ name: "Sobre mí", path: "/sobre-mi" }]} kicker="Identidad profesional" title="Nelson González Rodríguez." intro={site.tagline} />
+
+      <section className="pb-24">
+        <div className="container-x grid gap-16 lg:grid-cols-12">
+          <Reveal className="lg:col-span-4"><Portrait /></Reveal>
+          <div className="lg:col-span-8">
+            <dl className="grid gap-px bg-paper/10 font-mono text-xs sm:grid-cols-2">
+              {[["Nombre", site.person], ["País", "Chile"], ["Experiencia", "≈ 15 años en marketing digital"], ["Formación", "Diseño · Diseño y Programación Multimedia (INACAP)"], ["Especialidades", "Inbound · SEO/GEO · Growth · Automatización · Sales Intelligence · IA aplicada"], ["Busca", site.targetRoles.slice(0, 4).join(" · ")]].map(([k, v]) => (
+                <div key={k} className="bg-ink p-5"><dt className="uppercase tracking-[0.14em] text-mute">{k}</dt><dd className="mt-2 text-sm text-paper/90">{v}</dd></div>
+              ))}
+            </dl>
+            <div className="mt-16 divide-y divide-paper/10 border-y hairline">
+              {FAQ.map((f, i) => (
+                <details key={f.q} className="group py-6" open={i === 0}>
+                  <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 [&::-webkit-details-marker]:hidden">
+                    <h2 className="font-display text-2xl leading-tight md:text-3xl">{f.q}</h2>
+                    <span className="font-mono text-lime transition-transform group-open:rotate-45" aria-hidden>+</span>
+                  </summary>
+                  <p className="mt-4 max-w-3xl text-lg leading-relaxed text-paper/75 [&_a]:text-lime [&_a]:underline-offset-4 hover:[&_a]:underline">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="metricas" className="scroll-mt-24 border-t hairline py-24 md:py-32">
+        <div className="container-x">
+          <SectionHead kicker="Resultados profesionales" title="Las 13 cifras, con su ficha." intro="Histórica: ocurrió en un periodo pasado. Reportada: informada por Nelson, con evidencia pendiente de adjuntar. Ninguna cifra se presenta como auditada." />
+          <div className="mt-16"><MetricsGrid items={metrics} /></div>
+        </div>
+      </section>
+
+      {site.showPersonalStory && <section className="border-t hairline py-24 md:py-32">
+        <div className="container-x grid gap-16 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <p className="eyebrow"><span className="text-lime">La persona detrás del profesional</span></p>
+            <h2 className="mt-6 font-display text-[clamp(2.2rem,4.6vw,4.2rem)] font-medium leading-[0.95]">Reinventarse también es una competencia.</h2>
+          </div>
+          <div className="space-y-5 text-lg leading-relaxed text-mute md:col-span-7">
+            <p>Mi trayectoria no solamente está marcada por los negocios y la tecnología, sino también por mi capacidad de reinventarme.</p>
+            <p>Mi proceso de recuperación me ha enseñado a escuchar, reconocer mis errores, desarrollar disciplina, gestionar mis emociones y comprender mejor a las personas.</p>
+            <p>De esa experiencia nació <Link href="/proyectos/sinadicciones" className="text-lime underline-offset-4 hover:underline">SinAdicciones.org</Link>, un proyecto que conecta mi conocimiento profesional con un propósito personal.</p>
+            <p className="text-paper/90">Mis valores fundamentales son la sinceridad, la familia y la justicia.</p>
+            <p>Quiero aportar a organizaciones donde la innovación tecnológica y el desarrollo humano puedan avanzar juntos.</p>
+          </div>
+        </div>
+      </section>}
+    </>
+  );
+}

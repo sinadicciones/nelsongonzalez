@@ -1,0 +1,94 @@
+# THE NELSON EXPERIMENT
+
+Portafolio ejecutivo de **Nelson González Rodríguez**: marketing digital, growth, data e IA.
+Este no es un currículum. Es una campaña de marketing.
+
+**Dominio objetivo:** nelsongonzalez.cl · **Estado:** Fase 1 (experiencia visual y SEO)
+
+## Stack
+
+| Capa | Tecnología | Por qué |
+|---|---|---|
+| Framework | Next.js 16 (App Router) | Todas las páginas se generan como **HTML estático (SSG)**: los crawlers reciben el contenido completo sin ejecutar JS |
+| Estilos | Tailwind CSS 4 | Tokens de marca en `app/globals.css` (`@theme`) |
+| Animación | Motion (Framer Motion) | Respeta `prefers-reduced-motion`; el contenido sigue visible sin JS (`<noscript>`) |
+| Logos | simple-icons (CC0) | Logos oficiales; si una marca no está disponible, se muestra solo su nombre |
+| Hosting | Vercel | Despliegue automático desde GitHub |
+
+## Desarrollo
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # build de producción (verifica tipos)
+```
+
+Variable opcional: `NEXT_PUBLIC_SITE_URL` (por defecto `https://nelsongonzalez.cl`).
+
+## Dónde se edita el contenido (Fase 1)
+
+Todo el contenido vive en `content/`, tipado. En una fase posterior estos tipos pasan a ser el esquema del CMS `/admin`.
+
+| Archivo | Contenido |
+|---|---|
+| `content/site.ts` | Nombre, metadatos, **disponibilidad laboral**, foto, correo, agendamiento, perfiles `sameAs`, visibilidad de la historia personal |
+| `content/metrics.ts` | 13 métricas con ficha de evidencia (proyecto, periodo, fuente, fecha, estado) |
+| `content/projects.ts` | 9 proyectos. Los campos `null` se muestran como «Pendiente de confirmar» |
+| `content/avizora.ts` | Caso Avizora: fuentes, pipeline, señales, scoring, industrias, planes, funnel e integraciones |
+| `content/timeline.ts` | 8 capítulos de la trayectoria |
+| `content/skills.ts` | Herramientas, niveles autoevaluados y áreas |
+| `content/xray.ts` | Fichas de Marketing X-Ray por componente |
+
+**Foto real:** copia la imagen a `public/nelson/portrait-bw.jpg` y define `portrait.src` en `content/site.ts`. Mientras no exista, se muestra una composición tipográfica (nunca un rostro generado).
+
+## Mapa del sitio
+
+`/` · `/sobre-mi` · `/trayectoria` · `/proyectos` · `/proyectos/[slug]` (9) · `/skills` · `/liderazgo` · `/contacto` · `/privacidad`
+En construcción (`noindex`): `/lab`, `/insights`.
+
+## SEO y GEO implementado
+
+- HTML estático por URL, con title, description, canonical y Open Graph propios
+- Imagen Open Graph generada (`app/opengraph-image.tsx`) y favicon con el monograma
+- JSON-LD: `Person` + `WebSite` (global), `ProfilePage` (home), `FAQPage` (/sobre-mi), `BreadcrumbList`, `CollectionPage`, `WebPage` + `SoftwareApplication`/`Organization` por proyecto
+- `/sobre-mi` es la página de identidad para agentes: respuestas claras a «¿Quién es Nelson González Rodríguez?» y otras preguntas
+- `sitemap.xml` y `robots.txt`: buscadores y buscadores con IA (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, Claude-SearchBot…) permitidos; **bots de entrenamiento bloqueados** (`ALLOW_AI_TRAINING` en `app/robots.ts`)
+- Los previews de Vercel envían `X-Robots-Tag: noindex` y un robots.txt que bloquea todo; solo `VERCEL_ENV=production` se indexa
+- 404 real y redirecciones 308 (`next.config.ts`)
+- El test A/B no altera el HTML indexable: el servidor siempre entrega la variante A (sin cloaking)
+
+## Funcionalidades de la Fase 1
+
+- **Marketing X-Ray**: interruptor en el header, animación de escaneo y fichas técnicas por componente (objetivo, estrategia, hipótesis, KPI, eventos, tecnología y estado real)
+- **EXP-001 (A/B del hero)**: asignación aleatoria persistente (localStorage), declarada al visitante; `?variante=A|B` muestra cada variante sin contar en la muestra. **Todavía no se miden resultados** (Fase 3)
+- **Eventos**: `lib/track.ts` encola eventos en `window.dataLayer` (listo para GA4/GTM), sin datos personales. **No se envían a ningún servicio todavía**
+- **Avizora**: grafo animado de fuentes, pipeline con estado (publicado / conceptual), radar de 12 señales, demo de scoring, demo «un mismo acontecimiento, múltiples oportunidades», 17 industrias, planes, funnel, SEO e integraciones
+- Contadores animados, tipografía cinética, manifiesto activado por scroll, parallax, marquesina de logos, CTAs magnéticos, cursor en escritorio y transiciones entre páginas
+
+## Verificación de datos
+
+| Dato | Estado |
+|---|---|
+| Métricas profesionales (USD, suscriptores, seguidores…) | Reportadas por Nelson, **evidencia pendiente** |
+| Métricas de Avizora (836.697 / 55.375 / 29.228 / 17) | Publicadas en avizora.cl según la consulta del 12-12-2026. Ese mismo día la portada mostraba 55.510 señales y 29.116 empresas con señales activas; son cifras en vivo |
+| Fuentes de Avizora | Las 12 listadas en la portada; **CMF por confirmar** |
+| Planes y precios de Avizora | Leídos de avizora.cl/precios el 12-12-2026 |
+| Componentes del pipeline y factores del scoring | Pendientes de confirmar con el backend |
+| Integraciones de Avizora | Solo compatibilidades vía CSV, API, Zapier o webhooks, **no conectores nativos** |
+| Capturas de pantalla | Reales, tomadas el 12-12-2026 |
+
+## Pendiente (información de Nelson)
+
+- Fotografía oficial en blanco y negro
+- Correo público de contacto y link de agendamiento
+- Perfiles oficiales para `sameAs` (LinkedIn, etc.)
+- Fechas de creación de cada proyecto y URL de TuCumpleañosFeliz, PlanSobrio e InboundMarketingChile
+- Evidencias (capturas o documentos) de cada métrica
+- Stack real de cada proyecto
+- Confirmar fuentes y algoritmo de Avizora con su backend
+
+## Próximas fases
+
+2. Marketing X-Ray ampliado y `/lab` · 3. A/B con medición, GA4 y dashboard · 4. Resend, suscripciones, flujos y agendamiento · 5. Asistente IA con base de conocimiento · 6. Insights (CMS editorial) · 7. Validación.
+
+> **Nota sobre avizora.cl:** el sitio es una SPA que entrega el mismo HTML (solo el JSON-LD de Organization) en todas las URLs. Si eso no se resuelve con prerender o SSR, es probable que debilite su SEO escalable, y conviene revisarlo.

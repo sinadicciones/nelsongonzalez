@@ -1,0 +1,392 @@
+/**
+ * Proyectos. Los campos `null` se muestran como "Pendiente de confirmar":
+ * el sitio nunca rellena huecos con datos inventados.
+ */
+
+export type ProjectStatus = "activo" | "histórico" | "en desarrollo" | "por confirmar";
+
+export type PublishedFact = { value: string; label: string; source: string; checkedAt: string };
+
+export type Project = {
+  slug: string;
+  name: string;
+  domain: string;
+  url: string;
+  tier: "insignia" | "complementario";
+  status: ProjectStatus;
+  role: string;
+  /** Relación de Nelson con el proyecto: propio, agencia o cliente. */
+  relation: "Proyecto propio (fundador)" | "Proyecto propio" | "Por confirmar";
+  createdAt: string | null;
+  category: string;
+  headline: string;
+  summary: string;
+  problem: string;
+  opportunity: string;
+  valueProp: string;
+  solution: string;
+  contribution: string[];
+  stack: string[] | null;
+  commercial: string | null;
+  funnel: string[] | null;
+  monetization: string | null;
+  skills: string[];
+  reportedResults: { value: string; label: string }[];
+  publishedFacts: PublishedFact[];
+  learnings: string | null;
+  screenshot: string | null;
+  seo: { title: string; description: string };
+};
+
+const CHECKED = "2026-12-12";
+
+export const projects: Project[] = [
+  {
+    slug: "avizora",
+    name: "Avizora",
+    domain: "avizora.cl",
+    url: "https://avizora.cl",
+    tier: "insignia",
+    status: "activo",
+    role: "Fundador · Producto, datos y marketing",
+    relation: "Proyecto propio (fundador)",
+    createdAt: null,
+    category: "Sales Intelligence B2B · SaaS",
+    headline: "De vender datos a construir inteligencia comercial.",
+    summary:
+      "Un radar B2B que transforma acontecimientos empresariales en oportunidades comerciales contextualizadas.",
+    problem:
+      "Las empresas prospectan con bases de datos estáticas. Saber qué empresas existen no dice cuándo una propuesta puede ser relevante.",
+    opportunity:
+      "Cruzar fuentes públicas, automatización e IA para detectar señales comerciales: pasar de «¿a quién le vendo?» a «¿quién podría necesitar lo que vendo ahora, y por qué?».",
+    valueProp: "Contactar con una razón concreta, en el momento adecuado y con una conversación relevante.",
+    solution:
+      "Plataforma de Sales Intelligence que monitorea acontecimientos empresariales, cruza fuentes, clasifica señales y entrega oportunidades según el perfil comercial de cada usuario.",
+    contribution: [
+      "Detección de la oportunidad y concepto de producto",
+      "Arquitectura de datos y desarrollo asistido por IA",
+      "Modelo de negocio SaaS y estrategia de precios",
+      "Estrategia de adquisición: SEO, contenidos y landings por industria",
+    ],
+    stack: null,
+    commercial: "Product-Led Growth: herramientas gratuitas, prueba de 7 días y planes por suscripción.",
+    funnel: ["Descubrimiento", "Consideración", "Decisión", "Retención", "Expansión"],
+    monetization: "Suscripción mensual o anual: Gratis, Pro, Business y Enterprise.",
+    skills: ["Sales Intelligence", "Signal-Based Marketing", "Product-Led Growth", "SEO escalable", "SaaS", "IA aplicada"],
+    reportedResults: [],
+    publishedFacts: [
+      { value: "836.697", label: "empresas indexadas (universo)", source: "Portada de avizora.cl", checkedAt: CHECKED },
+      { value: "55.375", label: "señales detectadas en los últimos 90 días", source: "Portada de avizora.cl", checkedAt: CHECKED },
+      { value: "29.228", label: "empresas con señales activas", source: "Portada de avizora.cl", checkedAt: CHECKED },
+      { value: "17", label: "industrias con páginas especializadas", source: "Navegación de avizora.cl", checkedAt: CHECKED },
+    ],
+    learnings: null,
+    screenshot: "/projects/avizora.webp",
+    seo: {
+      title: "Avizora: de vender datos a inteligencia comercial B2B",
+      description:
+        "Caso de estudio de Avizora.cl, plataforma de Sales Intelligence B2B creada por Nelson González Rodríguez: señales empresariales, arquitectura de datos, scoring, SaaS y SEO escalable.",
+    },
+  },
+  {
+    slug: "sinadicciones",
+    name: "SinAdicciones",
+    domain: "sinadicciones.org",
+    url: "https://sinadicciones.org",
+    tier: "insignia",
+    status: "activo",
+    role: "Fundador · Growth, contenidos y producto",
+    relation: "Proyecto propio (fundador)",
+    createdAt: null,
+    category: "Growth Marketing · Impacto social",
+    headline: "Crecimiento orgánico con propósito.",
+    summary:
+      "Ecosistema digital de información, orientación y conexión con recursos especializados en recuperación de adicciones.",
+    problem:
+      "Las personas que enfrentan una adicción —y sus familias— no saben por dónde empezar, y la información disponible es dispersa o estigmatizante.",
+    opportunity:
+      "Una comunidad que necesita orientación sin juicios, y una oferta de centros y profesionales difícil de comparar.",
+    valueProp: "Orientación gratuita, confidencial y sin juicios, conectada con recursos especializados.",
+    solution:
+      "Contenido diario, videos educativos, herramientas gratuitas, directorio de centros y profesionales, automatización de email, comunidades de WhatsApp y servicios de orientación y tratamiento online.",
+    contribution: [
+      "Estrategia de contenidos y producción audiovisual",
+      "Construcción de comunidad y colaboraciones con influencers",
+      "Diseño del Reto de 21 días y sus automatizaciones",
+      "Desarrollo del directorio y las herramientas",
+    ],
+    stack: null,
+    commercial: "Directorio de centros y profesionales, y servicios de orientación y tratamiento online.",
+    funnel: ["Contenido", "Comunidad", "Herramienta gratuita", "Suscripción", "Contenido personalizado", "Orientación y servicios"],
+    monetization: null,
+    skills: ["Growth Marketing", "Content Marketing", "Community Building", "Inbound Marketing", "Automatización", "Storytelling"],
+    reportedResults: [
+      { value: "≈ 200K", label: "seguidores en 4 meses (orgánico)" },
+      { value: "≈ 20K", label: "suscriptores en 6 meses" },
+      { value: "+1M", label: "reproducciones en varios videos" },
+      { value: "≈ 3.000", label: "participantes en el Reto de 21 días" },
+    ],
+    publishedFacts: [
+      { value: "177+", label: "centros listados", source: "Portada de sinadicciones.org", checkedAt: CHECKED },
+      { value: "9", label: "regiones con centros", source: "Portada de sinadicciones.org", checkedAt: CHECKED },
+    ],
+    learnings: null,
+    screenshot: "/projects/sinadicciones.webp",
+    seo: {
+      title: "SinAdicciones.org: growth marketing e impacto social",
+      description:
+        "Cómo Nelson González Rodríguez construyó SinAdicciones.org: crecimiento orgánico, comunidad, contenido audiovisual, automatización y el Reto de 21 días.",
+    },
+  },
+  {
+    slug: "basededatoschile",
+    name: "BaseDeDatosChile",
+    domain: "basededatoschile.cl",
+    url: "https://basededatoschile.cl",
+    tier: "insignia",
+    status: "activo",
+    role: "Fundador · Ecommerce, SEO y gestión comercial",
+    relation: "Proyecto propio (fundador)",
+    createdAt: null,
+    category: "Ecommerce B2B · Resultados comerciales",
+    headline: "Convertir marketing en ingresos.",
+    summary: "Plataforma de soluciones de información empresarial B2B: de Wix a Shopify y a una plataforma propia con IA.",
+    problem: "Las empresas necesitaban nuevos canales digitales de adquisición comercial, sobre todo cuando la pandemia cerró los canales presenciales.",
+    opportunity: "Una demanda creciente de información empresarial para prospección, con búsquedas competitivas aún poco trabajadas.",
+    valueProp: "Información empresarial B2B lista para usar, segmentada por rubro, región y cargo.",
+    solution: "Ecommerce B2B con estrategia SEO, inbound marketing, email marketing y automatización comercial.",
+    contribution: [
+      "Estrategia SEO y de contenidos",
+      "Ecommerce y gestión comercial",
+      "Email marketing y automatización",
+      "Migración tecnológica: Wix → Shopify → plataforma propia con IA",
+    ],
+    stack: ["Wix", "Shopify", "Plataforma propia desarrollada con IA"],
+    commercial: "Inbound + SEO + email marketing hacia equipos comerciales B2B.",
+    funnel: null,
+    monetization: "Venta de productos de información empresarial.",
+    skills: ["SEO", "Ecommerce", "Inbound Marketing", "Email Marketing", "Gestión comercial", "Optimización de costos"],
+    reportedResults: [
+      { value: "USD 15K", label: "facturación mensual alcanzada (pandemia)" },
+      { value: "+1.000", label: "clientes" },
+      { value: "+15K", label: "suscriptores" },
+    ],
+    publishedFacts: [
+      { value: "800.000+", label: "contactos verificados publicados en el sitio", source: "Metadatos de basededatoschile.cl", checkedAt: CHECKED },
+    ],
+    learnings:
+      "Migrar a una plataforma propia reduce la dependencia de proveedores externos, pero no implica costo operativo cero: mover la plataforma también traslada responsabilidades.",
+    screenshot: "/projects/basededatoschile.webp",
+    seo: {
+      title: "BaseDeDatosChile.cl: ecommerce B2B y resultados comerciales",
+      description:
+        "Caso de BaseDeDatosChile.cl: SEO, inbound marketing, ecommerce y la evolución Wix → Shopify → plataforma propia con IA. Por Nelson González Rodríguez.",
+    },
+  },
+  {
+    slug: "findatos",
+    name: "Findatos",
+    domain: "findatos.com",
+    url: "https://findatos.com",
+    tier: "complementario",
+    status: "activo",
+    role: "Fundador · Producto, SEO y monetización",
+    relation: "Proyecto propio (fundador)",
+    createdAt: null,
+    category: "Data · Monetización por acceso",
+    headline: "Búsqueda de información como producto digital.",
+    summary: "Plataforma digital de búsqueda y acceso a información, con monetización por acceso y relación tecnológica con Avizora.",
+    problem: "Encontrar información de contacto y de empresas en Chile era lento y fragmentado.",
+    opportunity: "Búsquedas de alta intención —como «rutificador»— con demanda constante.",
+    valueProp: "Búsqueda rápida con acceso pagado a la información.",
+    solution: "Buscador con monetización por acceso, SEO orientado a búsquedas de intención e integración de datos.",
+    contribution: ["Desarrollo de producto", "SEO y GEO", "Automatización e integración de datos", "Modelo de monetización"],
+    stack: null,
+    commercial: null,
+    funnel: null,
+    monetization: "Pago por acceso a la información.",
+    skills: ["Product Development", "SEO", "GEO", "Integración de datos", "Monetización"],
+    reportedResults: [{ value: "Top 3", label: "en «rutificador» y «rutificador de empresas» (pendiente de respaldo)" }],
+    publishedFacts: [
+      { value: "1,18 M", label: "empresas publicadas en el sitio", source: "Metadatos de findatos.com", checkedAt: CHECKED },
+    ],
+    learnings: null,
+    screenshot: "/projects/findatos.webp",
+    seo: {
+      title: "Findatos.com: data, SEO y monetización por acceso",
+      description: "Findatos.com, plataforma de búsqueda de información creada por Nelson González Rodríguez: producto, SEO, GEO y monetización.",
+    },
+  },
+  {
+    slug: "analizatext",
+    name: "Analizatext",
+    domain: "analizatext.com",
+    url: "https://analizatext.com",
+    tier: "complementario",
+    status: "activo",
+    role: "Fundador · Producto, IA y marketing",
+    relation: "Proyecto propio (fundador)",
+    createdAt: null,
+    category: "IA aplicada a la comunicación",
+    headline: "De una función genérica de IA a una experiencia especializada.",
+    summary: "Plataforma de análisis de conversaciones: patrones comunicacionales, dinámicas y recomendaciones para comunicarse mejor.",
+    problem: "Las herramientas de IA genéricas no ofrecen una experiencia pensada para entender conversaciones en español.",
+    opportunity: "Un modelo de negocio internacional sin una versión especializada, visual y contextualizada para hispanohablantes.",
+    valueProp: "Entender patrones de comunicación de forma visual y accesible.",
+    solution: "Análisis de conversaciones, identificación de patrones, visualización de dinámicas grupales, recomendaciones e informes premium.",
+    contribution: ["Detección de la oportunidad", "Diseño de producto y UX/UI", "Integración de IA", "Marketing emocional y contenido audiovisual con IA"],
+    stack: null,
+    commercial: "Adquisición por curiosidad emocional, identificación y entretenimiento social.",
+    funnel: null,
+    monetization: "Funcionalidades e informes premium.",
+    skills: ["Product Development", "Marketing emocional", "UX/UI", "IA", "Monetización", "Producción creativa"],
+    reportedResults: [{ value: "≈ USD 500", label: "inversión aproximada de desarrollo · ≈ 1 mes" }],
+    publishedFacts: [],
+    learnings: "Es una herramienta de comunicación y autoconocimiento. No es un diagnóstico psicológico ni reemplaza una terapia.",
+    screenshot: "/projects/analizatext.webp",
+    seo: {
+      title: "Analizatext.com: IA aplicada a la comunicación",
+      description: "Analizatext.com, plataforma de análisis de conversaciones con IA creada por Nelson González Rodríguez.",
+    },
+  },
+  {
+    slug: "borrame",
+    name: "Bórrame",
+    domain: "borra-me.com",
+    url: "https://borra-me.com",
+    tier: "complementario",
+    status: "activo",
+    role: "Fundador · Producto y automatización",
+    relation: "Proyecto propio (fundador)",
+    createdAt: null,
+    category: "Privacidad digital · Innovación centrada en el usuario",
+    headline: "Escuchar al usuario y convertirlo en producto.",
+    summary: "Plataforma que facilita solicitudes relacionadas con la eliminación de información personal en Internet.",
+    problem: "Las personas no saben por qué aparecen sus datos en Internet ni cómo pedir que los eliminen.",
+    opportunity: "Una necesidad detectada al escuchar a usuarios de plataformas de datos.",
+    valueProp: "Gestionar las solicitudes de eliminación en un solo lugar.",
+    solution: "Automatización de solicitudes, integración de APIs, correos transaccionales y una experiencia de usuario simple.",
+    contribution: ["Detección de la oportunidad", "Automatización de solicitudes", "Integración de APIs", "UX y correos transaccionales"],
+    stack: null,
+    commercial: null,
+    funnel: [
+      "Descubrimiento: ¿por qué aparecen mis datos en Internet?",
+      "Consideración: ¿cómo solicito su eliminación?",
+      "Decisión: Bórrame gestiona el proceso",
+    ],
+    monetization: "Pago único publicado en el sitio.",
+    skills: ["Detección de oportunidades", "Automatización", "APIs", "UX", "Privacidad digital"],
+    reportedResults: [{ value: "≈ USD 500", label: "inversión aproximada de desarrollo · ≈ 1 mes" }],
+    publishedFacts: [],
+    learnings: "Bórrame gestiona solicitudes; no puede garantizar la eliminación efectiva ni plazos legales, que dependen de cada tercero.",
+    screenshot: "/projects/borrame.webp",
+    seo: {
+      title: "Bórrame (borra-me.com): privacidad digital centrada en el usuario",
+      description: "Bórrame, plataforma para gestionar solicitudes de eliminación de datos personales, creada por Nelson González Rodríguez.",
+    },
+  },
+  {
+    slug: "tucumpleanosfeliz",
+    name: "TuCumpleañosFeliz",
+    domain: "tucumpleanosfeliz.cl",
+    url: "https://tucumpleanosfeliz.cl",
+    tier: "complementario",
+    status: "histórico",
+    role: "Fundador · Inbound, desarrollo y ventas",
+    relation: "Proyecto propio (fundador)",
+    createdAt: null,
+    category: "Inbound antes de la IA",
+    headline: "Inbound marketing antes de la IA.",
+    summary: "Directorio de proveedores y ofertas de cumpleaños que conectaba la demanda de las personas con empresas proveedoras.",
+    problem: "Organizar un cumpleaños exigía buscar proveedores uno por uno.",
+    opportunity: "Una fecha predecible y emocional: el cumpleaños.",
+    valueProp: "Ofertas personalizadas según fecha e intereses.",
+    solution: "Directorio de proveedores y captación de usuarios con ofertas personalizadas.",
+    contribution: ["Estrategia inbound y SEO", "Coordinación de desarrollo", "Ventas a proveedores", "Gestión operativa y de equipo"],
+    stack: null,
+    commercial: "Venta de visibilidad a empresas proveedoras.",
+    funnel: null,
+    monetization: null,
+    skills: ["Inbound Marketing", "SEO", "Liderazgo", "Ventas", "Gestión operativa"],
+    reportedResults: [
+      { value: "+50K", label: "suscriptores" },
+      { value: "≈ 2.000", label: "visitas diarias" },
+      { value: "≈ USD 10.000", label: "inversión aproximada · ≈ 3 meses de desarrollo" },
+    ],
+    publishedFacts: [],
+    learnings: "Fue la primera experiencia importante de liderazgo, coordinando desarrollo, ventas y operación al mismo tiempo.",
+    screenshot: null,
+    seo: {
+      title: "TuCumpleañosFeliz.cl: inbound marketing antes de la IA",
+      description: "Proyecto histórico de Nelson González Rodríguez: directorio de cumpleaños con más de 50.000 suscriptores reportados.",
+    },
+  },
+  {
+    slug: "plansobrio",
+    name: "PlanSobrio",
+    domain: "plansobrio.com",
+    url: "https://plansobrio.com",
+    tier: "complementario",
+    status: "por confirmar",
+    role: "Fundador",
+    relation: "Proyecto propio",
+    createdAt: null,
+    category: "Comunidad · Estilos de vida sobrios",
+    headline: "Comunidad y productos para estilos de vida sobrios.",
+    summary: "Comunidad y desarrollo de productos relacionados con estilos de vida sobrios.",
+    problem: "Pendiente de documentar.",
+    opportunity: "Pendiente de documentar.",
+    valueProp: "Pendiente de documentar.",
+    solution: "Pendiente de documentar.",
+    contribution: [],
+    stack: null,
+    commercial: null,
+    funnel: null,
+    monetization: null,
+    skills: ["Community Building", "Product Development"],
+    reportedResults: [],
+    publishedFacts: [],
+    learnings: null,
+    screenshot: null,
+    seo: {
+      title: "PlanSobrio.com",
+      description: "PlanSobrio.com: comunidad y productos relacionados con estilos de vida sobrios.",
+    },
+  },
+  {
+    slug: "inbound-marketing-chile",
+    name: "InboundMarketingChile",
+    domain: "inboundmarketingchile.cl",
+    url: "https://inboundmarketingchile.cl",
+    tier: "complementario",
+    status: "histórico",
+    role: "Creador y autor",
+    relation: "Proyecto propio",
+    createdAt: null,
+    category: "Divulgación · Inbound marketing",
+    headline: "Educar a un mercado antes de venderle.",
+    summary: "Blog creado para divulgar y posicionar el inbound marketing en Chile cuando la metodología aún era poco conocida.",
+    problem: "La metodología inbound era prácticamente desconocida en Chile.",
+    opportunity: "Ser una de las primeras voces en español que la explicaran al mercado local.",
+    valueProp: "Inbound marketing explicado para empresas chilenas.",
+    solution: "Blog educativo, columnas en Startup Daily, charlas en la Universidad Mayor y contenidos para empresas.",
+    contribution: ["Creación del blog y sus contenidos", "Columnas y charlas", "Posicionamiento orgánico"],
+    stack: null,
+    commercial: null,
+    funnel: null,
+    monetization: null,
+    skills: ["Inbound Marketing", "Marketing de contenidos", "SEO", "Divulgación"],
+    reportedResults: [],
+    publishedFacts: [],
+    learnings: "La inspiración llegó tras una conferencia de Brian Halligan, fundador de HubSpot, quien le entregó y autografió su libro.",
+    screenshot: null,
+    seo: {
+      title: "InboundMarketingChile.cl: divulgación del inbound marketing en Chile",
+      description: "Proyecto histórico de Nelson González Rodríguez para educar al mercado chileno sobre inbound marketing.",
+    },
+  },
+];
+
+export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
+export const flagship = projects.filter((p) => p.tier === "insignia");
+export const complementary = projects.filter((p) => p.tier === "complementario");
