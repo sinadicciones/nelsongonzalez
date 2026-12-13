@@ -2,15 +2,15 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
-  audiences, countries, fixes, fixFor, geoPage, hostOf, norm, overallScore, platforms, presenceScore, scoreBand, yesNo,
-  type Check, type GeoAnswer, type GeoInput, type GeoReport, type Platform,
+  audiences, countries, engineLabel, fixes, fixFor, geoPage, hostOf, norm, otherAssistants, overallScore, platforms, presenceScore, scoreBand, yesNo,
+  type Check, type Engine, type GeoAnswer, type GeoInput, type GeoReport, type Platform, type Slot,
 } from "@/content/geo";
 import { track } from "@/lib/track";
 
 const CONSENT = "Autorizo a Nelson González Rodríguez a recibir esta auditoría con mi nombre y correo para preparar una posible reunión. No es una suscripción.";
 const BOOK = "/agendar-reunion?modalidad=proyecto";
 
-type Scan = { ref: string; checks: Check[]; tech: number; partial: boolean; detected: Platform | null; queries: string[]; finalUrl: string; ai: boolean };
+type Scan = { ref: string; checks: Check[]; tech: number; partial: boolean; detected: Platform | null; queries: string[]; finalUrl: string; ai: boolean; slots?: Slot[]; report?: boolean };
 type AskState = { status: "wait" | "done" | "error"; answer?: GeoAnswer };
 type Phase = "form" | "scanning" | "results" | "error" | "limit" | "unreachable";
 
@@ -64,8 +64,9 @@ export function GeoAudit() {
     track("geo_audit_scanned", { status: String(s.tech) });
     if (!s.ai) { setReportState("off"); return; }
 
-    setAsks(s.queries.map(() => ({ status: "wait" })));
-    const answers = await Promise.all(s.queries.map(async (_, i) => {
+    const slots = s.slots ?? s.queries.map((_, q) => ({ q, engine: "claude" as const }));
+    setAsks(slots.map(() => ({ status: "wait" })));
+    const answers = await Promise.all(slots.map(async (_, i) => {
       try {
         const r = await post("/api/geo/ask", { ref: s.ref, i });
         if (!r.ok) throw new Error();
@@ -77,6 +78,7 @@ export function GeoAudit() {
         return null;
       }
     }));
+    if (s.report === false) { setReportState("off"); track("geo_audit_completed", { status: String(overallScore(s.tech, presenceScore(answers))) }); return; }
     setReportState("wait");
     try {
       const r = await post("/api/geo/report", { ref: s.ref });
@@ -107,18 +109,40 @@ export function GeoAudit() {
   const pending = asks.some((a) => a.status === "wait");
   const overall = overallScore(scan.tech, presence);
   const host = hostOf(scan.finalUrl);
+  const slots = scan.slots ?? scan.queries.map((_, q) => ({ q, engine: "claude" as Engine }));
+  const engines = [...new Set(slots.map((x) => x.engine))];
+  const perEngine = engines.map((e) => {
+    const done = asks.filter((a, i) => slots[i]?.engine === e && a.status === "done");
+    return { e, asked: done.length, mentions: done.filter((a) => a.answer?.mentioned).length };
+  });
 
   return (
     <div ref={top} className="scroll-mt-28 space-y-px" aria-live="polite">
-      <ScoreCard overall={overall} tech={scan.tech} presence={presence} pending={pending} partial={scan.partial} host={host} brand={f.brand} mentions={answers.filter((a) => a?.mentioned).length} asked={asks.filter((a) => a.status === "done").length} />
+      <ScoreCard overall={overall} tech={scan.tech} presence={presence} pending={pending} partial={scan.partial} host={host} brand={f.brand} mentions={answers.filter((a) => a?.mentioned).length} asked={asks.filter((a) => a.status === "done").length} perEngine={perEngine} />
 
       {asks.length > 0 && (
         <section className="bg-ink p-7 md:p-10">
-          <p className="eyebrow">Qué respondió la IA cuando un cliente preguntó</p>
-          <p className="mt-2 max-w-3xl text-sm text-mute">Preguntas reales a Claude con búsqueda web, sin nombrar tu marca. ChatGPT, Gemini y Perplexity pueden responder distinto.</p>
-          <div className="mt-6 grid gap-px bg-paper/10 lg:grid-cols-3">
-            {asks.map((a, i) => <AnswerCard key={i} q={scan.queries[i]} a={a} brand={f.brand} />)}
+          <p className="eyebrow">Qué respondieron {engines.map((e) => engineLabel[e]).join(" y ")} cuando un cliente preguntó</p>
+          <p className="mt-2 max-w-3xl text-sm text-mute">Preguntas reales, en este momento, con búsqueda web y sin nombrar tu marca.</p>
+          <div className="mt-6 space-y-px">
+            {scan.queries.map((q, qi) => (
+              <div key={qi} className="bg-paper/10">
+                <p className="bg-ink pb-3 pt-5 text-sm leading-relaxed text-paper/85"><span className="font-mono text-xs text-lime">0{qi + 1}</span> «{q}»</p>
+                <div className={`grid gap-px ${engines.length > 1 ? "md:grid-cols-2" : ""}`}>
+                  {slots.map((x, i) => (x.q === qi ? <AnswerCard key={i} engine={x.engine} a={asks[i] ?? { status: "wait" }} brand={f.brand} /> : null))}
+                </div>
+              </div>
+            ))}
           </div>
+        </section>
+      )}
+
+      {asks.length > 0 && !pending && (
+        <section className="border border-lime/40 bg-coal p-7 md:p-10">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-lime">¿Y las otras IA?</p>
+          <p className="mt-3 max-w-3xl font-display text-[clamp(1.5rem,3vw,2.2rem)] leading-tight">Esto es lo que dicen {engines.map((e) => engineLabel[e]).join(" y ")}. ¿Quieres saber qué dicen las otras IA? Hablemos.</p>
+          <p className="mt-3 max-w-2xl text-mute">{otherAssistants.slice(0, -1).join(", ")} y {otherAssistants[otherAssistants.length - 1]} usan otros modelos y otras fuentes, y pueden recomendar a empresas distintas. En una reunión revisamos tu marca en todas y armamos el plan para aparecer.</p>
+          <Link href={BOOK} className="btn-primary mt-6" data-event="meeting_started" data-event-id="geo-otras-ia">Quiero saber qué dicen las otras IA →</Link>
         </section>
       )}
 
@@ -233,7 +257,7 @@ function Choice({ label, options, value, onChange }: { label: string; options: r
 
 /* ───────── Resultados ───────── */
 
-function ScoreCard({ overall, tech, presence, pending, partial, host, brand, mentions, asked }: { overall: number; tech: number; presence: number | null; pending: boolean; partial: boolean; host: string; brand: string; mentions: number; asked: number }) {
+function ScoreCard({ overall, tech, presence, pending, partial, host, brand, mentions, asked, perEngine }: { overall: number; tech: number; presence: number | null; pending: boolean; partial: boolean; host: string; brand: string; mentions: number; asked: number; perEngine: { e: Engine; asked: number; mentions: number }[] }) {
   const pct = Math.max(0, Math.min(100, overall));
   return (
     <section className="bg-coal p-7 md:p-12">
@@ -244,7 +268,12 @@ function ScoreCard({ overall, tech, presence, pending, partial, host, brand, men
           <div className="absolute inset-0 flex flex-col items-center justify-center"><span className="font-display text-5xl">{overall}</span><span className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute">{pending ? "calculando" : scoreBand(overall)}</span></div>
         </div>
         <div>
-          <p className="font-display text-[clamp(1.6rem,3.4vw,2.6rem)] leading-tight">{pending ? `Preguntando a la IA por ${brand}…` : presence === null ? `${brand}: preparación técnica de ${tech}/100.` : mentions ? `La IA mencionó a ${brand} en ${mentions} de ${asked} preguntas.` : `La IA no mencionó a ${brand} en ninguna de las ${asked} preguntas.`}</p>
+          <p className="font-display text-[clamp(1.6rem,3.4vw,2.6rem)] leading-tight">{pending ? `Preguntando a ${perEngine.map((x) => engineLabel[x.e]).join(" y ") || "la IA"} por ${brand}…` : presence === null ? `${brand}: preparación técnica de ${tech}/100.` : mentions ? `${brand} apareció en ${mentions} de ${asked} respuestas.` : `Ni ${perEngine.map((x) => engineLabel[x.e]).join(" ni ")} mencionaron a ${brand}.`}</p>
+          {!pending && presence !== null && perEngine.length > 0 && (
+            <ul className="mt-3 flex flex-wrap gap-2 font-mono text-[11px]">
+              {perEngine.filter((x) => x.asked).map((x) => <li key={x.e} className={`border px-2 py-1 ${x.mentions ? "border-lime/60 text-lime" : "border-red-300/40 text-red-200"}`}>{engineLabel[x.e]}: {x.mentions}/{x.asked}</li>)}
+            </ul>
+          )}
           <dl className="mt-6 grid grid-cols-3 gap-px bg-paper/10 text-center">
             <div className="bg-ink p-4"><dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-mute">Técnico</dt><dd className="mt-1 font-display text-2xl">{tech}</dd></div>
             <div className="bg-ink p-4"><dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-mute">Presencia</dt><dd className="mt-1 font-display text-2xl">{presence ?? "—"}</dd></div>
@@ -257,14 +286,14 @@ function ScoreCard({ overall, tech, presence, pending, partial, host, brand, men
   );
 }
 
-function AnswerCard({ q, a, brand }: { q: string; a: AskState; brand: string }) {
+function AnswerCard({ engine, a, brand }: { engine: Engine; a: AskState; brand: string }) {
   const [open, setOpen] = useState(false);
   const x = a.answer;
   return (
     <div className="flex flex-col bg-coal p-6">
-      <p className="text-sm leading-relaxed text-paper/85">«{q}»</p>
-      {a.status === "wait" && <div className="mt-5"><Bar /><p className="mt-3 font-mono text-[11px] text-mute">Buscando en la web…</p></div>}
-      {a.status === "error" && <p className="mt-5 font-mono text-xs text-mute">No se pudo consultar esta pregunta.</p>}
+      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-paper">{engineLabel[engine]}</p>
+      {a.status === "wait" && <div className="mt-5"><Bar /><p className="mt-3 font-mono text-[11px] text-mute">{engineLabel[engine]} está buscando en la web…</p></div>}
+      {a.status === "error" && <p className="mt-5 font-mono text-xs text-mute">No se pudo consultar a {engineLabel[engine]} esta vez.</p>}
       {x && (
         <>
           <div className="mt-5 flex flex-wrap gap-2 font-mono text-[11px]">

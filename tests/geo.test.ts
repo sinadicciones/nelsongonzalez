@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  analyzeHtml, buildQueries, checkDefs, computeChecks, normalizeSiteUrl, overallScore, parseRobots, presenceScore, readAnswer, robotsAllows,
+  analyzeHtml, buildQueries, buildSlots, checkDefs, computeChecks, normalizeSiteUrl, overallScore, parseRobots, presenceScore, readAnswer, robotsAllows,
   sanitizeGeoInput, techScore, type ScanFacts,
 } from "../content/geo.ts";
 import { isPublicAddress } from "../lib/ip.ts";
@@ -95,4 +95,13 @@ test("lee la respuesta de la IA: mención, cita, lista de empresas y competidore
 test("solo se permiten direcciones IP públicas", () => {
   for (const ip of ["10.0.0.1", "127.0.0.1", "169.254.169.254", "172.16.5.4", "192.168.1.1", "100.64.0.1", "0.0.0.0", "::1", "fd00::1", "fe80::1", "::ffff:127.0.0.1"]) assert.equal(isPublicAddress(ip), false, ip);
   for (const ip of ["8.8.8.8", "190.98.1.1", "2606:4700::1111"]) assert.equal(isPublicAddress(ip), true, ip);
+});
+
+test("cada palabra clave se pregunta a cada motor y la respuesta guarda qué IA respondió", () => {
+  assert.deepEqual(buildSlots(2, ["chatgpt", "gemini"]), [{ q: 0, engine: "chatgpt" }, { q: 0, engine: "gemini" }, { q: 1, engine: "chatgpt" }, { q: 1, engine: "gemini" }]);
+  assert.deepEqual(buildSlots(3, []), []);
+  const a = readAnswer({ query: "q", text: "Acme es buena.\nEMPRESAS: Acme | Otra", citations: ["https://acme.cl/x"], results: [] }, { brand: "Acme", website: "https://acme.cl/", competitors: [] }, "gemini");
+  assert.equal(a.engine, "gemini");
+  assert.equal(a.mentioned, true);
+  assert.equal(a.cited, true);
 });

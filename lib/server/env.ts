@@ -15,6 +15,12 @@ export const env = {
   dryRun: process.env.EMAIL_DRY_RUN === "1",
   /** Fase 5 · Asistente con IA. */
   anthropicKey: process.env.ANTHROPIC_API_KEY || "",
+  /** Gemini (Google AI Studio): diagnóstico, chat, informe de la auditoría y respuestas de Gemini. */
+  geminiKey: process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY || "",
+  geminiModel: process.env.GEMINI_MODEL || "gemini-flash-latest",
+  /** ChatGPT (OpenAI): respuestas de ChatGPT con búsqueda web en la auditoría. */
+  openaiKey: process.env.OPENAI_API_KEY || "",
+  openaiModel: process.env.OPENAI_MODEL || "gpt-5-mini",
   /** Tope global de preguntas por día (control de costo). */
   assistantDailyCap: Math.max(0, Number(process.env.ASSISTANT_DAILY_CAP ?? 200) || 0),
   /** ASSISTANT_DISABLED=1 apaga el asistente sin redeploy de código. */
@@ -37,5 +43,9 @@ export const configured = () => ({
   notify: !!env.notify,
   cron: !!env.cronSecret,
   webhook: !!env.webhookSecret,
-  assistant: !!env.anthropicKey && !env.assistantDisabled,
+  /** Hay algún modelo para el diagnóstico y el chat (Gemini primero; Claude como respaldo). */
+  assistant: (!!env.geminiKey || !!env.anthropicKey) && !env.assistantDisabled,
+  gemini: !!env.geminiKey && !env.assistantDisabled,
+  openai: !!env.openaiKey && !env.assistantDisabled,
+  claude: !!env.anthropicKey && !env.assistantDisabled,
 });

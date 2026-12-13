@@ -151,7 +151,7 @@ Estado: **en prueba** hasta validarlo con la clave real en producción.
 - **Reglas:** no inventa cargos, fechas, títulos ni resultados; cita las cifras como reportadas; separa datos publicados por un proyecto de logros de Nelson; no presenta demos como resultados; no responde sobre datos personales ni salario.
 - **API:** `POST /api/assistant` (Claude vía `@anthropic-ai/sdk`, streaming de texto plano). Prompt caching sobre las reglas + base de conocimiento (deterministas). Fallback del servidor ante rechazos.
 - **Costo:** 10 preguntas / 10 min y 30 / día por visitante (hash de IP), tope global diario `ASSISTANT_DAILY_CAP` (200 por defecto), máximo 2.000 tokens de salida por respuesta, preguntas de hasta 500 caracteres e historial de 8 mensajes. La tabla `assistant_log` guarda solo tokens y estado, nunca el texto.
-- **Variables:** `ANTHROPIC_API_KEY` (obligatoria), `ASSISTANT_DAILY_CAP`, `ASSISTANT_DISABLED=1` para apagarlo. `GET /api/health` muestra `configured.assistant`.
+- **Variables:** `GEMINI_API_KEY` (principal; modelo en `GEMINI_MODEL`, por defecto `gemini-flash-latest`) o `ANTHROPIC_API_KEY` (respaldo), `ASSISTANT_DAILY_CAP`, `ASSISTANT_DISABLED=1` para apagarlo. `GET /api/health` muestra `configured.assistant`.
 
 ## Preparación para agentes de IA (GEO)
 
@@ -183,10 +183,10 @@ Variable opcional: `INSIGHTS_DRAFTS=0` oculta los borradores también en preview
 
 - **`/auditoria-visibilidad-ia`**: el visitante ingresa sitio, marca, tres palabras clave, país y ciudad (y, opcionalmente, plataforma, industria, público, negocio, competidores, contenido y perfil de Google). Acepta `?sitio=` y `?marca=` para precargar.
 - **Paso 1 · `/api/geo/scan`** (sin IA): lee la portada, robots.txt, sitemap y llms.txt con `lib/server/safe-fetch.ts` (solo http/https y puertos estándar, rechaza IP internas en cada conexión y en cada redirección, máx. 4 redirecciones, tiempo y tamaño limitados). Los chequeos, pesos y el puntaje están en `content/geo.ts` y se publican en la página. Si el sitio no responde, no se guarda nada ni se consulta a la IA.
-- **Paso 2 · `/api/geo/ask`** (una llamada por palabra clave): pregunta a Claude con la herramienta de búsqueda web, como lo haría un cliente y sin nombrar la marca; detecta mención, cita y competidores. No se presenta como respuesta de ChatGPT, Gemini ni Perplexity.
-- **Paso 3 · `/api/geo/report`**: diagnóstico y plan de solución con salida estructurada (JSON Schema) a partir de las mediciones. Sin precios.
+- **Paso 2 · `/api/geo/ask`** (una llamada por palabra clave y motor): pregunta a ChatGPT (Responses API de OpenAI con `web_search`) y a Gemini (con Google Search), como lo haría un cliente y sin nombrar la marca; detecta mención, cita y competidores. Cada respuesta indica qué IA respondió. Claude solo responde si no hay claves de OpenAI ni de Google (`lib/server/llm.ts`).
+- **Paso 3 · `/api/geo/report`** (Gemini; Claude como respaldo): diagnóstico y plan de solución con salida estructurada (JSON Schema) a partir de las mediciones. Sin precios.
 - **`/api/geo/send`**: envío opcional a Nelson (flujo 008); nombre y correo viajan solo en el correo.
-- Costos y abuso: 4 auditorías por hora y 10 al día por IP; cada llamada a la IA cuenta para `ASSISTANT_DAILY_CAP`. Usa la misma `ANTHROPIC_API_KEY`; sin ella, la herramienta entrega solo la parte técnica con sus soluciones.
+- Costos y abuso: 4 auditorías por hora y 10 al día por IP; cada llamada a la IA cuenta para `ASSISTANT_DAILY_CAP`. Variables: `OPENAI_API_KEY` (ChatGPT, modelo en `OPENAI_MODEL`, por defecto `gpt-5-mini`) y `GEMINI_API_KEY` (Gemini y el informe). Con ambas, cada palabra clave se pregunta a los dos (6 respuestas por auditoría) y la página invita a conversar para conocer las otras IA. Sin ninguna, usa `ANTHROPIC_API_KEY` como respaldo; sin claves, entrega solo la parte técnica con sus soluciones.
 - Tabla `geo_audits`, borrada a los 12 meses por el cron.
 - Prueba local con sitios en 127.0.0.1: `GEO_ALLOW_PRIVATE=1` (no tiene efecto en Vercel).
 
@@ -203,7 +203,7 @@ Variable opcional: `INSIGHTS_DRAFTS=0` oculta los borradores también en preview
 - Se basa solo en las respuestas: no visita el sitio del visitante. Guarda respuestas e informe en `diagnoses`, sin datos de contacto.
 - Envío opcional a Nelson (`/api/diagnosis/send`, flujo 007): nombre y correo viajan solo en el correo.
 - El asistente se integró aquí: chat debajo que responde sobre Nelson y, tras el diagnóstico, sobre el informe. `/lab/asistente` redirige (308).
-- Requiere `ANTHROPIC_API_KEY` (y `NOTIFY_EMAIL` para el envío). Sin la clave, la página ofrece agendar directamente.
+- Usa `GEMINI_API_KEY` (o `ANTHROPIC_API_KEY` como respaldo; y `NOTIFY_EMAIL` para el envío). Sin la clave, la página ofrece agendar directamente.
 
 ## Reorientación comercial · Fase D (ecosistema de datos)
 

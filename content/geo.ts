@@ -1,8 +1,20 @@
 /**
  * Auditoría de visibilidad en IA (GEO / LLMO). Lógica pura y textos: sin dependencias, testeable.
  * Reglas: el puntaje técnico sale de mediciones reales del sitio; la presencia sale de respuestas reales
- * de Claude con búsqueda web. Nada se simula ni se presenta como respuesta de ChatGPT, Gemini o Perplexity.
+ * de ChatGPT y Gemini con búsqueda web (sus API oficiales). Nada se simula ni se atribuye a otra IA.
  */
+
+/* ───────── Motores consultados ───────── */
+
+/** «claude» queda como respaldo cuando no hay claves de OpenAI ni de Google. */
+export type Engine = "chatgpt" | "gemini" | "claude";
+export const engineLabel: Record<Engine, string> = { chatgpt: "ChatGPT", gemini: "Gemini", claude: "Claude" };
+/** Cada respuesta es una pregunta (q) hecha a un motor. */
+export type Slot = { q: number; engine: Engine };
+export const buildSlots = (queries: number, engines: Engine[]): Slot[] =>
+  Array.from({ length: queries }, (_, q) => engines.map((engine) => ({ q, engine }))).flat();
+/** Asistentes que la auditoría no consulta: motivo para conversar. */
+export const otherAssistants = ["Claude", "Perplexity", "Copilot", "las respuestas con IA de Google"];
 
 /* ───────── Entrada ───────── */
 
@@ -365,6 +377,7 @@ export function techScore(checks: Check[]) {
 
 export type GeoAnswer = {
   query: string;
+  engine?: Engine;
   mentioned: boolean;
   cited: boolean;
   seen: boolean;
@@ -381,7 +394,7 @@ const matchesHost = (url: string, host: string) => {
 };
 
 /** Lee la respuesta: ¿nombra la marca?, ¿cita el dominio?, ¿lo vio en la búsqueda?, ¿qué competidores nombra? */
-export function readAnswer(a: { query: string; text: string; citations: string[]; results: string[] }, i: Pick<GeoInput, "brand" | "website" | "competitors">): GeoAnswer {
+export function readAnswer(a: { query: string; text: string; citations: string[]; results: string[] }, i: Pick<GeoInput, "brand" | "website" | "competitors">, engine?: Engine): GeoAnswer {
   const host = hostOf(i.website);
   const lines = a.text.split("\n");
   const listLine = lines.findIndex((l) => /^\s*EMPRESAS\s*:/i.test(l));
@@ -392,6 +405,7 @@ export function readAnswer(a: { query: string; text: string; citations: string[]
   const sources = [...new Set([...a.citations, ...a.results].map(hostOf).filter(Boolean))].slice(0, 12);
   return {
     query: a.query,
+    ...(engine ? { engine } : {}),
     mentioned: has(i.brand) || has(host),
     cited: a.citations.some((u) => matchesHost(u, host)),
     seen: a.results.some((u) => matchesHost(u, host)),
@@ -520,14 +534,14 @@ export type GeoReport = {
 export const geoPage = {
   path: "/auditoria-visibilidad-ia",
   title: "¿Te recomienda la IA cuando tus clientes preguntan?",
-  intro: "Ingresa tu marca, tu sitio y tres palabras clave. Reviso si los asistentes de IA pueden leer tu sitio, pregunto en tiempo real a una IA con búsqueda web por tus servicios y te entrego un puntaje, un diagnóstico y cómo resolver cada punto.",
+  intro: "Ingresa tu marca, tu sitio y tres palabras clave. Reviso si los asistentes de IA pueden leer tu sitio, pregunto en tiempo real a ChatGPT y a Gemini, con búsqueda web, por tus servicios y te entrego un puntaje, un diagnóstico y cómo resolver cada punto.",
   disclaimer: "Las respuestas de los asistentes de IA cambian según la pregunta, el momento y la persona. Este resultado es una muestra, no una medición definitiva, y no garantiza posiciones.",
 };
 
 export const geoFaq: { q: string; a: string }[] = [
   { q: "¿Qué es GEO o LLMO?", a: "GEO (Generative Engine Optimization) o LLMO (LLM Optimization) es optimizar tu sitio y tu presencia en internet para que los asistentes de IA, como ChatGPT, Gemini, Perplexity o Claude, entiendan tu negocio y lo mencionen o citen cuando alguien pregunta por lo que ofreces. Se apoya en el SEO: si los buscadores no te encuentran, los asistentes que buscan en la web tampoco." },
   { q: "¿Cómo aparecer en ChatGPT, Gemini y Perplexity?", a: "No hay un botón para aparecer. Lo que sí depende de ti: que sus rastreadores puedan leer tu sitio (robots.txt y firewall), que el contenido esté en texto y no solo en JavaScript, que cada servicio tenga una página que responda la pregunta del cliente, que tu empresa esté descrita con datos estructurados y que otros sitios confiables te mencionen: directorios, medios, reseñas y comparativas." },
-  { q: "¿Esta auditoría consulta a ChatGPT, Gemini o Perplexity?", a: "No directamente. La presencia se mide preguntando en tiempo real a Claude con búsqueda web, con las mismas preguntas que haría un cliente. ChatGPT, Gemini y Perplexity usan otros modelos y fuentes, así que sus respuestas pueden ser distintas. La parte técnica sí aplica a todos: revisa si cada uno de sus rastreadores puede leer tu sitio." },
+  { q: "¿Esta auditoría consulta a ChatGPT y a Gemini?", a: "Sí. Cada palabra clave se pregunta en tiempo real a ChatGPT y a Gemini a través de sus API oficiales, con búsqueda web activada y sin nombrar tu marca, como lo haría un cliente. Las respuestas pueden variar respecto de la app que usa cada persona (versión del modelo, historial, ubicación). Claude, Perplexity o Copilot no se consultan aquí; si quieres saber qué dicen, conversemos. La parte técnica sí aplica a todos: revisa si cada rastreador puede leer tu sitio." },
   { q: "¿Cómo se calcula el puntaje?", a: "El puntaje combina la preparación técnica (60 %), medida en tu portada, robots.txt, sitemap y llms.txt, y la presencia en respuestas de IA (40 %): si te mencionan (60 % de la presencia), si citan tu sitio como fuente (25 %) y si tu sitio apareció en los resultados que leyó la IA (15 %). Cada chequeo técnico tiene un peso publicado en esta página." },
   { q: "¿Se puede garantizar aparecer en las respuestas de la IA?", a: "No. Nadie controla lo que responde un asistente. Lo que se puede hacer es quitar barreras técnicas, publicar contenido que responda lo que tus clientes preguntan y ganar menciones en fuentes confiables. Eso aumenta la probabilidad de aparecer y se mide en el tiempo." },
   { q: "¿Qué datos guarda la herramienta?", a: "Guarda lo que ingresas sobre tu empresa (marca, sitio, palabras clave y datos del negocio), los resultados técnicos, las respuestas de la IA y el informe, sin nombre ni correo, durante 12 meses. No escribas datos personales en los campos. Si decides enviarle el informe a Nelson, tu nombre y correo viajan solo en ese correo." },

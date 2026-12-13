@@ -1,8 +1,9 @@
-import { buildQueries, computeChecks, sanitizeGeoInput, techScore } from "@/content/geo";
+import { buildQueries, buildSlots, computeChecks, sanitizeGeoInput, techScore } from "@/content/geo";
 import { ensureSchema, db } from "@/lib/server/db";
 import { configured } from "@/lib/server/env";
 import { fail, json, readJson, type GeoScanStored } from "@/lib/server/geo-api";
 import { scanSite } from "@/lib/server/geo-scan";
+import { geoEngines, reportReady } from "@/lib/server/geo-ai";
 import { sameOrigin } from "@/lib/server/http";
 import { clientIpHash, rateLimit, token } from "@/lib/server/security";
 
@@ -30,8 +31,9 @@ export async function POST(req: Request) {
   const checks = computeChecks(facts, input);
   const { score, partial } = techScore(checks);
   const queries = buildQueries(input);
-  const scan: GeoScanStored = { checks, tech: score, partial, detected: facts.html?.detected ?? null, queries, finalUrl: facts.finalUrl };
+  const slots = buildSlots(queries.length, geoEngines());
+  const scan: GeoScanStored = { checks, tech: score, partial, detected: facts.html?.detected ?? null, queries, finalUrl: facts.finalUrl, slots };
   const ref = token(9);
-  await db()`insert into geo_audits (token, input, scan, answers) values (${ref}, ${JSON.stringify(input)}::jsonb, ${JSON.stringify(scan)}::jsonb, ${JSON.stringify(queries.map(() => null))}::jsonb)`;
-  return json({ ref, ...scan, ai: configured().assistant });
+  await db()`insert into geo_audits (token, input, scan, answers) values (${ref}, ${JSON.stringify(input)}::jsonb, ${JSON.stringify(scan)}::jsonb, ${JSON.stringify(slots.map(() => null))}::jsonb)`;
+  return json({ ref, ...scan, ai: slots.length > 0, report: reportReady() });
 }

@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { ensureSchema, db } from "@/lib/server/db";
 import { configured, env } from "@/lib/server/env";
 import { sameOrigin } from "@/lib/server/http";
+import { AiError, geminiStream } from "@/lib/server/llm";
 import { ASSISTANT_RULES, knowledge } from "@/lib/server/knowledge";
 import { answerText, questions, type DxAnswers, type DxReport } from "@/content/diagnosis";
 import { clientIpHash, clean, cleanMultiline, rateLimit } from "@/lib/server/security";
@@ -11,6 +12,7 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
+/** Respaldo si no hay GEMINI_API_KEY. */
 const MODEL = "claude-opus-5-5";
 /** Tope de salida por respuesta (incluye el razonamiento interno). Control de costo. */
 const MAX_TOKENS = 2000;
@@ -80,7 +82,9 @@ export async function POST(req: Request) {
       messages[0] = { role: "user", content: `<diagnostico_del_visitante>\nRespuestas:\n${ctx}\n\nInforme entregado:\n${JSON.stringify(report)}\n</diagnostico_del_visitante>\n\n${messages[0].content as string}` };
     }
   }
-  const [{ id }] = (await sql`insert into assistant_log (status, model) values ('started', ${MODEL}) returning id`) as { id: number }[];
+  const useGemini = configured().gemini;
+  const [{ id }] = (await sql`insert into assistant_log (status, model) values ('started', ${useGemini ? `gemini:${env.geminiModel}` : MODEL}) returning id`) as { id: number }[];
+  const system = `${ASSISTANT_RULES}\n\n<base_de_conocimiento>\n${knowledge()}\n</base_de_conocimiento>`;
 
   const client = new Anthropic({ apiKey: env.anthropicKey, maxRetries: 1, timeout: 55_000 });
   const encoder = new TextEncoder();
@@ -90,6 +94,13 @@ export async function POST(req: Request) {
       let status = "ok";
       let usage = { input_tokens: 0, output_tokens: 0, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 };
       try {
+        if (useGemini) {
+          const turns = messages.map((m) => ({ role: m.role === "assistant" ? ("model" as const) : ("user" as const), text: String(m.content) }));
+          const r = await geminiStream({ system, turns, maxTokens: MAX_TOKENS * 2, signal: req.signal }, (t) => controller.enqueue(encoder.encode(t)));
+          usage = { input_tokens: r.usage.input, output_tokens: r.usage.output, cache_read_input_tokens: r.usage.cacheRead, cache_creation_input_tokens: 0 };
+          if (r.finish === "MAX_TOKENS") { status = "max_tokens"; controller.enqueue(encoder.encode(" …")); }
+          return;
+        }
         const s = client.beta.messages.stream(
           {
             model: MODEL,
@@ -100,7 +111,7 @@ export async function POST(req: Request) {
             system: [
               {
                 type: "text",
-                text: `${ASSISTANT_RULES}\n\n<base_de_conocimiento>\n${knowledge()}\n</base_de_conocimiento>`,
+                text: system,
                 cache_control: { type: "ephemeral" },
               },
             ],
@@ -128,7 +139,7 @@ export async function POST(req: Request) {
       } catch (e) {
         status = req.signal.aborted ? "aborted" : "error";
         if (!req.signal.aborted) {
-          const code = e instanceof Anthropic.RateLimitError ? "ocupado" : e instanceof Anthropic.AuthenticationError ? "no-configurado" : "error";
+          const code = e instanceof AiError ? (e.code === "limite" ? "ocupado" : e.code) : e instanceof Anthropic.RateLimitError ? "ocupado" : e instanceof Anthropic.AuthenticationError ? "no-configurado" : "error";
           console.warn("[assistant]", e instanceof Anthropic.APIError ? `${e.status} ${e.name}` : (e as Error)?.name);
           try { controller.enqueue(encoder.encode(`${ERR}${code}`)); } catch {}
         }

@@ -1,5 +1,5 @@
 import { after } from "next/server";
-import { overallScore, presenceScore, type Check, type GeoAnswer, type GeoInput, type GeoReport } from "@/content/geo";
+import { engineLabel, overallScore, presenceScore, type Check, type GeoAnswer, type GeoInput, type GeoReport } from "@/content/geo";
 import { geoAuditEmail } from "@/lib/email/templates";
 import { ensureSchema, db } from "@/lib/server/db";
 import { configured, env } from "@/lib/server/env";
@@ -34,7 +34,7 @@ export async function POST(req: Request) {
   const { input, scan, answers, report } = rows[0];
   const presence = presenceScore(answers);
 
-  const mail = geoAuditEmail({ ref, name, email, input, checks: scan.checks, tech: scan.tech, presence, overall: overallScore(scan.tech, presence), answers: answers.filter((a): a is GeoAnswer => !!a && !a.error), report });
+  const mail = geoAuditEmail({ ref, name, email, input, checks: scan.checks, tech: scan.tech, presence, overall: overallScore(scan.tech, presence), answers: answers.filter((a): a is GeoAnswer => !!a && !a.error).map((a) => ({ ...a, query: a.engine ? `[${engineLabel[a.engine]}] ${a.query}` : a.query })), report });
   after(() => send({ to: env.notify, email: mail, idempotencyKey: `geo-${ref}`, replyTo: email }).then(() => undefined).catch(() => {}));
   return reply(req, isForm, { ok: true }, PATH);
 }

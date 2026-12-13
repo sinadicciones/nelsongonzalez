@@ -52,8 +52,8 @@ export default function AuditoriaIA() {
             </div>
             <div className="bg-ink p-7 md:p-10">
               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-lime">Presencia en respuestas · 40 %</p>
-              <p className="mt-3 font-display text-2xl">Lo que responde una IA hoy</p>
-              <p className="mt-3 text-mute">Hago a Claude, con búsqueda web en tiempo real, las preguntas que haría un cliente con tus palabras clave y tu ciudad, sin nombrar tu marca. Reviso si te menciona, si cita tu sitio y a quién recomienda en tu lugar.</p>
+              <p className="mt-3 font-display text-2xl">Lo que responden ChatGPT y Gemini hoy</p>
+              <p className="mt-3 text-mute">Hago a ChatGPT y a Gemini, con búsqueda web en tiempo real, las preguntas que haría un cliente con tus palabras clave y tu ciudad, sin nombrar tu marca. Reviso si te mencionan, si citan tu sitio y a quién recomiendan en tu lugar. ¿Quieres saber qué dicen Claude, Perplexity o Copilot? Lo vemos en una reunión.</p>
             </div>
           </div>
         </div>

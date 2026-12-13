@@ -369,7 +369,7 @@ export function markdownFor(rawPath: string): string | null {
       "Herramienta gratuita e interactiva (requiere JavaScript). Datos: sitio web, marca, tres palabras clave, país y ciudad; opcionales: plataforma del sitio, industria, público, descripción del negocio, competidores, si publica contenido y si tiene perfil de empresa en Google.",
       "",
       "## Cómo se calcula",
-      "Puntaje = 60 % preparación técnica + 40 % presencia. Presencia por pregunta: mencionada 60 %, sitio citado 25 %, sitio visto en los resultados 15 %. La presencia se mide con Claude con búsqueda web, sin nombrar la marca; ChatGPT, Gemini y Perplexity pueden responder distinto.",
+      "Puntaje = 60 % preparación técnica + 40 % presencia. Presencia por pregunta: mencionada 60 %, sitio citado 25 %, sitio visto en los resultados 15 %. La presencia se mide preguntando a ChatGPT y a Gemini (API oficiales, con búsqueda web), sin nombrar la marca. Otras IA (Claude, Perplexity, Copilot) no se consultan aquí; se revisan en una reunión.",
       "",
       ...checkDefs.map((c) => `- ${c.label} (peso ${c.weight}): ${c.what}`),
       "",

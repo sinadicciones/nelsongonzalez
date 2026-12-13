@@ -1,6 +1,6 @@
 import "server-only";
 import { NextResponse } from "next/server";
-import type { Check, GeoAnswer, GeoInput, GeoReport } from "@/content/geo";
+import type { Check, GeoAnswer, GeoInput, GeoReport, Slot } from "@/content/geo";
 import { db } from "@/lib/server/db";
 
 export const json = (data: unknown, status = 200) =>
@@ -18,7 +18,10 @@ export async function readJson(req: Request, max = 20_000): Promise<Record<strin
   }
 }
 
-export type GeoScanStored = { checks: Check[]; tech: number; partial: boolean; detected: string | null; queries: string[]; finalUrl: string };
+export type GeoScanStored = { checks: Check[]; tech: number; partial: boolean; detected: string | null; queries: string[]; finalUrl: string; slots?: Slot[] };
+
+/** Auditorías anteriores a ChatGPT y Gemini: una respuesta de Claude por pregunta. */
+export const slotsOf = (s: GeoScanStored): Slot[] => s.slots ?? s.queries.map((_, q) => ({ q, engine: "claude" as const }));
 export type GeoRow = { token: string; input: GeoInput; scan: GeoScanStored; answers: (GeoAnswer | null)[]; report: GeoReport | null };
 
 /** Auditoría reciente (la IA solo trabaja sobre auditorías de las últimas 2 horas). */
