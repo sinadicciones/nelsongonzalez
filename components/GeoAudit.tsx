@@ -11,7 +11,7 @@ const CONSENT = "Autorizo a Nelson González Rodríguez a recibir esta auditorí
 const BOOK = "/agendar-reunion?modalidad=proyecto";
 
 type Scan = { ref: string; checks: Check[]; tech: number; partial: boolean; detected: Platform | null; queries: string[]; finalUrl: string; ai: boolean; slots?: Slot[]; report?: boolean };
-type AskState = { status: "wait" | "done" | "error"; answer?: GeoAnswer };
+type AskState = { status: "wait" | "done" | "error"; answer?: GeoAnswer; why?: string };
 type Phase = "form" | "scanning" | "results" | "error" | "limit" | "unreachable";
 
 const empty: GeoInput = { brand: "", website: "", keywords: ["", "", ""], country: "CL", city: "", platform: "no-se", audience: "", industry: "", business: "", competitors: ["", "", ""], content: "", googleProfile: "" };
@@ -69,7 +69,11 @@ export function GeoAudit() {
     const answers = await Promise.all(slots.map(async (_, i) => {
       try {
         const r = await post("/api/geo/ask", { ref: s.ref, i });
-        if (!r.ok) throw new Error();
+        if (!r.ok) {
+          const e = (await r.json().catch(() => ({}))) as { error?: string; detail?: string };
+          setAsks((a) => a.map((x, j) => (j === i ? { status: "error", why: [e.error, e.detail].filter(Boolean).join(" · ") } : x)));
+          return null;
+        }
         const { answer } = (await r.json()) as { answer: GeoAnswer };
         setAsks((a) => a.map((x, j) => (j === i ? { status: "done", answer } : x)));
         return answer;
@@ -293,7 +297,7 @@ function AnswerCard({ engine, a, brand }: { engine: Engine; a: AskState; brand: 
     <div className="flex flex-col bg-coal p-6">
       <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-paper">{engineLabel[engine]}</p>
       {a.status === "wait" && <div className="mt-5"><Bar /><p className="mt-3 font-mono text-[11px] text-mute">{engineLabel[engine]} está buscando en la web…</p></div>}
-      {a.status === "error" && <p className="mt-5 font-mono text-xs text-mute">No se pudo consultar a {engineLabel[engine]} esta vez.</p>}
+      {a.status === "error" && <p className="mt-5 font-mono text-xs text-mute">No se pudo consultar a {engineLabel[engine]} esta vez.{a.why ? <span className="mt-1 block text-[10px] text-paper/40">Código: {a.why}</span> : null}</p>}
       {x && (
         <>
           <div className="mt-5 flex flex-wrap gap-2 font-mono text-[11px]">

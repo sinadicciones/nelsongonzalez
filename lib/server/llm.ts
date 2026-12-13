@@ -8,7 +8,8 @@ import { env } from "@/lib/server/env";
 
 export type AiCode = "limite" | "ocupado" | "rechazo" | "error";
 export class AiError extends Error {
-  constructor(public code: AiCode) { super(code); }
+  /** detail: estado y tipo de error del proveedor (p. ej. «openai 404 model_not_found»). Nunca claves ni contenido. */
+  constructor(public code: AiCode, public detail = "") { super(code); }
 }
 
 export type Usage = { input: number; output: number; cacheRead: number; cacheWrite: number };
@@ -27,9 +28,11 @@ function deadline(ms: number, signal?: AbortSignal) {
 
 function httpError(provider: string, status: number, body: string): AiError {
   // Solo se registra el estado y el tipo de error, nunca la clave ni el contenido del usuario.
-  const kind = body.match(/"(?:status|type|code)"\s*:\s*"([\w.-]{1,60})"/)?.[1] ?? "";
+  const kinds = [...body.matchAll(/"(?:status|type|code|reason)"\s*:\s*"([\w.-]{1,60})"/g)].map((m) => m[1]);
+  const kind = [...new Set(kinds)].slice(0, 3).join(" ");
+  const detail = `${provider} ${status} ${kind}`.trim();
   console.warn(`[${provider}] ${status} ${kind}`);
-  return new AiError(status === 429 ? "ocupado" : "error");
+  return new AiError(status === 429 ? "ocupado" : "error", detail);
 }
 
 /* ───────────────────────── Gemini ───────────────────────── */
@@ -63,13 +66,25 @@ function geminiCheck(r: GeminiResponse) {
   return reason;
 }
 
-async function geminiPost(model: string, method: string, body: unknown, signal: AbortSignal) {
-  return fetch(`${GEMINI}/models/${encodeURIComponent(model)}:${method}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "x-goog-api-key": env.geminiKey },
-    body: JSON.stringify(body),
-    signal,
-  });
+/** Modelos a probar en orden: el configurado y respaldos estables, por si uno no existe o no tiene cuota. */
+const chain = (first: string, backups: string[]) => [...new Set([first, ...backups])];
+let geminiWorking = "";
+
+async function geminiPost(method: string, body: unknown, signal: AbortSignal) {
+  const models = chain(geminiWorking || env.geminiModel, [env.geminiModel, "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-latest"]);
+  let res: Response | null = null;
+  for (const model of models) {
+    res = await fetch(`${GEMINI}/models/${encodeURIComponent(model)}:${method}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": env.geminiKey },
+      body: JSON.stringify(body),
+      signal,
+    });
+    // 404: el modelo no existe para esta clave; 429: sin cuota para ese modelo. Se prueba el siguiente.
+    if (res.status !== 404 && res.status !== 429) { if (res.ok) geminiWorking = model; return res; }
+    console.warn(`[gemini] ${model} → ${res.status}`);
+  }
+  return res!;
 }
 
 /** Quita lo que el esquema de Gemini no necesita (additionalProperties). */
@@ -84,10 +99,10 @@ export async function geminiJson<T>(o: { system: string; user: string; schema: o
   const signal = deadline(o.timeoutMs ?? 85_000, o.signal);
   const base = { systemInstruction: { parts: [{ text: o.system }] }, contents: [{ role: "user", parts: [{ text: o.user }] }] };
   const cfg = { responseMimeType: "application/json", maxOutputTokens: o.maxTokens ?? 16_000 };
-  let res = await geminiPost(env.geminiModel, "generateContent", { ...base, generationConfig: { ...cfg, responseJsonSchema: geminiSchema(o.schema) } }, signal);
+  let res = await geminiPost("generateContent", { ...base, generationConfig: { ...cfg, responseJsonSchema: geminiSchema(o.schema) } }, signal);
   if (res.status === 400) {
     // Modelos sin esquema JSON nativo: se pide el formato en el mensaje y se valida al leer.
-    res = await geminiPost(env.geminiModel, "generateContent", {
+    res = await geminiPost("generateContent", {
       ...base,
       contents: [{ role: "user", parts: [{ text: `${o.user}\n\nResponde solo con un objeto JSON que cumpla este esquema:\n${JSON.stringify(o.schema)}` }] }],
       generationConfig: cfg,
@@ -114,7 +129,7 @@ function groundingUrl(w: { uri?: string; title?: string }) {
 
 /** Pregunta con búsqueda en Google (grounding). Devuelve texto y fuentes. */
 export async function geminiSearch(o: { system: string; query: string; signal?: AbortSignal }, track: (u: Usage) => void) {
-  const res = await geminiPost(env.geminiModel, "generateContent", {
+  const res = await geminiPost("generateContent", {
     systemInstruction: { parts: [{ text: o.system }] },
     contents: [{ role: "user", parts: [{ text: o.query }] }],
     tools: [{ google_search: {} }],
@@ -133,7 +148,7 @@ export async function geminiSearch(o: { system: string; query: string; signal?: 
 
 /** Chat en streaming: entrega el texto a medida que llega. */
 export async function geminiStream(o: { system: string; turns: GeminiTurn[]; maxTokens: number; signal?: AbortSignal }, onText: (t: string) => void): Promise<{ usage: Usage; finish: string }> {
-  const res = await geminiPost(env.geminiModel, "streamGenerateContent?alt=sse", {
+  const res = await geminiPost("streamGenerateContent?alt=sse", {
     systemInstruction: { parts: [{ text: o.system }] },
     contents: o.turns.map((t) => ({ role: t.role, parts: [{ text: t.text }] })),
     generationConfig: { maxOutputTokens: o.maxTokens },
@@ -178,6 +193,8 @@ type OpenAIResponse = {
   usage?: { input_tokens?: number; output_tokens?: number; input_tokens_details?: { cached_tokens?: number } };
 };
 
+let openaiWorking = "";
+
 /** Pregunta con la búsqueda web de OpenAI (Responses API), como lo haría alguien en ChatGPT. */
 export async function openaiSearch(o: { instructions: string; query: string; country: string; city?: string; signal?: AbortSignal }, track: (u: Usage) => void) {
   const signal = deadline(100_000, o.signal);
@@ -196,9 +213,18 @@ export async function openaiSearch(o: { instructions: string; query: string; cou
     body: JSON.stringify(b),
     signal,
   });
-  // Pide también las páginas que leyó la búsqueda; si el modelo no lo admite, sigue sin ellas.
-  let res = await call({ ...body, include: ["web_search_call.action.sources"] });
-  if (res.status === 400) res = await call(body);
+  // Modelo configurado y respaldos con búsqueda web; los gpt-4.x no aceptan «reasoning».
+  let res: Response | null = null;
+  for (const model of chain(openaiWorking || env.openaiModel, [env.openaiModel, "gpt-5-mini", "gpt-4.1-mini", "gpt-4o-mini"])) {
+    const b = { ...body, model, ...(model.startsWith("gpt-4") ? { reasoning: undefined } : {}) };
+    // Pide también las páginas que leyó la búsqueda; si no lo admite, sigue sin ellas.
+    res = await call({ ...b, include: ["web_search_call.action.sources"] });
+    if (res.status === 400) res = await call(b);
+    if (res.ok) { openaiWorking = model; break; }
+    if (![400, 404].includes(res.status)) break; // clave, cuota o caída: otro modelo no lo arregla.
+    console.warn(`[openai] ${model} → ${res.status}`);
+  }
+  res = res!;
   if (!res.ok) throw httpError("openai", res.status, await res.text().catch(() => ""));
   const r = (await res.json()) as OpenAIResponse;
   const u = r.usage ?? {};

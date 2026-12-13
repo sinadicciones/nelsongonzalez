@@ -32,6 +32,7 @@ export async function POST(req: Request) {
     return json({ answer });
   } catch (e) {
     const code = e instanceof AiError ? e.code : "error";
-    return fail(code === "limite" || code === "ocupado" ? 429 : code === "rechazo" ? 422 : 502, code);
+    const detail = e instanceof AiError ? e.detail : "";
+    return json({ error: code, ...(detail ? { detail } : {}) }, code === "limite" || code === "ocupado" ? 429 : code === "rechazo" ? 422 : 502);
   }
 }

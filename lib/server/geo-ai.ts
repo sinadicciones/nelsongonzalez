@@ -44,7 +44,9 @@ async function logged<T>(label: string, fn: (track: (u: Usage) => void) => Promi
     status = e instanceof AiError ? e.code : "error";
     if (e instanceof AiError) throw e;
     console.warn("[geo]", e instanceof Anthropic.APIError ? `${e.status} ${e.name}` : (e as Error)?.name);
-    throw new AiError(e instanceof Anthropic.RateLimitError ? "ocupado" : "error");
+    const err = e as Error;
+    console.warn("[geo] inesperado", err?.name, String(err?.message ?? "").slice(0, 120));
+    throw new AiError(e instanceof Anthropic.RateLimitError ? "ocupado" : "error", `${err?.name ?? "Error"}`.slice(0, 40));
   } finally {
     await sql`update assistant_log set status = ${status}, input_tokens = ${u.input}, output_tokens = ${u.output},
       cache_read_tokens = ${u.cacheRead}, cache_write_tokens = ${u.cacheWrite} where id = ${id}`.catch(() => {});
