@@ -94,6 +94,7 @@ export const site = {
 export const nav = [
   { href: "/servicios", label: "Servicios" },
   { href: "/proyectos", label: "Proyectos" },
+  { href: "/ecosistema-de-datos", label: "Ecosistema" },
   { href: "/lab", label: "Laboratorio" },
   { href: "/sobre-mi", label: "Sobre mí" },
   { href: "/insights", label: "Insights", soon: true },
@@ -117,6 +118,7 @@ export const publicRoutes = [
   { path: "/lab/resultados", priority: 0.6 },
   { path: "/lab/asistente", priority: 0.7 },
   { path: "/servicios", priority: 0.9 },
+  { path: "/ecosistema-de-datos", priority: 0.8 },
   { path: "/agendar-reunion", priority: 0.9 },
   { path: "/contacto", priority: 0.6 },
   { path: "/entrevista", priority: 0.4 },

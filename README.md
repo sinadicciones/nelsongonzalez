@@ -43,7 +43,7 @@ Todo el contenido vive en `content/`, tipado. En una fase posterior estos tipos 
 
 ## Mapa del sitio
 
-`/` · `/servicios` · `/servicios/[slug]` (3) · `/agendar-reunion` · `/sobre-mi` · `/trayectoria` · `/proyectos` · `/proyectos/[slug]` (9) · `/skills` · `/liderazgo` · `/contacto` · `/privacidad`
+`/` · `/servicios` · `/servicios/[slug]` (3) · `/ecosistema-de-datos` · `/agendar-reunion` · `/sobre-mi` · `/trayectoria` · `/proyectos` · `/proyectos/[slug]` (9) · `/skills` · `/liderazgo` · `/contacto` · `/privacidad`
 En construcción (`noindex`): `/lab`. `/insights` y `/insights/[slug]` quedan `noindex` hasta que exista al menos un artículo publicado.
 
 ## SEO y GEO implementado
@@ -176,6 +176,13 @@ Reglas: solo cifras y casos que Nelson pueda respaldar; si un dato no tiene fuen
 Variable opcional: `INSIGHTS_DRAFTS=0` oculta los borradores también en preview.
 
 **Grafo de entidades (JSON-LD):** cada empresa del portafolio es una `Organization` con `founder` → Nelson (`#person`); InboundMarketingChile es un `Blog` con `author` → Nelson; Avizora, AnalizaText y Borra-me suman un `SoftwareApplication` con `creator` → Nelson y `provider` → la empresa. Así la relación se declara en la dirección que define schema.org.
+
+## Reorientación comercial · Fase D (ecosistema de datos)
+
+- **`/ecosistema-de-datos`**: BaseDeDatosChile, Avizora y Findatos con captura real, cifras publicadas (de `publishedFacts`) y aplicaciones. Contenido en `content/ecosystem.ts`.
+- Demo de siete pasos por industria (`components/EcosystemDemo.tsx`, ejemplo ficticio, evento `ecosystem_industry`).
+- Uso responsable en cuatro líneas, sin afirmaciones legales genéricas. Única integración declarada: Findatos → Avizora.
+- Conectado a nav, sitemap, Markdown, llms.txt, asistente, briefs (BRIEF-ECOSYSTEM) y X-Ray (ECO-001).
 
 ## Reorientación comercial · Fase B (servicios)
 

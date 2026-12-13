@@ -39,6 +39,7 @@ ${howToCall.map((h) => `- ${h}`).join("\n")}
 - [Automatización de marketing en vivo](${u("/lab/automatizacion")}): suscripción con doble opt-in, flujos por intereses, carrito abandonado y simulador.
 - [Asistente con IA](${u("/lab/asistente")}): responde preguntas sobre Nelson usando solo el contenido del sitio (en prueba).
 - [Servicios](${u("/servicios")}): dirección de marketing externa, proyectos digitales y asesoría estratégica, con preguntas frecuentes.
+- [Ecosistema de datos](${u("/ecosistema-de-datos")}): BaseDeDatosChile, Avizora y Findatos, la infraestructura propia para ejecutar la estrategia, con una demo por industria (ejemplo ficticio).
 - [Agendar una reunión](${u("/agendar-reunion")}): primera reunión de 30 minutos en el calendario de Cal.com (CTA principal).
 - [Contacto](${u("/contacto")}): cómo contactar a Nelson${site.contactEmail ? ` (${site.contactEmail})` : ""}.
 - [Oportunidades profesionales](${u("/entrevista")}): solicitar una entrevista para una incorporación permanente (alternativa secundaria).

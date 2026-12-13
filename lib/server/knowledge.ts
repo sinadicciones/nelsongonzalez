@@ -1,4 +1,5 @@
 import "server-only";
+import { platforms, responsibleUse } from "@/content/ecosystem";
 import { certifications } from "@/content/certifications";
 import { services, serviceFaq, projectOffers, priceLabel } from "@/content/services";
 import { pillars as brandPillars } from "@/content/pillars";
@@ -53,6 +54,9 @@ function build() {
       `Agendar con esta modalidad: /agendar-reunion?modalidad=${s.modality}`,
     ]),
     "Si no sabe qué servicio necesita: /agendar-reunion?modalidad=orientacion.",
+    "# Ecosistema de datos — /ecosistema-de-datos",
+    "Plataformas propias que Nelson usa para ejecutar la estrategia: " + platforms.map((p) => `${p.name} (${p.role}: ${p.what})`).join(" ") + " La única integración publicada es que Findatos alimenta el enriquecimiento de Avizora.",
+    "Uso responsable: " + responsibleUse.join(" "),
     "## Preguntas frecuentes comerciales",
     ...serviceFaq.map((f) => `${f.q} ${f.a}`),
     "",

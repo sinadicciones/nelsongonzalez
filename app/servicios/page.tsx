@@ -53,7 +53,8 @@ export default function Servicios() {
           <SectionHead kicker="Por qué funciona" title="No solo te asesoro. También lo hago." intro="Antes de proponerlo para tu empresa, lo construí para mis propios negocios: plataformas, comunidades, ecommerce y productos con IA. Sus resultados están publicados con fuente y nivel de evidencia." />
           <div className="mt-12 flex flex-wrap gap-3 md:pl-[25%]">
             <Link href="/proyectos" className="btn-ghost">Ver los proyectos</Link>
-            <Link href="/sobre-mi#metricas" className="btn-ghost">Ver las cifras con evidencia</Link>
+            <Link href="/ecosistema-de-datos" className="btn-ghost">Ver el ecosistema de datos</Link>
+            <Link href="/sobre-mi#metricas" className="btn-ghost">Ver las cifras</Link>
           </div>
         </div>
       </section>

@@ -6,6 +6,7 @@ import { leadershipTeam, ninetyDays, pillars } from "@/content/leadership";
 import { metrics, headlineMetricIds, type Metric } from "@/content/metrics";
 import { certifications } from "@/content/certifications";
 import { services, getService, serviceFaq, projectOffers, priceLabel } from "@/content/services";
+import { ecosystemPage, platforms, responsibleUse, responsibleUseNote, steps, industries, stepText } from "@/content/ecosystem";
 import { privacyNote, STORED } from "@/content/privacy";
 import { getProject, projects } from "@/content/projects";
 import { publicRoutes, site } from "@/content/site";
@@ -146,6 +147,28 @@ function project(slug: string) {
     ...(p.publishedFacts.length ? ["", "## Datos publicados por el proyecto (no son logros personales)", "", ...p.publishedFacts.map((f) => `- ${f.value} ${f.label} (fuente: ${f.source}, revisado ${f.checkedAt})`)] : []),
     ...(p.learnings ? ["", `**Aprendizajes.** ${p.learnings}`] : []),
     ...(projectOffers[p.slug] ? ["", "## ¿Qué podemos construir para tu empresa?", "", `${projectOffers[p.slug].title} ${projectOffers[p.slug].text} Servicio: ${link(getService(projectOffers[p.slug].service)!.name, `/servicios/${projectOffers[p.slug].service}`)}.`] : []),
+  ]);
+}
+
+function ecosystemDoc() {
+  const ind = industries[0];
+  return doc("Ecosistema de datos", `${ecosystemPage.title} ${ecosystemPage.intro}`, [
+    ...platforms.flatMap((p) => {
+      const project = getProject(p.slug);
+      const facts = project?.publishedFacts ?? [];
+      return [`## ${p.name} · ${p.role}`, "", p.what, "", ...facts.map((f) => `- ${f.value} ${f.label} (${f.source})`), `- Aplicaciones: ${p.uses.join(", ")}`, `- Caso: ${link(p.name, `/proyectos/${p.slug}`)}${project ? ` · ${project.url}` : ""}`, ""];
+    }),
+    `## Cómo se aplica (ejemplo ficticio: ${ind.label})`,
+    "",
+    ...steps.map((s, n) => `${n + 1}. **${s.label}.** ${stepText(s.id, ind)}`),
+    "",
+    `Industrias de la demo: ${industries.map((i) => i.label).join(", ")}.`,
+    "",
+    "## Uso responsable",
+    "",
+    ...responsibleUse.map((r) => `- ${r}`),
+    "",
+    responsibleUseNote,
   ]);
 }
 
@@ -312,6 +335,7 @@ export function markdownFor(rawPath: string): string | null {
     case "/lab": return lab();
     case "/contacto": return contact();
     case "/servicios": return serviceList();
+    case "/ecosistema-de-datos": return ecosystemDoc();
     case "/agendar-reunion": return meeting();
     case "/entrevista": return interview();
     case "/privacidad": return privacy();
