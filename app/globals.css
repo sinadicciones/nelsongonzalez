@@ -25,9 +25,6 @@
   ::selection { background: var(--color-lime); color: var(--color-ink); }
   :focus-visible { outline: 2px solid var(--color-lime); outline-offset: 3px; }
   h1, h2, h3, .display { font-family: var(--font-display); letter-spacing: -0.035em; }
-  @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    html.has-cursor, html.has-cursor * { cursor: none !important; }
-  }
 }
 
 @layer components {
