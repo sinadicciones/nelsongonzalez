@@ -7,6 +7,7 @@ export const STORED = [
   { what: "Registro de envíos", data: "A qué dirección se envió qué correo del flujo, cuándo y su identificador en Resend. No se guarda el contenido.", why: "No repetir envíos y respetar la frecuencia máxima." },
   { what: "Eventos de entrega", data: "Rebotes y reclamos informados por Resend.", why: "Dejar de escribir a direcciones que no existen o que marcaron spam." },
   { what: "Asistente con IA", data: "Solo cuántos tokens usó cada respuesta y si terminó bien. El texto de tus preguntas no se guarda en este sitio.", why: "Controlar el costo y el tope diario del asistente." },
+  { what: "Diagnóstico con IA", data: "Tus respuestas sobre el negocio y el informe generado, sin nombre ni correo. Si decides enviárselo a Nelson, tu nombre y correo viajan solo en ese correo, no se guardan.", why: "Generar el informe y, si lo pides, enviárselo a Nelson." },
   { what: "Control de abuso", data: "Una huella irreversible (hash) de la IP, sin la IP. Se elimina a los 2 días.", why: "Limitar intentos automatizados en los formularios." },
 ];
 

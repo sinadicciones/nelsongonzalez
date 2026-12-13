@@ -355,3 +355,51 @@ export function leadBriefEmail(l: LeadBrief): EmailOut {
     behind,
   };
 }
+
+export type DiagnosisBrief = {
+  ref: string;
+  name: string;
+  email: string;
+  company?: string | null;
+  answers: [string, string][];
+  report: { context: string; challenge: string; opportunities: { title: string; why: string; actions: string[] }[]; modality: string; modalityWhy: string };
+};
+
+/** Aviso interno: diagnóstico con IA que el visitante decidió enviar a Nelson. */
+export function diagnosisEmail(d: DiagnosisBrief): EmailOut {
+  const f = getFlow("diagnostico");
+  const behind: Behind = {
+    trigger: f.trigger,
+    condition: f.condition,
+    segment: d.report.modality,
+    tech: "Next.js · Claude (salida estructurada) · Neon Postgres · Resend",
+    objective: "Llegar a la reunión con el negocio y el desafío ya entendidos.",
+    skills: "Lead qualification · IA aplicada · Marketing automation",
+    variant: "—",
+  };
+  const row = ([k, v]: [string, string]) => `<tr><td style="padding:5px 12px 5px 0;color:#6b6b6b;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="padding:5px 0;white-space:pre-wrap">${esc(v)}</td></tr>`;
+  const who: [string, string][] = [["Nombre", d.name], ["Correo", d.email], ...(d.company ? [["Empresa", d.company] as [string, string]] : [])];
+  const opps = d.report.opportunities.map((o, i) => `<p style="margin:12px 0 4px"><strong>${i + 1}. ${esc(o.title)}</strong></p><p style="margin:0 0 4px;color:#444">${esc(o.why)}</p><ul style="margin:0;padding-left:18px">${o.actions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>`).join("");
+  const body = `<h1 style="margin:0 0 6px;font:600 22px/1.2 -apple-system,Segoe UI,Roboto,sans-serif">Diagnóstico: ${esc(d.company || d.name)}</h1>
+<p style="margin:0 0 18px;color:#6b6b6b;font-size:14px">Diagnóstico con IA · ref. ${esc(d.ref)} · todavía no agenda: si reserva, llegará el aviso de Cal.com.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:15px">${who.map(row).join("")}</table>
+<h2 style="margin:22px 0 6px;font-size:16px">Respuestas</h2>
+<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:15px">${d.answers.map(row).join("")}</table>
+<h2 style="margin:22px 0 6px;font-size:16px">Diagnóstico preliminar</h2>
+<p style="margin:0 0 8px">${esc(d.report.context)}</p>
+<p style="margin:0 0 8px"><strong>Desafío:</strong> ${esc(d.report.challenge)}</p>
+${opps}
+<p style="margin:16px 0 0"><strong>Modalidad sugerida:</strong> ${esc(d.report.modality)}. ${esc(d.report.modalityWhy)}</p>
+<p style="margin:20px 0 0;color:#6b6b6b;font-size:14px">Responde este correo para escribirle directamente (reply-to).</p>`;
+  const text = `Diagnóstico: ${d.company || d.name} (ref. ${d.ref})\n` + who.map(([k, v]) => `${k}: ${v}`).join("\n") + "\n\nRespuestas\n" + d.answers.map(([k, v]) => `${k}: ${v}`).join("\n")
+    + `\n\nDiagnóstico\n${d.report.context}\nDesafío: ${d.report.challenge}\n` + d.report.opportunities.map((o, i) => `${i + 1}. ${o.title}: ${o.why}\n  - ${o.actions.join("\n  - ")}`).join("\n")
+    + `\nModalidad sugerida: ${d.report.modality}. ${d.report.modalityWhy}` + behindText(behind);
+  return {
+    flow: f.id,
+    subject: `Diagnóstico: ${d.company || d.name} · ${d.report.modality}`,
+    preheader: d.report.challenge.slice(0, 90),
+    html: layout({ code: f.code, preheader: "Nuevo diagnóstico", body, behind, footer: "Aviso interno." }),
+    text,
+    behind,
+  };
+}

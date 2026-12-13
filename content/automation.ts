@@ -73,7 +73,7 @@ export const getInterest = (id: string) => interests.find((i) => i.id === id);
 
 /* ───────── Flujos ───────── */
 
-export type FlowId = "confirmacion" | "bienvenida" | "contenido" | "caso" | "carrito" | "entrevista" | "aviso" | "briefing";
+export type FlowId = "confirmacion" | "bienvenida" | "contenido" | "caso" | "carrito" | "entrevista" | "aviso" | "briefing" | "diagnostico";
 
 export type FlowDef = {
   id: FlowId;
@@ -97,6 +97,7 @@ export const flows: FlowDef[] = [
   { id: "entrevista", code: "005", name: "Recibí tu solicitud de entrevista", kind: "Transaccional", trigger: "Solicitud de entrevista completada", condition: "—", delayLabel: "Inmediato", delayMin: 0, stopsWhen: "—" },
   { id: "aviso", code: "005-B", name: "Aviso interno a Nelson", kind: "Interno", trigger: "Solicitud de entrevista completada", condition: "—", delayLabel: "Inmediato", delayMin: 0, stopsWhen: "—" },
   { id: "briefing", code: "006", name: "Briefing comercial a Nelson", kind: "Interno", trigger: "Formulario previo a la reunión enviado", condition: "Consentimiento de contacto marcado", delayLabel: "Inmediato", delayMin: 0, stopsWhen: "—" },
+  { id: "diagnostico", code: "007", name: "Diagnóstico con IA a Nelson", kind: "Interno", trigger: "Visitante envía su diagnóstico", condition: "Autorización marcada", delayLabel: "Inmediato", delayMin: 0, stopsWhen: "—" },
 ];
 
 export const getFlow = (id: FlowId) => flows.find((f) => f.id === id)!;

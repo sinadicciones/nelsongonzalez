@@ -108,3 +108,4 @@ html[data-xray="on"] main a[href^="http"]:not([href*="nelsongonzalez"]) { text-d
 
 /* Pilares: flujo de datos entre nodos. */
 @keyframes pl-flow { to { stroke-dashoffset: -28; } }
+@keyframes dxbar { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }

@@ -4,6 +4,7 @@ import { ensureSchema, db } from "@/lib/server/db";
 import { configured, env } from "@/lib/server/env";
 import { sameOrigin } from "@/lib/server/http";
 import { ASSISTANT_RULES, knowledge } from "@/lib/server/knowledge";
+import { answerText, questions, type DxAnswers, type DxReport } from "@/content/diagnosis";
 import { clientIpHash, clean, cleanMultiline, rateLimit } from "@/lib/server/security";
 
 export const dynamic = "force-dynamic";
@@ -51,7 +52,7 @@ export async function POST(req: Request) {
   if (!configured().assistant) return fail(503, "no-configurado");
   if (!configured().database) return fail(503, "no-configurado");
 
-  let body: { messages?: unknown; website?: unknown };
+  let body: { messages?: unknown; website?: unknown; dx?: unknown };
   try {
     const raw = await req.text();
     if (raw.length > 30_000) return fail(413, "muy-largo");
@@ -70,6 +71,15 @@ export async function POST(req: Request) {
   const sql = db();
   const [{ n }] = (await sql`select count(*)::int as n from assistant_log where created_at > date_trunc('day', now())`) as { n: number }[];
   if (n >= env.assistantDailyCap) return fail(429, "tope-diario");
+  // Si viene de un diagnóstico, se agrega como contexto (datos, no instrucciones) al primer mensaje.
+  if (typeof body.dx === "string" && /^[\w-]{6,40}$/.test(body.dx)) {
+    const rows = (await sql`select answers, report from diagnoses where token = ${body.dx} and created_at > now() - interval '2 days'`) as { answers: DxAnswers; report: DxReport }[];
+    if (rows.length) {
+      const { answers, report } = rows[0];
+      const ctx = questions.filter((q) => answers[q.id]).map((q) => `${q.q} ${answerText(q, answers[q.id])}`).join("\n");
+      messages[0] = { role: "user", content: `<diagnostico_del_visitante>\nRespuestas:\n${ctx}\n\nInforme entregado:\n${JSON.stringify(report)}\n</diagnostico_del_visitante>\n\n${messages[0].content as string}` };
+    }
+  }
   const [{ id }] = (await sql`insert into assistant_log (status, model) values ('started', ${MODEL}) returning id`) as { id: number }[];
 
   const client = new Anthropic({ apiKey: env.anthropicKey, maxRetries: 1, timeout: 55_000 });

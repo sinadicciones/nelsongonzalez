@@ -37,8 +37,8 @@ ${howToCall.map((h) => `- ${h}`).join("\n")}
 - [De una señal a una oportunidad](${u("/lab/inteligencia-comercial")}): demostración de inteligencia comercial B2B.
 - [Resultados en vivo](${u("/lab/resultados")}): datos agregados de los A/B del hero (EXP-002 activo; EXP-001 archivado, de la etapa laboral) y del funnel de automatización.
 - [Automatización de marketing en vivo](${u("/lab/automatizacion")}): suscripción con doble opt-in, flujos por intereses, carrito abandonado y simulador.
-- [Asistente con IA](${u("/lab/asistente")}): responde preguntas sobre Nelson usando solo el contenido del sitio (en prueba).
 - [Servicios](${u("/servicios")}): dirección de marketing externa, proyectos digitales y asesoría estratégica, con preguntas frecuentes.
+- [Diagnóstico con IA](${u("/diagnostico-ia")}): preguntas sobre el negocio del visitante, un informe preliminar con oportunidades y un chat que responde dudas sobre el informe y sobre Nelson, solo con el contenido del sitio.
 - [Ecosistema de datos](${u("/ecosistema-de-datos")}): BaseDeDatosChile, Avizora y Findatos, la infraestructura propia para ejecutar la estrategia, con una demo por industria (ejemplo ficticio).
 - [Agendar una reunión](${u("/agendar-reunion")}): primera reunión de 30 minutos en el calendario de Cal.com (CTA principal).
 - [Contacto](${u("/contacto")}): cómo contactar a Nelson${site.contactEmail ? ` (${site.contactEmail})` : ""}.

@@ -43,7 +43,7 @@ Todo el contenido vive en `content/`, tipado. En una fase posterior estos tipos 
 
 ## Mapa del sitio
 
-`/` · `/servicios` · `/servicios/[slug]` (3) · `/ecosistema-de-datos` · `/agendar-reunion` · `/sobre-mi` · `/trayectoria` · `/proyectos` · `/proyectos/[slug]` (9) · `/skills` · `/liderazgo` · `/contacto` · `/privacidad`
+`/` · `/servicios` · `/servicios/[slug]` (3) · `/ecosistema-de-datos` · `/diagnostico-ia` · `/agendar-reunion` · `/sobre-mi` · `/trayectoria` · `/proyectos` · `/proyectos/[slug]` (9) · `/skills` · `/liderazgo` · `/contacto` · `/privacidad`
 En construcción (`noindex`): `/lab`. `/insights` y `/insights/[slug]` quedan `noindex` hasta que exista al menos un artículo publicado.
 
 ## SEO y GEO implementado
@@ -144,7 +144,7 @@ Estado: **en prueba** hasta acumular datos reales en producción.
 
 Estado: **en prueba** hasta validarlo con la clave real en producción.
 
-- **Página** `/lab/asistente` (indexable; el contenido explicativo se ve sin JavaScript) y módulo «Asistente con IA» en `/lab`.
+- Integrado en `/diagnostico-ia` (antes `/lab/asistente`, que ahora redirige con 308).
 - **Fuente única:** `lib/server/knowledge.ts` genera la base de conocimiento desde `content/*.ts` (perfil, trayectoria, proyectos, cifras con su estado de verificación, skills, liderazgo y módulos del laboratorio). Si un dato no está en el contenido, el asistente responde que el sitio no lo publica.
 - **Reglas:** no inventa cargos, fechas, títulos ni resultados; cita las cifras como reportadas; separa datos publicados por un proyecto de logros de Nelson; no presenta demos como resultados; no responde sobre datos personales ni salario.
 - **API:** `POST /api/assistant` (Claude vía `@anthropic-ai/sdk`, streaming de texto plano). Prompt caching sobre las reglas + base de conocimiento (deterministas). Fallback del servidor ante rechazos.
@@ -176,6 +176,14 @@ Reglas: solo cifras y casos que Nelson pueda respaldar; si un dato no tiene fuen
 Variable opcional: `INSIGHTS_DRAFTS=0` oculta los borradores también en preview.
 
 **Grafo de entidades (JSON-LD):** cada empresa del portafolio es una `Organization` con `founder` → Nelson (`#person`); InboundMarketingChile es un `Blog` con `author` → Nelson; Avizora, AnalizaText y Borra-me suman un `SoftwareApplication` con `creator` → Nelson y `provider` → la empresa. Así la relación se declara en la dirección que define schema.org.
+
+## Reorientación comercial · Fase E (diagnóstico con IA)
+
+- **`/diagnostico-ia`**: preguntas progresivas (`content/diagnosis.ts`, se adaptan a las respuestas) → `/api/diagnosis` genera un informe con salida estructurada (JSON Schema), sin precios, que termina en agendar con la modalidad sugerida.
+- Se basa solo en las respuestas: no visita el sitio del visitante. Guarda respuestas e informe en `diagnoses`, sin datos de contacto.
+- Envío opcional a Nelson (`/api/diagnosis/send`, flujo 007): nombre y correo viajan solo en el correo.
+- El asistente se integró aquí: chat debajo que responde sobre Nelson y, tras el diagnóstico, sobre el informe. `/lab/asistente` redirige (308).
+- Requiere `ANTHROPIC_API_KEY` (y `NOTIFY_EMAIL` para el envío). Sin la clave, la página ofrece agendar directamente.
 
 ## Reorientación comercial · Fase D (ecosistema de datos)
 

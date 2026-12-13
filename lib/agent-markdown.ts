@@ -6,6 +6,7 @@ import { leadershipTeam, ninetyDays, pillars } from "@/content/leadership";
 import { metrics, headlineMetricIds, type Metric } from "@/content/metrics";
 import { certifications } from "@/content/certifications";
 import { services, getService, serviceFaq, projectOffers, priceLabel } from "@/content/services";
+import { diagnosisPage, questions } from "@/content/diagnosis";
 import { ecosystemPage, platforms, responsibleUse, responsibleUseNote, steps, industries, stepText } from "@/content/ecosystem";
 import { privacyNote, STORED } from "@/content/privacy";
 import { getProject, projects } from "@/content/projects";
@@ -230,12 +231,11 @@ function leadership() {
 function lab() {
   return doc("Laboratorio", "El marketing como sistema. Cada módulo indica si es real, está en prueba, es una demostración (datos ficticios) o está planificado.", [
     ...labModules.map((m) => `- **${m.label}** [${m.status}]: ${m.what}${m.href && !m.href.startsWith("#") ? ` → ${u(m.href.split("#")[0])}` : ""}`),
-    "- **Asistente con IA** [En prueba]: responde preguntas sobre Nelson usando solo el contenido del sitio → " + u("/lab/asistente"),
   ]);
 }
 
 function labPage(path: string) {
-  const m = labModules.find((x) => x.href?.split("#")[0] === path) ?? (path === "/lab/asistente" ? { label: "Asistente con IA", what: "Responde preguntas sobre Nelson usando solo el contenido del sitio.", status: "En prueba" } : null);
+  const m = labModules.find((x) => x.href?.split("#")[0] === path) ?? null;
   if (!m) return null;
   return doc(m.label, m.what, [
     `Estado: ${m.status}. Esta página es interactiva; la versión HTML en ${u(path)} contiene la experiencia completa.`,
@@ -336,6 +336,17 @@ export function markdownFor(rawPath: string): string | null {
     case "/contacto": return contact();
     case "/servicios": return serviceList();
     case "/ecosistema-de-datos": return ecosystemDoc();
+    case "/diagnostico-ia": return doc("Diagnóstico con IA", `${diagnosisPage.title} ${diagnosisPage.intro}`, [
+      "Herramienta interactiva (requiere JavaScript). Preguntas, una por una:",
+      "",
+      ...questions.filter((q) => !q.when).map((q, n) => `${n + 1}. ${q.q}`),
+      "",
+      "El informe incluye: contexto, principal desafío, tres oportunidades con acciones, soluciones posibles, capacidades de Nelson aplicables, proyectos relacionados, forma de trabajo sugerida y próximos pasos. Se basa solo en las respuestas (no revisa el sitio del visitante) y es una evaluación preliminar.",
+      "",
+      "Debajo hay un chat que responde, solo con el contenido del sitio, dudas sobre el informe o sobre la experiencia, los proyectos y los servicios de Nelson.",
+      "",
+      `Agendar: ${u("/agendar-reunion")}`,
+    ]);
     case "/agendar-reunion": return meeting();
     case "/entrevista": return interview();
     case "/privacidad": return privacy();

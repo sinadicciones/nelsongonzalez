@@ -39,7 +39,7 @@ export function Footer() {
         </nav>
         <div className="md:col-span-2">
           <p className="eyebrow mb-4">Estado</p>
-          <p className="font-mono text-xs leading-relaxed text-mute">Nueva etapa · Consultoría independiente.<br /><Link className="underline underline-offset-4 hover:text-lime" href="/lab/asistente">Pregúntale al asistente →</Link><br /><Link className="underline underline-offset-4 hover:text-lime" href="/lab/resultados">Resultados en vivo →</Link></p>
+          <p className="font-mono text-xs leading-relaxed text-mute">Nueva etapa · Consultoría independiente.<br /><Link className="underline underline-offset-4 hover:text-lime" href="/diagnostico-ia">Diagnóstico con IA →</Link><br /><Link className="underline underline-offset-4 hover:text-lime" href="/lab/resultados">Resultados en vivo →</Link></p>
         </div>
       </div>
       <div className="container-x flex flex-col justify-between gap-2 border-t hairline py-6 font-mono text-[10px] uppercase tracking-[0.18em] text-mute sm:flex-row">

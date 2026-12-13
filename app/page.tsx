@@ -78,9 +78,9 @@ export default function Home() {
                     {primaryCta.long} <span aria-hidden>→</span>
                   </Link>
                 </Magnetic>
-                <Link href="/lab/asistente" className="btn-ghost flex-col !items-start !gap-1" data-event="hero_ai_click">
+                <Link href="/diagnostico-ia" className="btn-ghost flex-col !items-start !gap-1" data-event="hero_ai_click">
                   <span>Descubre con IA cómo puedo ayudarte</span>
-                  <span className="font-mono text-[10px] normal-case tracking-normal text-mute">Cuéntale tu desafío a mi asistente</span>
+                  <span className="font-mono text-[10px] normal-case tracking-normal text-mute">Diagnóstico gratis de tu negocio</span>
                 </Link>
               </div>
               <Link href="/proyectos" className="link-u mt-6 inline-block font-mono text-xs uppercase tracking-[0.16em] text-mute hover:text-lime">Explora mis proyectos y casos →</Link>

@@ -39,7 +39,7 @@ export default function Contacto() {
           </div>
           <div className="bg-ink p-8 md:col-span-2 md:p-12">
             <p className="eyebrow">¿No sabes por dónde empezar?</p>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mute">Cuéntale tu desafío a <Link href="/lab/asistente" className="text-paper underline underline-offset-4 hover:text-lime">mi asistente con IA</Link>: te explica qué parte de mi experiencia se relaciona con lo que necesitas, sin pedirte correo.</p>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mute">Haz el <Link href="/diagnostico-ia" className="text-paper underline underline-offset-4 hover:text-lime">diagnóstico con IA</Link>: unas preguntas sobre tu negocio y un informe con oportunidades, sin pedirte correo.</p>
           </div>
           {site.careerOpportunities.open && (
             <div className="bg-ink p-8 md:col-span-2 md:p-12">

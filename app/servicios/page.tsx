@@ -43,7 +43,10 @@ export default function Servicios() {
               <p className="font-display text-2xl">¿No sabes cuál necesitas?</p>
               <p className="mt-2 text-mute">Cuéntame el desafío y lo ordenamos juntos en la primera reunión.</p>
             </div>
-            <Link href="/agendar-reunion?modalidad=orientacion" className="btn-primary shrink-0" data-event="meeting_started" data-event-id="services-orientacion">Necesito orientación <span aria-hidden>→</span></Link>
+            <div className="flex shrink-0 flex-wrap gap-3">
+              <Link href="/diagnostico-ia" className="btn-ghost">Hacer el diagnóstico con IA</Link>
+              <Link href="/agendar-reunion?modalidad=orientacion" className="btn-primary" data-event="meeting_started" data-event-id="services-orientacion">Necesito orientación <span aria-hidden>→</span></Link>
+            </div>
           </div>
         </div>
       </section>

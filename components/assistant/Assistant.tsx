@@ -33,7 +33,7 @@ function Linkify({ text }: { text: string }) {
   );
 }
 
-export function Assistant({ suggestions }: { suggestions: string[] }) {
+export function Assistant({ suggestions, dxRef, title = "Pregunta lo que necesites saber", intro = "Respondo solo con lo que este sitio publica. Si un dato no está, te lo digo y te indico cómo pedírselo a Nelson." }: { suggestions: string[]; dxRef?: string; title?: string; intro?: string }) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -61,7 +61,7 @@ export function Assistant({ suggestions }: { suggestions: string[] }) {
       const res = await fetch("/api/assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history }),
+        body: JSON.stringify({ messages: history, dx: dxRef }),
         signal: ctrl.signal,
       });
       if (!res.ok || !res.body) {
@@ -105,8 +105,8 @@ export function Assistant({ suggestions }: { suggestions: string[] }) {
       <div ref={logRef} className="max-h-[60vh] min-h-[16rem] overflow-y-auto p-6 md:p-8" aria-live="polite" aria-busy={busy}>
         {msgs.length === 0 ? (
           <div>
-            <p className="eyebrow text-lime">Pregunta lo que necesites saber</p>
-            <p className="mt-4 max-w-xl text-paper/70">Respondo solo con lo que este sitio publica. Si un dato no está, te lo digo y te indico cómo pedírselo a Nelson.</p>
+            <p className="eyebrow text-lime">{title}</p>
+            <p className="mt-4 max-w-xl text-paper/70">{intro}</p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {suggestions.map((s) => (
                 <li key={s}>

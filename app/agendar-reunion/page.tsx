@@ -56,7 +56,7 @@ export default function AgendarReunion() {
               ))}
             </ol>
             <div className="mt-10 border-t hairline pt-8 text-sm leading-relaxed text-mute">
-              <p>¿Prefieres explorar primero? <Link href="/lab/asistente" className="text-paper underline underline-offset-4 hover:text-lime">Cuéntale tu desafío a mi asistente con IA</Link> antes de agendar.</p>
+              <p>¿Prefieres explorar primero? <Link href="/diagnostico-ia" className="text-paper underline underline-offset-4 hover:text-lime">Haz el diagnóstico con IA</Link> antes de agendar.</p>
               <p className="mt-4">¿Prefieres escribir? {site.contactEmail && <a href={`mailto:${site.contactEmail}?subject=Reunión%20—%20The%20Nelson%20Experiment`} className="text-paper underline underline-offset-4 hover:text-lime" data-event="contact_email_click">{site.contactEmail}</a>}</p>
               {site.careerOpportunities.open && <p className="mt-4">¿Buscas incorporarme a tu equipo? <Link href="/entrevista" className="text-paper underline underline-offset-4 hover:text-lime">Oportunidades profesionales</Link>.</p>}
             </div>

@@ -133,6 +133,15 @@ const SCHEMA = [
     booked_at timestamptz
   )`,
   `create index if not exists leads_created on leads (created_at)`,
+  `create table if not exists diagnoses (
+    id bigserial primary key,
+    token text not null unique,
+    answers jsonb not null,
+    report jsonb not null,
+    model text,
+    created_at timestamptz not null default now(),
+    sent_at timestamptz
+  )`,
 ];
 
 /** Crea las tablas si no existen (idempotente, una vez por instancia). */
