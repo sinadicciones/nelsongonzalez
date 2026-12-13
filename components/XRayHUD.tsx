@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { getBrief } from "@/content/briefs";
 import { track } from "@/lib/track";
+import { XRAY_HUD_EVENT } from "./XRayTour";
 
 type Tab = "brief" | "esqueleto" | "seo" | "ia";
 type Node = { id: string; name: string; status: string };
@@ -25,7 +26,7 @@ type Seo = {
 };
 
 const TABS: { id: Tab; label: string }[] = [
-  { id: "brief", label: "Brief" },
+  { id: "brief", label: "Estrategia" },
   { id: "esqueleto", label: "Esqueleto" },
   { id: "seo", label: "SEO" },
   { id: "ia", label: "IA · GEO" },
@@ -144,6 +145,18 @@ export function XRayHUD({ on }: { on: boolean }) {
 
   useEffect(() => {
     if (window.matchMedia("(max-width: 767px)").matches) setOpen(false);
+  }, []);
+
+  // El recorrido guiado abre el panel en la pestaña que explica.
+  useEffect(() => {
+    const f = (ev: Event) => {
+      const d = (ev as CustomEvent<{ tab: Tab; open: boolean }>).detail;
+      if (!d?.tab) return;
+      setTab(d.tab);
+      setOpen(d.open);
+    };
+    addEventListener(XRAY_HUD_EVENT, f);
+    return () => removeEventListener(XRAY_HUD_EVENT, f);
   }, []);
 
   useEffect(() => {

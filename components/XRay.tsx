@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { xray, type XRayEntry } from "@/content/xray";
 import { useXRay } from "./XRayProvider";
+import { XRAY_CARD_EVENT } from "./XRayTour";
 import { track } from "@/lib/track";
 
 /**
@@ -17,6 +18,16 @@ export function XRay({ id, entry, children, className = "", align = "left" }: { 
   const [size, setSize] = useState<[number, number] | null>(null);
   const ref = useRef<HTMLDivElement>(null);
   const e = entry ?? (id ? xray[id] : undefined);
+
+  // El recorrido guiado puede abrir o cerrar esta ficha.
+  useEffect(() => {
+    const f = (ev: Event) => {
+      const d = (ev as CustomEvent<{ id: string; open: boolean }>).detail;
+      if (e && d?.id === e.id) setOpen(d.open);
+    };
+    addEventListener(XRAY_CARD_EVENT, f);
+    return () => removeEventListener(XRAY_CARD_EVENT, f);
+  }, [e]);
 
   useEffect(() => {
     if (!on || !ref.current) return;

@@ -161,3 +161,7 @@ html[data-wsp="drop"] .wsp-ring { animation: wsp-ring 1.4s ease-out 2.3s 2; }
 @media (prefers-reduced-motion: reduce) {
   .journey-pulse { animation: none; left: 0; opacity: 1; }
 }
+
+/* Recorrido guiado del X-Ray: la pieza que se está explicando. */
+.xray-tour-focus { outline: 2px solid #C1FF38; outline-offset: 6px; box-shadow: 0 0 0 9999px rgba(5,5,5,.55), 0 0 80px -10px rgba(193,255,56,.45); position: relative; z-index: 40; transition: box-shadow .4s ease, outline-color .4s ease; }
+@media (prefers-reduced-motion: reduce) { .xray-tour-focus { transition: none; } }

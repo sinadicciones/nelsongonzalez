@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { track } from "@/lib/track";
 import { XRayHUD } from "./XRayHUD";
+import { TOUR_KEY, XRayInvite, XRayTour } from "./XRayTour";
 
 const Ctx = createContext<{ on: boolean; toggle: () => void }>({ on: false, toggle: () => {} });
 export const useXRay = () => useContext(Ctx);
@@ -10,6 +11,7 @@ export const useXRay = () => useContext(Ctx);
 export function XRayProvider({ children }: { children: React.ReactNode }) {
   const [on, setOn] = useState(false);
   const [scan, setScan] = useState(0);
+  const [tour, setTour] = useState(false);
   const reduce = useReducedMotion();
 
   useEffect(() => {
@@ -30,6 +32,11 @@ export function XRayProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.dataset.xray = on ? "on" : "off";
   }, [on]);
 
+  // La primera activación abre el recorrido guiado (después del barrido de «escaneo»).
+  const startTour = useCallback(() => {
+    setTimeout(() => { if (document.querySelector("main [data-xray-id]")) setTour(true); }, reduce ? 300 : 1200);
+  }, [reduce]);
+
   const toggle = useCallback(() => {
     setOn((v) => {
       const next = !v;
@@ -37,15 +44,24 @@ export function XRayProvider({ children }: { children: React.ReactNode }) {
       if (next) {
         track("marketer_mode_enabled");
         setScan((s) => s + 1);
-      }
+        if (!localStorage.getItem(TOUR_KEY)) startTour();
+      } else setTour(false);
       return next;
     });
-  }, []);
+  }, [startTour]);
+
+  const acceptInvite = useCallback(() => {
+    localStorage.removeItem(TOUR_KEY);
+    if (on) startTour();
+    else toggle();
+  }, [on, startTour, toggle]);
 
   return (
     <Ctx.Provider value={{ on, toggle }}>
       {children}
       <XRayHUD on={on} />
+      <XRayInvite on={on} onAccept={acceptInvite} />
+      <XRayTour active={on && tour} onClose={() => setTour(false)} />
       <AnimatePresence>
         {scan > 0 && on && !reduce && (
           <motion.div

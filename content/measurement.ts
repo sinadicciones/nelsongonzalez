@@ -5,7 +5,7 @@ export const ALLOWED_EVENTS = [
   "page_view", "experiment_exposure", "hero_cta_click", "interview_cta_click", "interview_started", "interview_completed",
   "interview_form_view", "interview_resume", "subscribe_click", "subscribe_submit", "subscribe_success", "subscribe_error",
   "contact_email_click", "linkedin_click", "booking_calendar_click", "social_profile_click", "video_play", "reel_play",
-  "xray_toggle", "xray_tab", "xray_card_open", "xray_skeleton_jump", "marketer_mode_enabled", "lab_signal_industry",
+  "xray_toggle", "xray_tab", "xray_card_open", "xray_skeleton_jump", "xray_invite_shown", "xray_invite_accept", "xray_invite_dismiss", "xray_tour_step", "xray_tour_done", "xray_tour_skip", "marketer_mode_enabled", "lab_signal_industry",
   "lab_signal_open", "lab_flow_play", "lab_flow_email", "lab_ecosystem_node", "avizora_demo_interaction",
   "assistant_question", "assistant_answer", "assistant_error",
   // Etapa comercial (desde la reorientación de diciembre de 2026).
