@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { site } from "@/content/site";
-import { services, getService } from "@/content/services";
+import { services, getService, priceLabel } from "@/content/services";
 import { getProject } from "@/content/projects";
 import { metrics } from "@/content/metrics";
 import { PageHero } from "@/components/PageHero";
@@ -49,7 +49,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="pb-20">
         <div className="container-x flex flex-wrap items-center gap-4">
           <Link href={book} className="btn-primary" data-event="meeting_started" data-event-id={`service-hero-${s.slug}`}>Agenda una reunión <span aria-hidden>→</span></Link>
-          <p className="font-mono text-xs text-mute">{s.format}</p>
+          <p className="font-mono text-xs text-mute"><span className="text-paper">{priceLabel(s)}</span> · valor de entrada en CLP; el valor final va en la propuesta escrita.</p>
         </div>
       </section>
 
@@ -66,7 +66,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="border-t hairline py-24 md:py-32">
         <div className="container-x">
           <SectionHead kicker="Qué incluye" title="Lo básico, por escrito." intro="El alcance exacto se ajusta en la reunión según tu empresa y tu desafío." />
-          <XRay entry={{ id: `SERV-${s.modality.toUpperCase()}`, name: `Servicio: ${s.name}`, objective: "Explicar qué incluye el servicio y llevar a una reunión calificada.", strategy: "Alcance básico público, sin precios; el detalle se conversa. El CTA abre el formulario con la modalidad ya elegida.", tech: ["Next.js (SSG)", "schema.org Service", "Formulario previo + Cal.com"], skills: ["Diseño de oferta", "Copywriting", "CRO", "SEO"], kpi: "Clics a agendar / visitas del servicio", events: ["meeting_started"], funnel: "Consideración", status: "Implementado" }} className="mt-16 grid gap-px bg-paper/10 md:grid-cols-2">
+          <XRay entry={{ id: `SERV-${s.modality.toUpperCase()}`, name: `Servicio: ${s.name}`, objective: "Explicar qué incluye el servicio y llevar a una reunión calificada.", strategy: "Alcance básico y precio «desde» públicos para filtrar; el detalle se conversa. El CTA abre el formulario con la modalidad ya elegida.", tech: ["Next.js (SSG)", "schema.org Service", "Formulario previo + Cal.com"], skills: ["Diseño de oferta", "Copywriting", "CRO", "SEO"], kpi: "Clics a agendar / visitas del servicio", events: ["meeting_started"], funnel: "Consideración", status: "Implementado" }} className="mt-16 grid gap-px bg-paper/10 md:grid-cols-2">
             <List title="Incluye" items={s.includes} />
             <List title="Entregables" items={s.deliverables} />
           </XRay>
@@ -80,6 +80,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             ))}
           </ol>
           <div className="mt-px bg-coal p-7 md:p-9">
+            <p className="mb-8 leading-relaxed text-paper/85"><span className="eyebrow mr-3 text-lime">Formato</span>{s.format}</p>
             <h3 className="eyebrow">Qué no incluye</h3>
             <ul className="mt-5 space-y-2 leading-relaxed text-mute">
               {s.notIncluded.map((n) => <li key={n}>{n}</li>)}

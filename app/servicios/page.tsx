@@ -30,7 +30,7 @@ export default function Servicios() {
         crumbs={[{ name: "Servicios", path: "/servicios" }]}
         kicker="Servicios"
         title="Tres formas de trabajar juntos."
-        intro="Estrategia, datos, tecnología e IA aplicados a tu empresa. Puedo dirigir tu marketing, construir una solución concreta o ayudarte a decidir antes de invertir."
+        intro="Estrategia, datos, tecnología e IA aplicados a tu empresa. Puedo dirigir tu marketing, construir una solución concreta o ayudarte a decidir antes de invertir. Cada servicio indica su valor de entrada; el valor final va en una propuesta escrita."
       />
 
       <section className="pb-24">

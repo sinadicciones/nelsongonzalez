@@ -5,7 +5,7 @@ import { labModules } from "@/content/lab";
 import { leadershipTeam, ninetyDays, pillars } from "@/content/leadership";
 import { metrics, headlineMetricIds, type Metric } from "@/content/metrics";
 import { certifications } from "@/content/certifications";
-import { services, getService, serviceFaq, projectOffers } from "@/content/services";
+import { services, getService, serviceFaq, projectOffers, priceLabel } from "@/content/services";
 import { privacyNote, STORED } from "@/content/privacy";
 import { getProject, projects } from "@/content/projects";
 import { publicRoutes, site } from "@/content/site";
@@ -150,8 +150,8 @@ function project(slug: string) {
 }
 
 function serviceList() {
-  return doc("Servicios", "Tres formas de trabajar con Nelson. No hay precios publicados: el alcance y la inversión se definen después de la primera reunión.", [
-    ...services.flatMap((s) => [`## ${s.name}${s.alias ? ` (${s.alias})` : ""}`, "", s.summary, "", `- Detalle: ${link(s.name, `/servicios/${s.slug}`)}`, `- Agendar con esta modalidad: ${u(`/agendar-reunion?modalidad=${s.modality}`)}`, ""]),
+  return doc("Servicios", "Tres formas de trabajar con Nelson. Cada una indica su valor de entrada; el valor final se define en una propuesta escrita después de la primera reunión.", [
+    ...services.flatMap((s) => [`## ${s.name}${s.alias ? ` (${s.alias})` : ""}`, "", s.summary, "", `- Valor: ${priceLabel(s)} (CLP, referencial)`, `- Detalle: ${link(s.name, `/servicios/${s.slug}`)}`, `- Agendar con esta modalidad: ${u(`/agendar-reunion?modalidad=${s.modality}`)}`, ""]),
     `¿No sabes cuál? ${u("/agendar-reunion?modalidad=orientacion")}`,
     "",
     "## Preguntas frecuentes",
@@ -168,6 +168,7 @@ function service(slug: string) {
     `**${s.headline}**`,
     "",
     `- Formato: ${s.format}`,
+    `- Valor: ${priceLabel(s)} (CLP, referencial; el valor final va en la propuesta escrita)`,
     `- Agendar: ${u(`/agendar-reunion?modalidad=${s.modality}`)}`,
     "",
     ...sec("Para quién es", s.forWho),
@@ -234,14 +235,14 @@ function contact() {
 
 function meeting() {
   return doc("Agendar una reunión", "Conversemos sobre tu próximo desafío.", [
-    "Primera reunión de diagnóstico comercial de aproximadamente 30 minutos, sujeta a disponibilidad. Por videollamada o, si es posible, presencial en Santiago.",
+    "Primera reunión de diagnóstico comercial de aproximadamente 30 minutos, sujeta a disponibilidad. Por videollamada o, si es posible, presencial en Santiago o Viña del Mar.",
     "",
     "Antes del calendario, un formulario de tres pasos (requiere navegador): modalidad (dirección de marketing externa, proyecto o producto digital, asesoría estratégica u orientación), datos de la empresa y desafío, con presupuesto estimado opcional. Luego el calendario se abre con esos datos precargados.",
     "",
     site.bookingUrl ? `- Calendario (Cal.com): ${site.bookingUrl}` : "- Calendario: aún no publicado",
     site.contactEmail ? `- Alternativa: ${site.contactEmail}` : "",
     "",
-    "No hay precios publicados. La reserva y su confirmación las gestiona Cal.com.",
+    "Valores de entrada por servicio en /servicios. La reserva y su confirmación las gestiona Cal.com.",
   ]);
 }
 

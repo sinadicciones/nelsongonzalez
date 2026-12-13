@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   audiences, budgetLabel, budgetOpen, budgets, industries, labelOf, LEAD_CONSENT, modalities, teams, timelines, workModes, isModality, type ModalityId,
 } from "@/content/leadForm";
+import { serviceByModality, priceLabel } from "@/content/services";
 import { ACTIVE_EXPERIMENT, EXPERIMENTS } from "@/content/measurement";
 import { track } from "@/lib/track";
 import { CalEmbed } from "./CalEmbed";
@@ -132,6 +133,7 @@ export function LeadFlow({ calLink, bookingUrl, careerOpen }: { calLink: string;
                     <span className="font-mono text-xs text-lime">{x.n}</span>
                     <span className="mt-4 font-display text-2xl leading-tight transition-colors group-hover:text-lime">{x.label}</span>
                     <span className="mt-3 text-sm leading-relaxed text-mute">{x.hint}</span>
+                    {serviceByModality(x.id) && <span className="mt-3 font-mono text-[11px] text-paper/70">{priceLabel(serviceByModality(x.id)!)}</span>}
                     <span className="mt-auto pt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-mute group-hover:text-lime">Elegir →</span>
                   </button>
                 </li>

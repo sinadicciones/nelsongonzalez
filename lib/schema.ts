@@ -85,7 +85,7 @@ export const siteGraphNodes = () => [personSchema(), websiteSchema(), ...project
 
 export const graph = (...nodes: Record<string, unknown>[]) => ({ "@context": "https://schema.org", "@graph": nodes });
 
-/** Nodo schema.org Service para una página de servicio (sin precios: no se publican). */
+/** Nodo schema.org Service con su precio de entrada (Offer con minPrice en CLP). */
 export const serviceNode = (s: Service) => ({
   "@type": "Service",
   "@id": `${site.url}/servicios/${s.slug}#service`,
@@ -97,4 +97,5 @@ export const serviceNode = (s: Service) => ({
   provider: { "@id": personId },
   areaServed: { "@type": "Country", name: "Chile" },
   availableLanguage: "es",
+  offers: { "@type": "Offer", url: `${site.url}/servicios/${s.slug}`, priceCurrency: "CLP", priceSpecification: { "@type": "PriceSpecification", minPrice: s.priceFrom.amount, priceCurrency: "CLP" } },
 });

@@ -1,7 +1,8 @@
 /**
  * Formulario previo a la reunión: qué necesita, su empresa y presupuesto estimado.
  * Las opciones viven aquí (editables sin tocar componentes) y el servidor valida contra ellas.
- * Los rangos de presupuesto son referenciales para calificar la conversación; no son precios publicados.
+ * Los rangos de presupuesto son referenciales para calificar la conversación. El valor de entrada público de cada
+ * servicio está en content/services.ts (priceFrom).
  */
 
 export type ModalityId = "direccion" | "proyecto" | "asesoria" | "orientacion";
@@ -80,7 +81,7 @@ export const timelines: Option[] = [
 export const workModes: Option[] = [
   { id: "remota", label: "Remota" },
   { id: "hibrida", label: "Híbrida" },
-  { id: "presencial", label: "Presencial (Santiago)" },
+  { id: "presencial", label: "Presencial (Santiago o Viña del Mar)" },
   { id: "indiferente", label: "Me da lo mismo" },
 ];
 

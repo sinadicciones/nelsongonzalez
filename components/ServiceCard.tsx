@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Service } from "@/content/services";
+import { priceLabel, type Service } from "@/content/services";
 
 /** Tarjeta de servicio: enlaza a su página y al formulario con la modalidad preseleccionada. */
 export function ServiceCard({ s, n }: { s: Service; n: string }) {
@@ -10,6 +10,7 @@ export function ServiceCard({ s, n }: { s: Service; n: string }) {
         <Link href={`/servicios/${s.slug}`} className="hover:text-lime">{s.name}</Link>
       </h3>
       <p className="mt-4 leading-relaxed text-mute">{s.summary}</p>
+      <p className="mt-5 font-mono text-xs uppercase tracking-[0.14em] text-paper/85">{priceLabel(s)}</p>
       <ul className="mt-6 space-y-2 text-sm text-paper/80">
         {s.includes.slice(0, 3).map((i) => <li key={i} className="flex gap-3"><span className="text-lime" aria-hidden>→</span><span>{i}</span></li>)}
       </ul>

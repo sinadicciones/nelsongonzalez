@@ -467,7 +467,7 @@ function serviceBrief(s: Service): PageBrief {
     entities: ["Nelson González Rodríguez", s.name, ...(s.alias ? [s.alias] : [])],
     layers: [
       { layer: "Reconocerse", question: "¿Es para mí?", answer: "Para quién es y señales de que lo necesitas." },
-      { layer: "Entender", question: "¿Qué recibo?", answer: "Incluye, entregables, pasos y qué no incluye. Sin precios publicados." },
+      { layer: "Entender", question: "¿Qué recibo?", answer: "Incluye, entregables, pasos, qué no incluye y valor de entrada («desde»)." },
       { layer: "Probar", question: "¿Lo ha hecho?", answer: "Proyectos propios relacionados y métricas con ficha de evidencia." },
       { layer: "Convertir", question: "¿Cómo sigo?", answer: "CTA al formulario con la modalidad preseleccionada." },
     ],

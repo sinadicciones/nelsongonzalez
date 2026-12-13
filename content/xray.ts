@@ -122,7 +122,7 @@ export const xray: Record<string, XRayEntry> = {
     id: "SERV-001",
     name: "Tres servicios",
     objective: "Que cada visitante encuentre su forma de trabajo y agende con la modalidad ya elegida.",
-    strategy: "Tres tarjetas paralelas (dirigir, construir, decidir) y una salida para quien no sabe cuál necesita. Sin precios: el rango se indica, opcional, en el formulario.",
+    strategy: "Tres tarjetas paralelas (dirigir, construir, decidir) y una salida para quien no sabe cuál necesita. Precio «desde» visible para filtrar y preparar la reunión; el rango exacto se indica, opcional, en el formulario.",
     tech: ["Next.js (SSG)", "schema.org Service", "Parámetro ?modalidad en el formulario"],
     skills: ["Diseño de oferta", "Copywriting", "CRO"],
     hypothesis: "Preseleccionar la modalidad reduce el abandono del primer paso del formulario.",

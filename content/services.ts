@@ -1,6 +1,7 @@
 /**
  * Servicios (Fase B). Contenido base: el detalle fino se conversa en la reunión.
- * Reglas: sin precios publicados, sin duraciones inventadas, sin resultados prometidos.
+ * Reglas: solo precio «desde» (aprobado por Nelson, 13-12-2026, para filtrar y preparar la reunión),
+ * sin duraciones inventadas, sin resultados prometidos.
  * La evidencia enlaza a proyectos propios y métricas existentes (nunca a casos de clientes inventados).
  */
 import type { ModalityId } from "./leadForm";
@@ -21,6 +22,8 @@ export type Service = {
   steps: { t: string; d: string }[];
   notIncluded: string[];
   format: string;
+  /** Precio de entrada en CLP. El valor final se define en la propuesta escrita. */
+  priceFrom: { amount: number; unit: string };
   /** Proyectos propios que demuestran la capacidad. */
   proof: { project: string; why: string }[];
   /** Métricas relacionadas (ids de content/metrics.ts). */
@@ -75,6 +78,7 @@ export const services: Service[] = [
       "La inversión en medios (pauta) se paga aparte, directamente a las plataformas.",
       "No se prometen cifras fijas: se definen metas, se miden y se ajustan.",
     ],
+    priceFrom: { amount: 1000000, unit: "al mes" },
     format: "Dedicación mensual acordada. La intensidad (horas, reuniones, presencia) se define en la reunión según el tamaño del desafío.",
     proof: [
       { project: "basededatoschile", why: "Ecommerce B2B con SEO, email marketing y publicidad medida por ROAS." },
@@ -126,6 +130,7 @@ export const services: Service[] = [
       "El mantenimiento posterior se acuerda por separado.",
       "No se empieza sin un alcance escrito y aprobado.",
     ],
+    priceFrom: { amount: 2000000, unit: "por proyecto" },
     format: "Proyecto con alcance, etapas e inversión definidos antes de empezar.",
     proof: [
       { project: "avizora", why: "SaaS de inteligencia comercial B2B sobre fuentes públicas." },
@@ -171,6 +176,7 @@ export const services: Service[] = [
       "No incluye ejecución: si se necesita, puede continuar como proyecto o dirección externa.",
       "No es una auditoría legal ni contable.",
     ],
+    priceFrom: { amount: 500000, unit: "por asesoría" },
     format: "Una o varias sesiones, según el tema.",
     proof: [
       { project: "inbound-marketing-chile", why: "Divulgación de inbound marketing cuando la metodología era poco conocida en Chile." },
@@ -187,10 +193,10 @@ export const serviceByModality = (m: ModalityId) => services.find((s) => s.modal
 /** Preguntas frecuentes comerciales. */
 export const serviceFaq: { q: string; a: string }[] = [
   { q: "¿Cómo empezamos?", a: "Completas un formulario breve (qué necesitas, tu empresa y tu desafío) y eliges un horario para una primera reunión de unos 30 minutos. Llego a esa reunión con tu contexto ya leído." },
-  { q: "¿Cuánto cuesta?", a: "Depende del alcance. No publico precios fijos: en el formulario puedes indicar un rango referencial (o dejarlo en blanco) y, si hay match, te envío una propuesta con alcance, etapas e inversión por escrito." },
-  { q: "¿Qué pasa después de la primera reunión?", a: "Si tiene sentido trabajar juntos, te propongo cómo seguir: asesoría, un proyecto concreto o dirección externa de marketing. Si no, te lo digo y, cuando puedo, te oriento hacia otra alternativa." },
+  { q: "¿Cuánto cuesta?", a: "Cada servicio indica su valor de entrada: dirección de marketing externa desde $1.000.000 al mes, proyectos desde $2.000.000 y asesoría desde $500.000. El valor final depende del alcance: después de la reunión te envío una propuesta escrita con alcance, etapas e inversión." },
+  { q: "¿Qué pasa después de la primera reunión?", a: "Si tiene sentido trabajar juntos, te envío una propuesta escrita: asesoría, un proyecto concreto o dirección externa de marketing, con alcance, etapas e inversión. Si no, te lo digo y, cuando puedo, te oriento hacia otra alternativa." },
   { q: "¿Trabajas con mi equipo o con mi agencia?", a: "Sí. En la dirección externa coordino al equipo interno, agencias y freelancers. En los proyectos me integro con quienes ya trabajan en tu empresa." },
-  { q: "¿Trabajas de forma remota?", a: "Sí. También puede ser híbrido o presencial en Santiago, según lo que necesite el proyecto." },
+  { q: "¿Trabajas de forma remota?", a: "Sí. También puede ser híbrido o presencial en Santiago o Viña del Mar, según lo que necesite el proyecto." },
   { q: "¿Con qué tipo de empresas trabajas?", a: "Con empresas que venden a otras empresas (B2B) o a consumidores (B2C), de distintas industrias. Lo importante es que haya un desafío comercial claro." },
   { q: "¿Prometes resultados?", a: "No prometo cifras fijas. Defino metas medibles, mido desde el primer día y ajusto. Los resultados de mis propios proyectos están publicados con su fuente y su nivel de evidencia." },
   { q: "¿Puedes aplicar IA en mi empresa?", a: "Sí, cuando aporta. Uso IA en mis propios productos (Analizatext, Bórrame, el asistente de este sitio) y la aplico a atención, contenidos, análisis de datos y automatización, siempre con revisión humana." },
@@ -208,3 +214,6 @@ export const projectOffers: Record<string, { title: string; text: string; servic
   plansobrio: { title: "Una app de comunidad con un lanzamiento medible.", text: "Registro, perfiles y conexión entre usuarios, lanzada con landing, contenido y un embudo claro.", service: "proyectos-digitales" },
   "inbound-marketing-chile": { title: "Posicionar a tu empresa como referente de un tema.", text: "Una estrategia de contenido para liderar una conversación donde todavía no hay referentes.", service: "asesoria-estrategica" },
 };
+
+/** «Desde $1.000.000 al mes» (formato chileno). */
+export const priceLabel = (s: Service) => `Desde $${s.priceFrom.amount.toLocaleString("es-CL")} ${s.priceFrom.unit}`;
