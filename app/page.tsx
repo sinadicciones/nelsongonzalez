@@ -139,7 +139,7 @@ export default function Home() {
       {/* ── RESULTADOS ─────────────────────────────────── */}
       <section className="py-24 md:py-32" aria-labelledby="resultados">
         <div className="container-x">
-          <SectionHead n="02" kicker="Resultados" title="Números con nombre, fecha y fuente." intro="Cifras históricas reportadas por Nelson. Cada una tiene su ficha de evidencia y su estado de verificación: nada se presenta como auditado sin documentación." />
+          <SectionHead n="02" kicker="Resultados" title="Números con nombre, fecha y fuente." intro="Resultados de mis proyectos. Cada cifra tiene su ficha de evidencia: las documentadas enlazan su captura, las reportadas lo dicen. Nada se presenta como auditado." />
           <XRay id="METRICS-001" className="mt-16">
             <MetricsGrid items={headline} />
           </XRay>

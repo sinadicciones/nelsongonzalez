@@ -34,7 +34,7 @@ export function MetricsGrid({ items }: { items: Metric[] }) {
                 <dt>Periodo</dt><dd className="text-paper/80">{m.period}</dd>
                 <dt>Fuente</dt><dd className="text-paper/80">{m.source}</dd>
                 <dt>Registro</dt><dd className="text-paper/80">{m.recordedAt}</dd>
-                <dt>Evidencia</dt><dd className="text-paper/80">{m.evidence ?? "Pendiente de adjuntar"}</dd>
+                <dt>Evidencia</dt><dd className="text-paper/80">{m.evidence ?? "Pendiente de adjuntar"}{m.evidenceUrl && (<> · <a href={m.evidenceUrl} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-lime">{m.evidenceUrl.startsWith("/") ? "Ver captura" : "Ver enlace ↗"}</a></>)}</dd>
                 <dt>Estado</dt><dd className="text-paper/80">{badge[m.verification]}</dd>
                 {m.note && (<><dt>Nota</dt><dd className="text-paper/80">{m.note}</dd></>)}
               </dl>

@@ -145,14 +145,17 @@ export const projects: Project[] = [
     monetization: null,
     skills: ["Growth Marketing", "Content Marketing", "Community Building", "Inbound Marketing", "Automatización", "Storytelling"],
     reportedResults: [
-      { value: "≈ 200K", label: "seguidores en 4 meses (orgánico)" },
-      { value: "≈ 20K", label: "suscriptores en 6 meses" },
+      { value: "3.294", label: "cotizaciones reales de tratamiento en 12 meses (dashboard, dic 2026)" },
+      { value: "≈ 200K", label: "seguidores con crecimiento orgánico" },
       { value: "+1M", label: "reproducciones en varios videos" },
       { value: "≈ 3.000", label: "participantes en el Reto de 21 días" },
     ],
     publishedFacts: [
       { value: "177+", label: "centros listados", source: "Portada de sinadicciones.org", checkedAt: CHECKED },
       { value: "9", label: "regiones con centros", source: "Portada de sinadicciones.org", checkedAt: CHECKED },
+      { value: "La Hora", label: "«De la adicción al directorio más consultado de Chile» (abril 2026)", source: "lahora.cl · listado en sinadicciones.org/prensa", checkedAt: "2026-12-13" },
+      { value: "Diario USACH", label: "«Crean sitio web con información sobre centros de rehabilitación, profesionales y talleres terapéuticos en Chile» (2026)", source: "diariousach.cl · listado en sinadicciones.org/prensa", checkedAt: "2026-12-13" },
+      { value: "El Ciudadano", label: "Columna «La droga que el Estado no sabe tratar» (mayo 2026)", source: "elciudadano.com · listado en sinadicciones.org/prensa", checkedAt: "2026-12-13" },
     ],
     learnings: null,
     screenshot: "/projects/sinadicciones.webp",
@@ -201,7 +204,8 @@ export const projects: Project[] = [
     reportedResults: [
       { value: "USD 15K", label: "facturación mensual alcanzada (pandemia)" },
       { value: "+1.000", label: "clientes" },
-      { value: "+15K", label: "suscriptores" },
+      { value: "7.479", label: "suscriptores de email (Omnisend, dic 2026)" },
+      { value: "5,15x", label: "ROAS en la campaña de Meta Ads con más inversión (nov 2023 – dic 2026)" },
     ],
     publishedFacts: [
       { value: "800.000+", label: "contactos verificados publicados en el sitio", source: "Metadatos de basededatoschile.cl", checkedAt: CHECKED },
@@ -336,7 +340,7 @@ export const projects: Project[] = [
     status: "histórico",
     role: "Fundador · Inbound, desarrollo y ventas",
     relation: "Proyecto propio (fundador)",
-    createdAt: "≈ 2014 (hace unos 12 años)",
+    createdAt: "Junio de 2015",
     urlNote: "Sitio ya no activo",
     category: "Inbound antes de la IA",
     headline: "Inbound marketing antes de la IA.",
@@ -356,7 +360,9 @@ export const projects: Project[] = [
       { value: "≈ 2.000", label: "visitas diarias" },
       { value: "≈ USD 10.000", label: "inversión aproximada · ≈ 3 meses de desarrollo" },
     ],
-    publishedFacts: [],
+    publishedFacts: [
+      { value: "Prensa", label: "Nota «El sitio web que junta los descuentos» en Las Últimas Noticias (septiembre de 2017): lo describe como el primer sitio dedicado a los cumpleaños en Chile, creado en junio de 2015", source: "Las Últimas Noticias · recorte entregado por Nelson", checkedAt: "2026-12-13" },
+    ],
     learnings: "Fue la primera experiencia importante de liderazgo, coordinando desarrollo, ventas y operación al mismo tiempo.",
     screenshot: null,
     videos: [

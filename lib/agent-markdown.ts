@@ -3,7 +3,7 @@ import { howToCall, whenToUse } from "@/content/agents";
 import { getInsight, visibleInsights } from "@/content/insights";
 import { labModules } from "@/content/lab";
 import { leadershipTeam, ninetyDays, pillars } from "@/content/leadership";
-import { metrics, type Metric } from "@/content/metrics";
+import { metrics, headlineMetricIds, type Metric } from "@/content/metrics";
 import { privacyNote, STORED } from "@/content/privacy";
 import { getProject, projects } from "@/content/projects";
 import { publicRoutes, site } from "@/content/site";
@@ -22,7 +22,7 @@ const metricValue = (m: Metric) =>
   `${m.approx ? "≈ " : ""}${m.prefix ?? ""}${m.value.toLocaleString("es-CL")}${m.valueMax ? `–${m.valueMax.toLocaleString("es-CL")}` : ""}${m.suffix ?? ""}`;
 
 const metricLine = (m: Metric) =>
-  `- **${metricValue(m)}** ${m.label} — ${m.project}. Periodo: ${m.period}. Fuente: ${m.source}. Estado: ${m.verification}.${m.note ? ` ${m.note}` : ""}`;
+  `- **${metricValue(m)}** ${m.label} — ${m.project}. Periodo: ${m.period}. Fuente: ${m.source}. Estado: ${m.verification}.${m.evidenceUrl ? ` Evidencia: ${m.evidenceUrl.startsWith("/") ? site.url + m.evidenceUrl : m.evidenceUrl}.` : ""}${m.note ? ` ${m.note}` : ""}`;
 
 const footer = () =>
   [
@@ -54,7 +54,7 @@ function home() {
     "",
     "## Cifras principales (reportadas por Nelson, ninguna auditada)",
     "",
-    ...metrics.filter((m) => ["M-001", "M-002", "M-003", "M-004", "M-005", "M-011"].includes(m.id)).map(metricLine),
+    ...metrics.filter((m) => headlineMetricIds.includes(m.id)).map(metricLine),
     "",
     "## Proyectos insignia",
     "",

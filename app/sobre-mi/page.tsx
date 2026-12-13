@@ -41,8 +41,8 @@ const FAQ: { q: string; a: React.ReactNode; plain: string }[] = [
   },
   {
     q: "¿Qué resultados ha conseguido en marketing digital?",
-    plain: "Según cifras reportadas por él: entre USD 25.000 y USD 50.000 mensuales de presupuesto publicitario gestionado para agencias; USD 15.000 de facturación mensual y más de 1.000 clientes en BaseDeDatosChile durante la pandemia; cerca de 200.000 seguidores orgánicos en cuatro meses y 20.000 suscriptores en seis meses en SinAdicciones; y más de 50.000 suscriptores en TuCumpleañosFeliz.",
-    a: <>Según cifras reportadas por él: entre USD 25.000 y USD 50.000 mensuales de presupuesto publicitario gestionado para agencias; USD 15.000 de facturación mensual y más de 1.000 clientes en BaseDeDatosChile durante la pandemia; cerca de 200.000 seguidores orgánicos en cuatro meses y 20.000 suscriptores en seis meses en SinAdicciones; y más de 50.000 suscriptores en TuCumpleañosFeliz. <a href="#metricas">Ver las fichas de evidencia</a>.</>,
+    plain: "Según cifras reportadas por él: entre USD 25.000 y USD 50.000 mensuales de presupuesto publicitario gestionado para agencias; USD 15.000 de facturación mensual y más de 1.000 clientes en BaseDeDatosChile durante la pandemia; cerca de 200.000 seguidores orgánicos en SinAdicciones; y más de 50.000 suscriptores en TuCumpleañosFeliz. Documentadas con captura: 3.294 cotizaciones de tratamiento en 12 meses en SinAdicciones, 7.479 suscriptores de email y un ROAS de 5,15x en Meta Ads en BaseDeDatosChile.",
+    a: <>Según cifras reportadas por él: entre USD 25.000 y USD 50.000 mensuales de presupuesto publicitario gestionado para agencias; USD 15.000 de facturación mensual y más de 1.000 clientes en BaseDeDatosChile durante la pandemia; cerca de 200.000 seguidores orgánicos en SinAdicciones; y más de 50.000 suscriptores en TuCumpleañosFeliz. Documentadas con captura: 3.294 cotizaciones de tratamiento en 12 meses en SinAdicciones, 7.479 suscriptores de email y un ROAS de 5,15x en Meta Ads en BaseDeDatosChile. <a href="#metricas">Ver las fichas de evidencia</a>.</>,
   },
   {
     q: "¿Cómo utiliza la inteligencia artificial?",

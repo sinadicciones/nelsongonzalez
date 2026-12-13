@@ -18,7 +18,7 @@ export const avizoraSources: { name: string; kind: string; signals: string[]; ty
   { name: "Boletín Concursal", kind: "Insolvencia y reorganización", signals: ["reorganizaciones", "liquidaciones"], type: "servicio", status: "publicada" },
   { name: "Registros municipales", kind: "Permisos y obras", signals: ["permisos de edificación", "recepción de obras"], type: "categoría", status: "publicada" },
   { name: "Sitios corporativos", kind: "Huella digital pública", signals: ["nueva web", "cambios de stack"], type: "categoría", status: "publicada" },
-  { name: "CMF", kind: "Mercado financiero", signals: ["hechos esenciales"], type: "oficial", status: "confirmar" },
+  { name: "CMF", kind: "Mercado financiero", signals: ["hechos esenciales"], type: "oficial", status: "publicada" },
   { name: "Findatos", kind: "Enriquecimiento", signals: ["datos de contacto institucional"], type: "sistema propio", status: "publicada" },
 ];
 
@@ -33,6 +33,13 @@ export const pipeline: { step: string; detail: string; status: "implementado" | 
   { step: "IA", detail: "Interpretación y sugerencias contextualizadas", status: "conceptual" },
   { step: "Alertas", detail: "Alertas según perfil comercial", status: "publicado" },
   { step: "Equipos comerciales", detail: "CSV, API, Zapier y webhooks", status: "publicado" },
+];
+
+/** Cómo nace una señal en producción, descrito por Nelson (13-12-2026). */
+export const signalRecipes: { signal: string; source: string; steps: string[] }[] = [
+  { signal: "Dominio nuevo contactable", source: "NIC Chile", steps: ["La API de NIC Chile informa un dominio .cl nuevo.", "Un scraping periódico revisa si el sitio ya publica un email de contacto.", "Cuando aparece el email, se genera la señal «dominio nuevo contactable»."] },
+  { signal: "Aumento de capital", source: "Diario Oficial", steps: ["Las publicaciones del Diario Oficial se leen por API y scraping.", "Un aumento de capital publicado genera la señal."] },
+  { signal: "Empresa nueva", source: "Registro de empresas · Diario Oficial", steps: ["El registro de empresas nuevas se consulta por API y el Diario Oficial por scraping.", "Una empresa recién constituida genera la señal."] },
 ];
 
 export const signalTypes = [
@@ -133,6 +140,6 @@ export const metricDefinitions = [
   { term: "Empresas monitoreadas", def: "Empresas que el sistema revisa activamente. Otras páginas mencionan 1,7 millones; no se mezcla con la cifra anterior hasta validar su definición." },
   { term: "Empresas con señales", def: "Empresas con al menos un acontecimiento reciente. Cifra publicada: 29.228." },
   { term: "Total de señales", def: "Acontecimientos detectados en una ventana de tiempo. Cifra publicada: 55.375 en 90 días." },
-  { term: "Fuentes conectadas", def: "Fuentes integradas en producción. Pendiente de confirmar con el backend (la portada menciona 12)." },
+  { term: "Fuentes conectadas", def: "Fuentes integradas en producción: 8, según Nelson (13-12-2026). La portada de avizora.cl menciona 12; la lista de esta página incluye también categorías y sistemas propios." },
   { term: "Frecuencia de actualización", def: "Varía por fuente. La portada anuncia revisiones cada 15 minutos." },
 ];

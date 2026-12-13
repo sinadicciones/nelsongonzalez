@@ -13,6 +13,7 @@ export const chapters: Chapter[] = [
     n: "01",
     title: "Diseño y tecnología",
     summary: "Formación en diseño y en Diseño y Programación Multimedia en INACAP.",
+    period: "≈ 2010",
     body: [
       "Todo empezó por el diseño. Después llegó la programación multimedia en INACAP, donde la estética se encontró con la lógica.",
       "Esa doble base —crear y construir— sigue presente en cada proyecto: pensar la experiencia y, al mismo tiempo, saber cómo se implementa.",

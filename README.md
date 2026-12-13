@@ -69,9 +69,9 @@ En construcción (`noindex`): `/lab`. `/insights` y `/insights/[slug]` quedan `n
 
 | Dato | Estado |
 |---|---|
-| Métricas profesionales (USD, suscriptores, seguidores…) | Reportadas por Nelson, **evidencia pendiente** |
+| Métricas profesionales (USD, suscriptores, seguidores…) | M-006, M-010 y M-014 **documentadas** con captura en `public/evidencias/` (13-12-2026); el resto reportadas por Nelson |
 | Métricas de Avizora (836.697 / 55.375 / 29.228 / 17) | Publicadas en avizora.cl según la consulta del 12-12-2026. Ese mismo día la portada mostraba 55.510 señales y 29.116 empresas con señales activas; son cifras en vivo |
-| Fuentes de Avizora | Las 12 listadas en la portada; **CMF por confirmar** |
+| Fuentes de Avizora | CMF confirmada por Nelson; 8 fuentes en producción según Nelson (la portada menciona 12) |
 | Planes y precios de Avizora | Leídos de avizora.cl/precios el 12-12-2026 |
 | Componentes del pipeline y factores del scoring | Pendientes de confirmar con el backend |
 | Integraciones de Avizora | Solo compatibilidades vía CSV, API, Zapier o webhooks, **no conectores nativos** |
@@ -79,12 +79,13 @@ En construcción (`noindex`): `/lab`. `/insights` y `/insights/[slug]` quedan `n
 
 ## Pendiente (información de Nelson)
 
-- Correo público de contacto y link de agendamiento
-- Otros perfiles oficiales para `sameAs` (LinkedIn ya agregado)
-- Fechas de creación de cada proyecto y URL de TuCumpleañosFeliz, PlanSobrio e InboundMarketingChile
-- Evidencias (capturas o documentos) de cada métrica
-- Stack real de cada proyecto
-- Confirmar fuentes y algoritmo de Avizora con su backend
+Se recoge con el formulario privado «Información pendiente del sitio» (artefacto de Claude). Falta:
+
+- Fechas de creación y stack real de los proyectos activos
+- Cuáles son las 8 fuentes de Avizora en producción
+- Número de clientes de BaseDeDatosChile según Shopify (M-004) y período de M-005
+- Certificaciones (con institución y año) y casos de clientes con permiso de publicación
+- Detalle de servicios para la Fase B
 
 ## Funcionalidades de la Fase 2
 

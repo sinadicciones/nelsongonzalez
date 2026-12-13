@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getProject } from "@/content/projects";
-import { pipeline, funnel, plans, seoClusters, integrations, avizoraSkills, metricDefinitions } from "@/content/avizora";
+import { pipeline, signalRecipes, funnel, plans, seoClusters, integrations, avizoraSkills, metricDefinitions } from "@/content/avizora";
 import { Breadcrumbs } from "../Breadcrumbs";
 import { WordReveal } from "../WordReveal";
 import { Reveal } from "../Reveal";
@@ -105,6 +105,19 @@ export function AvizoraCase() {
         <div className="container-x">
           <SectionHead n="05" kicker="Tipos de señales comerciales" title="Doce formas en que una empresa avisa que algo cambió." />
           <div className="mt-16"><SignalRadar /></div>
+          <h3 className="mt-24 font-display text-3xl">Cómo nace una señal</h3>
+          <p className="mt-4 max-w-2xl text-paper/70">Tres ejemplos reales del motor en producción, descritos por Nelson.</p>
+          <ul className="mt-10 grid gap-px bg-paper/10 md:grid-cols-3">
+            {signalRecipes.map((r) => (
+              <li key={r.signal} className="bg-ink p-6">
+                <p className="font-display text-xl leading-tight">{r.signal}</p>
+                <p className="mt-1 font-mono text-[11px] text-mute">{r.source}</p>
+                <ol className="mt-5 space-y-2 text-sm text-paper/75">
+                  {r.steps.map((st, i) => (<li key={i} className="flex gap-3"><span className="font-mono text-xs text-lime">{i + 1}</span><span>{st}</span></li>))}
+                </ol>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
