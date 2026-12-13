@@ -1,3 +1,4 @@
+import { ConsentLink } from "./Analytics";
 import Link from "next/link";
 import { site } from "@/content/site";
 import { projects } from "@/content/projects";
@@ -31,11 +32,12 @@ export function Footer() {
             {[["/sobre-mi", "Sobre mí"], ["/trayectoria", "Trayectoria"], ["/skills", "Skills"], ["/liderazgo", "Liderazgo"], ["/contacto", "Contacto"], ["/privacidad", "Privacidad"]].map(([h, l]) => (
               <li key={h}><Link className="link-u text-paper/80 hover:text-paper" href={h}>{l}</Link></li>
             ))}
+            <li><ConsentLink className="link-u text-left text-paper/80 hover:text-paper" /></li>
           </ul>
         </nav>
         <div className="md:col-span-2">
           <p className="eyebrow mb-4">Estado</p>
-          <p className="font-mono text-xs leading-relaxed text-mute">Fase 4 · Automatización en prueba.<br />Medición A/B e IA: próximas fases.</p>
+          <p className="font-mono text-xs leading-relaxed text-mute">Fase 3 · Medición con consentimiento.<br /><Link className="underline underline-offset-4 hover:text-lime" href="/lab/resultados">Resultados en vivo →</Link></p>
         </div>
       </div>
       <div className="container-x flex flex-col justify-between gap-2 border-t hairline py-6 font-mono text-[10px] uppercase tracking-[0.18em] text-mute sm:flex-row">

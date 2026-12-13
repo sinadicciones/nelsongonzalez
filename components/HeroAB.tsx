@@ -28,6 +28,7 @@ export function HeroAB() {
     if (forced === "A" || forced === "B") {
       variant = forced; // vista manual: se excluye de la medición
       preview = true;
+      sessionStorage.setItem("ne:exp-preview", "1");
     } else {
       const stored = localStorage.getItem(KEY);
       variant = stored === "A" || stored === "B" ? stored : Math.random() < 0.5 ? "A" : "B";

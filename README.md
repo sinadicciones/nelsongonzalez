@@ -3,7 +3,7 @@
 Portafolio ejecutivo de **Nelson González Rodríguez**: marketing digital, growth, data e IA.
 Este no es un currículum. Es una campaña de marketing.
 
-**Dominio objetivo:** nelsongonzalez.online · **Estado:** Fase 4 (Automatización · en prueba)
+**Dominio objetivo:** nelsongonzalez.online · **Estado:** Fase 3 (Medición) y Fase 4 (Automatización)
 
 ## Stack
 
@@ -129,3 +129,14 @@ Reglas: máximo 1 correo de marketing cada 20 h · List-Unsubscribe de un clic (
 **Rutas API:** `POST /api/subscribe`, `POST /api/subscribe/confirm`, `POST /api/unsubscribe`, `POST /api/booking/start`, `POST /api/booking/complete`, `GET /api/cron/flows` (Bearer CRON_SECRET; Vercel Cron diario en `vercel.json`), `POST /api/webhooks/resend`, `GET /api/health` (solo booleanos).
 
 En el plan Hobby de Vercel el cron corre una vez al día; además, cada interacción procesa pasos vencidos. Por eso un correo «+24 h» puede llegar hasta un día más tarde.
+
+
+## Funcionalidades de la Fase 3 · Medición
+
+Estado: **en prueba** hasta acumular datos reales en producción.
+
+- **Consentimiento:** aviso propio (Sí / No), revocable desde «Preferencias de medición» en el pie. Respeta Global Privacy Control. Sin consentimiento no se envía ningún evento.
+- **Medición propia:** `track()` envía eventos en lotes (`sendBeacon`) a `POST /api/events`, que guarda solo eventos y propiedades de una lista permitida (`content/measurement.ts`) en la tabla `events` de Neon. Sin IP ni user agent; el identificador de sesión es aleatorio por pestaña.
+- **GA4 opcional:** con `NEXT_PUBLIC_GA_ID` se carga gtag solo tras el consentimiento (publicidad denegada).
+- **Panel público** `/lab/resultados` (ISR cada 10 min): resultado de EXP-001 con prueba z de dos proporciones y regla de decisión fijada de antemano (≥ 200 sesiones por variante y p < 0,05), funnel de la automatización, páginas e interacciones.
+- **Excluir tus visitas:** abre el sitio una vez con `?interno=1` (se recuerda en ese navegador; `?interno=0` lo revierte). Las vistas forzadas `?variante=A|B` no cuentan para el experimento.

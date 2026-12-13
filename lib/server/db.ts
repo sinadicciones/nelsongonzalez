@@ -84,6 +84,17 @@ const SCHEMA = [
     created_at timestamptz not null default now()
   )`,
   `create index if not exists rate_events_key on rate_events (key, created_at)`,
+  `create table if not exists events (
+    id bigserial primary key,
+    sid text not null,
+    name text not null,
+    path text,
+    variant text,
+    props jsonb,
+    created_at timestamptz not null default now()
+  )`,
+  `create index if not exists events_name_time on events (name, created_at)`,
+  `create index if not exists events_sid on events (sid)`,
 ];
 
 /** Crea las tablas si no existen (idempotente, una vez por instancia). */

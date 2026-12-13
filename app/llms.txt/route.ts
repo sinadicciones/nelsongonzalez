@@ -21,6 +21,7 @@ Sitio personal y portafolio profesional de ${site.person} (Chile). Las cifras de
 - [Liderazgo](${u("/liderazgo")}): principios de liderazgo y plan de 90 días.
 - [Laboratorio](${u("/lab")}): mapa del ecosistema de marketing y módulos interactivos.
 - [De una señal a una oportunidad](${u("/lab/inteligencia-comercial")}): demostración de inteligencia comercial B2B.
+- [Resultados en vivo](${u("/lab/resultados")}): datos agregados del A/B del hero (con prueba estadística) y del funnel de automatización.
 - [Automatización de marketing en vivo](${u("/lab/automatizacion")}): suscripción con doble opt-in, flujos por intereses, carrito abandonado y simulador.
 - [Contacto](${u("/contacto")}): cómo contactar a Nelson${site.contactEmail ? ` (${site.contactEmail})` : ""}.
 - [Solicitar una entrevista](${u("/entrevista")}): formulario en dos pasos.

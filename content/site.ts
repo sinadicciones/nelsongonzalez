@@ -84,6 +84,7 @@ export const publicRoutes = [
   { path: "/lab", priority: 0.8 },
   { path: "/lab/inteligencia-comercial", priority: 0.7 },
   { path: "/lab/automatizacion", priority: 0.7 },
+  { path: "/lab/resultados", priority: 0.6 },
   { path: "/contacto", priority: 0.6 },
   { path: "/privacidad", priority: 0.2 },
 ] as const;
