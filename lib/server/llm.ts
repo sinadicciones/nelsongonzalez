@@ -162,12 +162,19 @@ function groundingUrl(w: { uri?: string; title?: string }) {
 
 /** Pregunta con búsqueda en Google (grounding). Devuelve texto y fuentes. */
 export async function geminiSearch(o: { system: string; query: string; signal?: AbortSignal }, track: (u: Usage) => void) {
-  const res = await geminiPost("generateContent", {
+  const base = {
     systemInstruction: { parts: [{ text: o.system }] },
     contents: [{ role: "user", parts: [{ text: o.query }] }],
-    tools: [{ google_search: {} }],
     generationConfig: { maxOutputTokens: 8000 },
-  }, deadline(90_000, o.signal));
+  };
+  const signal = deadline(90_000, o.signal);
+  let res = await geminiPost("generateContent", { ...base, tools: [{ google_search: {} }] }, signal);
+  // La búsqueda de Google tiene una cuota propia, más estrecha que la del modelo. Si se agota,
+  // Gemini responde con lo que ya sabe, igual que su app cuando no navega (sin fuentes).
+  if (res.status === 429) {
+    httpError("gemini-search", 429, await res.text().catch(() => ""));
+    res = await geminiPost("generateContent", base, signal);
+  }
   if (!res.ok) throw httpError("gemini", res.status, await res.text().catch(() => ""));
   const r = (await res.json()) as GeminiResponse;
   track(geminiUsage(r));
