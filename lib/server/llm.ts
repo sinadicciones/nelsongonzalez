@@ -97,6 +97,7 @@ function discoverGemini(): Promise<string[]> {
   return geminiFound;
 }
 
+const RETRY = new Set([404, 429, 500, 503]);
 async function geminiPost(method: string, body: unknown, signal: AbortSignal) {
   const send = (model: string) => fetch(`${GEMINI}/models/${encodeURIComponent(model)}:${method}`, {
     method: "POST",
@@ -106,13 +107,13 @@ async function geminiPost(method: string, body: unknown, signal: AbortSignal) {
   });
   const first = geminiWorking || env.geminiModel;
   let res = await send(first);
-  if (res.status !== 404 && res.status !== 429) { if (res.ok) geminiWorking = first; return res; }
-  // 404: el modelo no existe para esta clave; 429: sin cuota para ese modelo. Se prueban los disponibles.
+  if (!RETRY.has(res.status)) { if (res.ok) geminiWorking = first; return res; }
+  // 404: el modelo no existe para esta clave; 429: sin cuota; 500/503: saturado. Se prueban los disponibles.
   let worst = res.status === 429 ? res : null;
   console.warn(`[gemini] ${first} → ${res.status}`);
   for (const model of (await discoverGemini()).filter((m) => m !== first)) {
     res = await send(model);
-    if (res.status !== 404 && res.status !== 429) { if (res.ok) geminiWorking = model; return res; }
+    if (!RETRY.has(res.status)) { if (res.ok) geminiWorking = model; return res; }
     if (res.status === 429 && !worst) worst = res;
     console.warn(`[gemini] ${model} → ${res.status}`);
   }
