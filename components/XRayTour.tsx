@@ -59,15 +59,14 @@ export function XRayInvite({ on, onAccept }: { on: boolean; onAccept: () => void
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="fixed inset-x-3 top-[112px] z-[95] sm:inset-x-auto sm:right-5 sm:w-[340px]"
         >
-          <span aria-hidden className="absolute -top-1.5 right-16 hidden size-3 rotate-45 border-l border-t border-lime/50 bg-ink sm:block" />
-          <div className="relative overflow-hidden border border-lime/50 bg-ink/95 p-5 shadow-[0_0_60px_-20px_rgba(193,255,56,.5)] backdrop-blur-md">
-            {!reduce && <span className="xray-sweep pointer-events-none absolute inset-y-0 w-16" aria-hidden />}
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-lime">Marketing X-Ray</p>
+          <span aria-hidden className="absolute -top-1.5 right-16 hidden size-3 rotate-45 bg-lime sm:block" />
+          <div className="relative overflow-hidden bg-lime p-5 text-ink shadow-[0_20px_60px_-10px_rgba(0,0,0,.8),0_0_0_1px_rgba(0,0,0,.4)]">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/70">Marketing X-Ray</p>
             <p className="mt-3 font-display text-2xl leading-tight">¿Quieres entrar a mi cabeza?</p>
-            <p className="mt-2 text-sm leading-relaxed text-paper/75">Activa el X-Ray y mira lo que pensé al diseñar esta página: el objetivo de cada bloque, la hipótesis y lo que se mide.</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink/80">Activa el X-Ray y mira lo que pensé al diseñar esta página: el objetivo de cada bloque, la hipótesis y lo que se mide.</p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <button type="button" onClick={() => close(true)} className="btn-primary !px-4 !py-2.5 text-sm">Hacer el recorrido · 30 s</button>
-              <button type="button" onClick={() => close(false)} className="font-mono text-[11px] uppercase tracking-[0.16em] text-mute hover:text-paper">Ahora no</button>
+              <button type="button" onClick={() => close(true)} className="inline-flex items-center gap-2 bg-ink px-4 py-2.5 text-sm font-medium text-lime transition-colors hover:bg-ink/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Hacer el recorrido · 30 s</button>
+              <button type="button" onClick={() => close(false)} className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/65 hover:text-ink">Ahora no</button>
             </div>
           </div>
         </motion.aside>
@@ -181,32 +180,32 @@ export function XRayTour({ active, onClose }: { active: boolean; onClose: () => 
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           className={`fixed inset-x-3 z-[96] outline-none md:inset-x-auto md:bottom-6 md:left-[max(24px,calc(50vw-420px))] md:top-auto md:w-[400px] ${i === 2 ? "top-[112px]" : "bottom-3"}`}
         >
-          <div className="border border-lime/60 bg-ink/95 p-5 shadow-[0_0_80px_-20px_rgba(193,255,56,.55)] backdrop-blur-md">
+          <div className="bg-lime p-5 text-ink shadow-[0_24px_70px_-10px_rgba(0,0,0,.85),0_0_0_1px_rgba(0,0,0,.4)]">
             <div className="flex items-center justify-between gap-3">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-lime">En la cabeza de Nelson</p>
-              <button type="button" onClick={() => end("skip")} className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute hover:text-paper" aria-label="Saltar el recorrido">Saltar ✕</button>
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/70">En la cabeza de Nelson</p>
+              <button type="button" onClick={() => end("skip")} className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/65 hover:text-ink" aria-label="Saltar el recorrido">Saltar ✕</button>
             </div>
             <div className="mt-3 flex gap-1" aria-hidden>
-              {STEPS.map((_, n) => <span key={n} className={`h-0.5 flex-1 transition-colors duration-500 ${n <= i ? "bg-lime" : "bg-paper/15"}`} />)}
+              {STEPS.map((_, n) => <span key={n} className={`h-0.5 flex-1 transition-colors duration-500 ${n <= i ? "bg-ink" : "bg-ink/20"}`} />)}
             </div>
             <AnimatePresence mode="wait">
               <motion.div key={i} initial={reduce ? false : { opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={reduce ? undefined : { opacity: 0, x: -10 }} transition={{ duration: 0.25 }} aria-live="polite">
-                <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-paper/60">{s.kicker}</p>
+                <p className="mt-4 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/60">{s.kicker}</p>
                 <p id="xray-tour-title" className="mt-2 font-display text-2xl leading-tight">{s.title}</p>
-                <p id="xray-tour-body" className="mt-2 text-sm leading-relaxed text-paper/80">{s.body(name || "esta sección")}</p>
+                <p id="xray-tour-body" className="mt-2 text-sm leading-relaxed text-ink/80">{s.body(name || "esta sección")}</p>
               </motion.div>
             </AnimatePresence>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               {i === STEPS.length - 1 ? (
                 <>
-                  <Link href="/agendar-reunion" onClick={() => end("done")} className="btn-primary !px-4 !py-2.5 text-sm" data-event="meeting_started" data-event-id="xray-tour">Agendar una reunión →</Link>
-                  <button type="button" onClick={() => end("done")} className="font-mono text-[11px] uppercase tracking-[0.16em] text-mute hover:text-paper">Seguir explorando</button>
+                  <Link href="/agendar-reunion" onClick={() => end("done")} className="inline-flex items-center gap-2 bg-ink px-4 py-2.5 text-sm font-medium text-lime transition-colors hover:bg-ink/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" data-event="meeting_started" data-event-id="xray-tour">Agendar una reunión →</Link>
+                  <button type="button" onClick={() => end("done")} className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/65 hover:text-ink">Seguir explorando</button>
                 </>
               ) : (
                 <>
-                  <button type="button" onClick={next} className="btn-primary !px-4 !py-2.5 text-sm">Siguiente →</button>
-                  {i > 0 && <button type="button" onClick={() => setI(i - 1)} className="font-mono text-[11px] uppercase tracking-[0.16em] text-mute hover:text-paper">← Atrás</button>}
-                  <span className="ml-auto font-mono text-[10px] text-mute">{i + 1} / {STEPS.length}</span>
+                  <button type="button" onClick={next} className="inline-flex items-center gap-2 bg-ink px-4 py-2.5 text-sm font-medium text-lime transition-colors hover:bg-ink/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Siguiente →</button>
+                  {i > 0 && <button type="button" onClick={() => setI(i - 1)} className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/65 hover:text-ink">← Atrás</button>}
+                  <span className="ml-auto font-mono text-[10px] text-ink/60">{i + 1} / {STEPS.length}</span>
                 </>
               )}
             </div>
