@@ -60,9 +60,9 @@ const geminiText = (r: GeminiResponse) =>
   (r.candidates?.[0]?.content?.parts ?? []).flatMap((p) => (p.text && !p.thought ? [p.text] : [])).join("");
 
 function geminiCheck(r: GeminiResponse) {
-  if (r.promptFeedback?.blockReason) throw new AiError("rechazo");
+  if (r.promptFeedback?.blockReason) throw new AiError("rechazo", `gemini bloqueo ${r.promptFeedback.blockReason}`);
   const reason = r.candidates?.[0]?.finishReason ?? "";
-  if (BLOCKED.has(reason)) throw new AiError("rechazo");
+  if (BLOCKED.has(reason)) throw new AiError("rechazo", `gemini ${reason}`);
   return reason;
 }
 
@@ -145,12 +145,12 @@ export async function geminiJson<T>(o: { system: string; user: string; schema: o
   if (!res.ok) throw httpError("gemini", res.status, await res.text().catch(() => ""));
   const r = (await res.json()) as GeminiResponse;
   track(geminiUsage(r));
-  if (geminiCheck(r) === "MAX_TOKENS") throw new AiError("error");
+  if (geminiCheck(r) === "MAX_TOKENS") throw new AiError("error", `gemini MAX_TOKENS (${r.usageMetadata?.thoughtsTokenCount ?? 0} de razonamiento)`);
   const out = geminiText(r).trim().replace(/^```(?:json)?\s*|\s*```$/g, "");
   try {
     return JSON.parse(out) as T;
   } catch {
-    throw new AiError("error");
+    throw new AiError("error", "gemini JSON inválido");
   }
 }
 

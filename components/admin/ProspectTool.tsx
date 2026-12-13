@@ -44,6 +44,7 @@ export function ProspectTool({ initial, recent, account }: { initial: Loaded | n
   const [busy, setBusy] = useState<"" | "scan" | "email">("");
   const [step, setStep] = useState(0);
   const [error, setError] = useState("");
+  const [emailError, setEmailError] = useState("");
   const [aiNote, setAiNote] = useState("");
   const [selected, setSelected] = useState<string[]>(initial?.email?.opportunities ?? initial?.analysis.opportunities.slice(0, 2).map((o) => o.id) ?? []);
   const [tone, setTone] = useState<"tu" | "usted">("tu");
@@ -82,16 +83,16 @@ export function ProspectTool({ initial, recent, account }: { initial: Loaded | n
 
   async function generate() {
     if (!data) return;
-    setBusy("email"); setError("");
+    setBusy("email"); setEmailError("");
     try {
       const r = await fetch(`/api/admin/prospects/${data.id}/email`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ selected, tone, extra, contactName, contactEmail }) });
       const j = await r.json().catch(() => ({}));
       if (r.status === 401) { router.push("/admin/login"); return; }
-      if (!r.ok) { setError(`${j.message ?? "No se pudo generar el email."}${j.detail ? ` (${j.detail})` : ""}`); return; }
+      if (!r.ok) { setEmailError(`${j.message ?? "No se pudo generar el email."}${j.detail ? ` (${j.detail})` : ""}`); return; }
       setEmail(j.email); setBody(j.email.body); setSubject(0);
       router.refresh();
     } catch {
-      setError("Se cortó la conexión. Intenta de nuevo.");
+      setEmailError("Se cortó la conexión. Intenta de nuevo.");
     } finally {
       setBusy("");
     }
@@ -233,6 +234,9 @@ export function ProspectTool({ initial, recent, account }: { initial: Loaded | n
               <button type="button" className="btn-primary mt-5" onClick={generate} disabled={!!busy || !selected.length}>
                 {busy === "email" ? "Redactando…" : email ? "Regenerar email" : "Generar email"}
               </button>
+              {busy === "email" && <p className="mt-3 text-sm text-lime" aria-live="polite">Redactando el email con la información de su sitio y tu experiencia. Puede tardar hasta un minuto…</p>}
+              {!selected.length && <p className="mt-3 text-sm text-mute">Marca al menos una oportunidad para generar el email.</p>}
+              {emailError && <p role="alert" className="mt-3 border border-red-400/50 p-3 text-sm text-red-200">{emailError}</p>}
 
               {email && (
                 <div className="mt-8 space-y-5">

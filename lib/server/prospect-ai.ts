@@ -61,7 +61,7 @@ const s = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/\s+/g
 
 export async function analyzeProspect(f: Fingerprint, cands: Candidate[], signal: AbortSignal, track: (u: Usage) => void): Promise<Analysis> {
   const user = `<huella>${FACTS(f)}</huella>\n<oportunidades>${JSON.stringify(cands.map(({ id, area, title, evidence }) => ({ id, area, title, evidence })))}</oportunidades>`;
-  const raw = await geminiJson<Record<string, unknown>>({ system: ANALYSIS_RULES, user, schema: ANALYSIS_SCHEMA, maxTokens: 6000, signal, timeoutMs: 60_000 }, track);
+  const raw = await geminiJson<Record<string, unknown>>({ system: ANALYSIS_RULES, user, schema: ANALYSIS_SCHEMA, maxTokens: 16_000, signal, timeoutMs: 70_000 }, track);
   const b = (raw.business ?? {}) as Record<string, unknown>;
   const seen = new Set<string>();
   const opps = (Array.isArray(raw.opportunities) ? raw.opportunities : []).flatMap((o: Record<string, unknown>) => {
@@ -122,7 +122,7 @@ export async function writeEmail(
     `El email empieza con este saludo, que ya está escrito (no lo repitas): «${greeting}»`,
     o.extra ? `Indicación de Nelson para este email: ${o.extra}` : "",
   ].filter(Boolean).join("\n\n");
-  const raw = await geminiJson<{ subjects?: unknown; body?: unknown; link?: unknown }>({ system: EMAIL_RULES, user, schema: EMAIL_SCHEMA, maxTokens: 4000, signal, timeoutMs: 60_000 }, track);
+  const raw = await geminiJson<{ subjects?: unknown; body?: unknown; link?: unknown }>({ system: EMAIL_RULES, user, schema: EMAIL_SCHEMA, maxTokens: 16_000, signal, timeoutMs: 80_000 }, track);
   const wanted = s(raw.link, 120).replace(/^https?:\/\/[^/]+/, "").split("?")[0];
   const link = catalog.some((p) => p.path === wanted) ? wanted : (opps[0]?.links[0] ?? "/servicios");
   const linkUrl = utm(link, "caso");
