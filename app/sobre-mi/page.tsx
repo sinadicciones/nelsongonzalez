@@ -13,7 +13,7 @@ import { personId } from "@/lib/schema";
 
 export const metadata = pageMeta({
   title: "¿Quién es Nelson González Rodríguez?",
-  description: "Nelson González Rodríguez es un marketer chileno con cerca de 15 años en inbound marketing, SEO, automatización, inteligencia comercial e inteligencia artificial.",
+  description: "Nelson González Rodríguez es un consultor chileno en marketing digital, IA y crecimiento empresarial, con cerca de 15 años en inbound, SEO, automatización e inteligencia comercial.",
   path: "/sobre-mi",
 });
 
@@ -21,8 +21,8 @@ export const metadata = pageMeta({
 const FAQ: { q: string; a: React.ReactNode; plain: string }[] = [
   {
     q: "¿Quién es Nelson González Rodríguez?",
-    plain: "Nelson González Rodríguez es un profesional chileno de marketing digital con aproximadamente 15 años de experiencia. Se especializa en inbound marketing, SEO, growth, automatización, inteligencia comercial B2B e inteligencia artificial aplicada a negocios. Es fundador de Avizora.cl, SinAdicciones.org y BaseDeDatosChile.cl, entre otros proyectos.",
-    a: <>Nelson González Rodríguez es un profesional chileno de marketing digital con aproximadamente 15 años de experiencia. Se especializa en inbound marketing, SEO, growth, automatización, inteligencia comercial B2B e inteligencia artificial aplicada a negocios. Es fundador de <Link href="/proyectos/avizora">Avizora.cl</Link>, <Link href="/proyectos/sinadicciones">SinAdicciones.org</Link> y <Link href="/proyectos/basededatoschile">BaseDeDatosChile.cl</Link>, entre otros proyectos.</>,
+    plain: "Nelson González Rodríguez es un consultor chileno en marketing digital, inteligencia artificial y crecimiento empresarial, con aproximadamente 15 años de experiencia. Se especializa en inbound marketing, SEO, growth, automatización, inteligencia comercial B2B e inteligencia artificial aplicada a negocios. Es fundador de Avizora.cl, SinAdicciones.org y BaseDeDatosChile.cl, entre otros proyectos.",
+    a: <>Nelson González Rodríguez es un consultor chileno en marketing digital, inteligencia artificial y crecimiento empresarial, con aproximadamente 15 años de experiencia. Se especializa en inbound marketing, SEO, growth, automatización, inteligencia comercial B2B e inteligencia artificial aplicada a negocios. Es fundador de <Link href="/proyectos/avizora">Avizora.cl</Link>, <Link href="/proyectos/sinadicciones">SinAdicciones.org</Link> y <Link href="/proyectos/basededatoschile">BaseDeDatosChile.cl</Link>, entre otros proyectos.</>,
   },
   {
     q: "¿Cuál es su trayectoria profesional?",
@@ -72,7 +72,7 @@ export default function SobreMi() {
           <Reveal className="lg:col-span-4"><Portrait /></Reveal>
           <div className="lg:col-span-8">
             <dl className="grid gap-px bg-paper/10 font-mono text-xs sm:grid-cols-2">
-              {[["Nombre", site.person], ["País", "Chile"], ["Experiencia", "≈ 15 años en marketing digital"], ["Formación", "Diseño · Diseño y Programación Multimedia (INACAP)"], ["Especialidades", "Inbound · SEO/GEO · Growth · Automatización · Sales Intelligence · IA aplicada"], ["Busca", site.targetRoles.slice(0, 4).join(" · ")]].map(([k, v]) => (
+              {[["Nombre", site.person], ["País", "Chile"], ["Experiencia", "≈ 15 años en marketing digital"], ["Formación", "Diseño · Diseño y Programación Multimedia (INACAP)"], ["Especialidades", "Inbound · SEO/GEO · Growth · Automatización · Sales Intelligence · IA aplicada"], ["Hoy", "Consultor independiente · Dirección de marketing externa · Proyectos digitales"]].map(([k, v]) => (
                 <div key={k} className="bg-ink p-5"><dt className="uppercase tracking-[0.14em] text-mute">{k}</dt><dd className="mt-2 text-sm text-paper/90">{v}</dd></div>
               ))}
             </dl>

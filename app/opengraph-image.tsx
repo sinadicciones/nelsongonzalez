@@ -15,13 +15,12 @@ export default async function OG() {
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1 }}>
           <div style={{ display: "flex", fontSize: 18, letterSpacing: 6, color: "#A1A1A1" }}>THE NELSON EXPERIMENT</div>
           <div style={{ display: "flex", flexDirection: "column", fontSize: 64, lineHeight: 1, letterSpacing: -2, fontWeight: 600 }}>
-            <span>Los conocimientos se adquieren.</span>
-            <span style={{ color: "#A1A1A1" }}>Las herramientas evolucionan.</span>
-            <span style={{ color: "#C1FF38" }}>La creatividad hace la diferencia.</span>
+            <span>No solo te asesoro.</span>
+            <span style={{ color: "#C1FF38" }}>También lo hago.</span>
           </div>
           <div style={{ display: "flex", flexDirection: "column", fontSize: 24 }}>
             <span>Nelson González Rodríguez</span>
-            <span style={{ color: "#A1A1A1", fontSize: 18, marginTop: 6 }}>Marketing Executive · Growth · Data · AI Innovation</span>
+            <span style={{ color: "#A1A1A1", fontSize: 18, marginTop: 6 }}>Consultor en Marketing Digital, IA y Crecimiento Empresarial · Chile</span>
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "center", marginLeft: 32 }}>

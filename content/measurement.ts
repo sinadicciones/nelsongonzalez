@@ -8,14 +8,52 @@ export const ALLOWED_EVENTS = [
   "xray_toggle", "xray_tab", "xray_card_open", "xray_skeleton_jump", "marketer_mode_enabled", "lab_signal_industry",
   "lab_signal_open", "lab_flow_play", "lab_flow_email", "lab_ecosystem_node", "avizora_demo_interaction",
   "assistant_question", "assistant_answer", "assistant_error",
+  // Etapa comercial (desde la reorientación de diciembre de 2026).
+  "meeting_started", "meeting_calendar_load", "meeting_booked", "lead_submitted",
+  "business_diagnosis_started", "business_diagnosis_completed", "pillar_focus",
 ] as const;
 
 /** Propiedades que se guardan (el resto se descarta). Nunca datos personales. */
 export const ALLOWED_PROPS = ["experiment", "variant", "industry", "flow", "tab", "id", "node", "status", "title", "interests", "reminder"] as const;
 
+export type ExperimentStatus = "activo" | "archivado";
+
+/** Experimento activo: el que asigna el hero y etiqueta los eventos con su variante. */
+export const ACTIVE_EXPERIMENT = "EXP-002";
+
+/**
+ * Cada experimento solo cuenta exposiciones y conversiones dentro de su ventana
+ * [startedAt, endedAt). Así los resultados de la etapa laboral no se mezclan con los comerciales.
+ */
 export const EXPERIMENTS = [
   {
+    id: "EXP-002",
+    name: "Propuesta de valor comercial",
+    stage: "Etapa comercial",
+    status: "activo" as ExperimentStatus,
+    storageKey: "ne:exp-002",
+    hypothesis: "Una propuesta centrada en la capacidad de ejecución podría generar una respuesta diferente a una centrada en resultados empresariales.",
+    variants: {
+      A: "«No solo te asesoro. También lo hago.»",
+      B: "«Estrategia, datos e inteligencia artificial para hacer crecer tu empresa.»",
+    },
+    primary: { event: "meeting_started", label: "Clic en agendar reunión" },
+    secondary: [
+      { event: "business_diagnosis_started", label: "Diagnósticos iniciados" },
+      { event: "business_diagnosis_completed", label: "Diagnósticos completados" },
+      { event: "lead_submitted", label: "Solicitudes comerciales" },
+      { event: "meeting_booked", label: "Reuniones confirmadas" },
+    ],
+    minPerVariant: 200,
+    alpha: 0.05,
+    startedAt: "2026-12-13T02:41:00Z",
+    endedAt: null as string | null,
+  },
+  {
     id: "EXP-001",
+    stage: "Etapa de búsqueda laboral",
+    status: "archivado" as ExperimentStatus,
+    storageKey: "ne:exp-001",
     name: "Titular del hero",
     hypothesis: "Una propuesta centrada en la creatividad genera una respuesta distinta a una centrada en resultados.",
     variants: {
@@ -31,5 +69,7 @@ export const EXPERIMENTS = [
     minPerVariant: 200,
     alpha: 0.05,
     startedAt: "2026-12-13",
+    /** Archivado al reorientar el sitio: sus resultados quedan como registro histórico. */
+    endedAt: "2026-12-13T03:02:00Z" as string | null,
   },
 ] as const;

@@ -1,16 +1,18 @@
 import { ConsentLink } from "./Analytics";
 import Link from "next/link";
-import { site } from "@/content/site";
+import { site, primaryCta } from "@/content/site";
 import { projects } from "@/content/projects";
 import { Monogram } from "./Monogram";
 
 export function Footer() {
   return (
-    <footer className="border-t hairline">
+    <footer className="border-t hairline pb-16 sm:pb-0">
       <div className="container-x grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-5">
           <Monogram className="h-8 w-auto text-paper" />
-          <p className="mt-6 max-w-sm text-sm leading-relaxed text-mute">{site.tagline}</p>
+          <p className="mt-6 max-w-sm font-display text-2xl leading-tight text-paper">{site.tagline}</p>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-mute">{site.role}.</p>
+          <Link href={primaryCta.href} className="btn-primary mt-6 !px-4 !py-2.5 text-sm" data-event="meeting_started" data-event-id="footer">{primaryCta.long} →</Link>
           <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-mute">
             {site.name} · {site.person}
           </p>
@@ -29,7 +31,7 @@ export function Footer() {
         <nav aria-label="Sitio" className="md:col-span-2">
           <p className="eyebrow mb-4">Sitio</p>
           <ul className="space-y-2 text-sm">
-            {[["/sobre-mi", "Sobre mí"], ["/trayectoria", "Trayectoria"], ["/skills", "Skills"], ["/liderazgo", "Liderazgo"], ["/contacto", "Contacto"], ["/privacidad", "Privacidad"]].map(([h, l]) => (
+            {[["/sobre-mi", "Sobre mí"], ["/trayectoria", "Trayectoria"], ["/skills", "Skills"], ["/liderazgo", "Liderazgo"], ["/lab/resultados", "Experimentos y dashboard"], ["/contacto", "Contacto"], ...(site.careerOpportunities.open ? [["/entrevista", site.careerOpportunities.label]] : []), ["/privacidad", "Privacidad"]].map(([h, l]) => (
               <li key={h}><Link className="link-u text-paper/80 hover:text-paper" href={h}>{l}</Link></li>
             ))}
             <li><ConsentLink className="link-u text-left text-paper/80 hover:text-paper" /></li>
@@ -37,12 +39,12 @@ export function Footer() {
         </nav>
         <div className="md:col-span-2">
           <p className="eyebrow mb-4">Estado</p>
-          <p className="font-mono text-xs leading-relaxed text-mute">Fase 5 · Asistente con IA (en prueba).<br /><Link className="underline underline-offset-4 hover:text-lime" href="/lab/asistente">Pregúntale al sitio →</Link><br /><Link className="underline underline-offset-4 hover:text-lime" href="/lab/resultados">Resultados en vivo →</Link></p>
+          <p className="font-mono text-xs leading-relaxed text-mute">Nueva etapa · Consultoría independiente.<br /><Link className="underline underline-offset-4 hover:text-lime" href="/lab/asistente">Pregúntale al asistente →</Link><br /><Link className="underline underline-offset-4 hover:text-lime" href="/lab/resultados">Resultados en vivo →</Link></p>
         </div>
       </div>
       <div className="container-x flex flex-col justify-between gap-2 border-t hairline py-6 font-mono text-[10px] uppercase tracking-[0.18em] text-mute sm:flex-row">
         <span>© {new Date().getFullYear()} {site.person}</span>
-        <span>No quiero que leas lo que sé hacer. Quiero que lo experimentes.</span>
+        <span>Estrategia. Creatividad. Tecnología. Datos.</span>
       </div>
     </footer>
   );

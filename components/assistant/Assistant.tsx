@@ -7,7 +7,7 @@ type Msg = { role: "user" | "assistant"; content: string };
 
 const ERR = "\u0000ERR:";
 const ERRORS: Record<string, string> = {
-  "no-configurado": "El asistente todavía no está activado en este entorno. Mientras tanto, puedes escribirle directo a Nelson o solicitar una entrevista.",
+  "no-configurado": "El asistente todavía no está activado en este entorno. Mientras tanto, puedes escribirle directo a Nelson o agendar una reunión en /agendar-reunion.",
   limite: "Alcanzaste el límite de preguntas por ahora. Vuelve en unos minutos o escríbele directo a Nelson.",
   "tope-diario": "El asistente llegó a su tope diario de preguntas (es un control de costo). Vuelve mañana o escríbele directo a Nelson.",
   ocupado: "El servicio de IA está ocupado. Prueba de nuevo en un momento.",

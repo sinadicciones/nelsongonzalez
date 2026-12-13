@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { nav, site } from "@/content/site";
+import { nav, primaryCta, site } from "@/content/site";
 import { Monogram } from "./Monogram";
 import { useXRay } from "./XRayProvider";
 
@@ -12,16 +12,21 @@ export function Header() {
   const { on, toggle } = useXRay();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [deep, setDeep] = useState(false);
 
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
-    const f = () => setScrolled(window.scrollY > 24);
+    const f = () => {
+      setScrolled(window.scrollY > 24);
+      setDeep(window.scrollY > window.innerHeight * 0.8);
+    };
     f();
     window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, []);
 
   return (
+    <>
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${scrolled || open ? "bg-ink/85 backdrop-blur-md" : "bg-transparent"}`}>
       {site.availability.open && (
         <div className="border-b hairline">
@@ -32,7 +37,7 @@ export function Header() {
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-lime" />
               </span>
               <span className="hidden sm:inline">{site.availability.label}</span>
-              <span className="sm:hidden">Disponible · nuevos desafíos</span>
+              <span className="sm:hidden">{site.availability.short}</span>
             </span>
             <span className="hidden sm:inline">Santiago · Chile</span>
           </div>
@@ -59,6 +64,11 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
+          {path !== primaryCta.href && (
+            <Link href={primaryCta.href} className="hidden items-center gap-2 bg-lime px-3.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-ink transition-opacity hover:opacity-85 sm:inline-flex" data-event="meeting_started" data-event-id="nav">
+              {primaryCta.label} <span aria-hidden>→</span>
+            </Link>
+          )}
           <button
             type="button"
             role="switch"
@@ -108,10 +118,32 @@ export function Header() {
                   </Link>
                 </li>
               ))}
+              <li className="pt-6">
+                <Link href={primaryCta.href} className="btn-primary w-full justify-center" data-event="meeting_started" data-event-id="menu">{primaryCta.long} →</Link>
+              </li>
             </ul>
           </motion.nav>
         )}
       </AnimatePresence>
+
     </header>
+    {/* CTA permanente en móvil: aparece tras el hero, sin tapar el menú ni el panel X-Ray. */}
+    <AnimatePresence>
+      {deep && !open && !on && path !== primaryCta.href && (
+        <motion.div
+          initial={{ y: "120%" }}
+          animate={{ y: 0 }}
+          exit={{ y: "120%" }}
+          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          className="fixed inset-x-3 bottom-3 z-40 sm:hidden"
+          style={{ marginBottom: "env(safe-area-inset-bottom)" }}
+        >
+          <Link href={primaryCta.href} className="flex items-center justify-between bg-lime px-5 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ink shadow-2xl" data-event="meeting_started" data-event-id="sticky">
+            {primaryCta.long} <span aria-hidden>→</span>
+          </Link>
+        </motion.div>
+      )}
+    </AnimatePresence>
+    </>
   );
 }

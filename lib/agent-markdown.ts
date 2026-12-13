@@ -1,3 +1,4 @@
+import { pillars as brandPillars, pillarsClosing } from "@/content/pillars";
 import { howToCall, whenToUse } from "@/content/agents";
 import { getInsight, visibleInsights } from "@/content/insights";
 import { labModules } from "@/content/lab";
@@ -35,13 +36,21 @@ const doc = (title: string, intro: string, body: string[]) => [`# ${title}`, "",
 
 function home() {
   return doc(site.person, site.description, [
-    `**${site.role}.** ${site.tagline}`,
+    `**${site.tagline}** ${site.valueProp}`,
     "",
+    `- Posicionamiento: ${site.role}`,
+    `- Conceptos: ${site.positioning.join(", ")}`,
     `- País: ${site.country}`,
     `- Disponibilidad: ${site.availability.open ? site.availability.label : "no indicada"}`,
-    `- Cargos que busca: ${site.targetRoles.join(", ")}`,
     `- Especialidades: ${site.knowsAbout.join(", ")}`,
-    site.contactEmail ? `- Contacto: ${site.contactEmail} · ${link("Solicitar entrevista", "/entrevista")}` : `- Contacto: ${link("Solicitar entrevista", "/entrevista")}`,
+    `- Agendar reunión: ${link("Agendar una reunión de 30 minutos", "/agendar-reunion")}${site.contactEmail ? ` · Correo: ${site.contactEmail}` : ""}`,
+    site.careerOpportunities.open ? `- Alternativa secundaria: ${site.careerOpportunities.note} ${link("Oportunidades profesionales", "/entrevista")}` : "",
+    "",
+    "## Cuatro pilares",
+    "",
+    ...brandPillars.map((p) => `- **${p.name}**: ${p.text}`),
+    "",
+    pillarsClosing,
     "",
     "## Cifras principales (reportadas por Nelson, ninguna auditada)",
     "",
@@ -72,7 +81,7 @@ function about() {
     "- Formación: Diseño y Diseño y Programación Multimedia (INACAP)",
     "- Experiencia: ≈ 15 años en marketing digital (desde ≈ 2011)",
     `- Especialidades: ${site.knowsAbout.join(", ")}`,
-    `- Busca: ${site.targetRoles.join(", ")}`,
+    `- Hoy: consultor independiente, dirección de marketing externa y proyectos digitales`,
     `- Perfiles: ${site.sameAs.join(", ")}`,
     "",
     "## Las 13 cifras, con su ficha",
@@ -175,20 +184,30 @@ function labPage(path: string) {
 }
 
 function contact() {
-  return doc("Contacto", "Si tu empresa piensa diferente, probablemente hacemos match.", [
+  return doc("Contacto: cuéntame qué desafío tiene tu empresa", "Agenda una reunión o escribe directamente.", [
+    `- Agendar una reunión (30 min): ${u("/agendar-reunion")}`,
     site.contactEmail ? `- Correo: ${site.contactEmail}` : "- Correo: pendiente de confirmar",
     `- LinkedIn: ${site.linkedin}`,
-    `- Solicitar una entrevista: ${u("/entrevista")}`,
-    `- Calendario: ${site.bookingUrl ?? "aún no publicado"}`,
     "",
-    "## Cargos que busca",
+    ...(site.careerOpportunities.open
+      ? ["## Oportunidades profesionales", "", site.careerOpportunities.note, "", ...site.targetRoles.map((r) => `- ${r}`), "", `Solicitar una entrevista: ${u("/entrevista")}`]
+      : []),
+  ]);
+}
+
+function meeting() {
+  return doc("Agendar una reunión", "Conversemos sobre tu próximo desafío.", [
+    "Primera reunión de diagnóstico comercial de aproximadamente 30 minutos, sujeta a disponibilidad. Por videollamada o, si es posible, presencial en Santiago.",
     "",
-    ...site.targetRoles.map((r) => `- ${r}`),
+    site.bookingUrl ? `- Calendario (Cal.com): ${site.bookingUrl}` : "- Calendario: aún no publicado",
+    site.contactEmail ? `- Alternativa: ${site.contactEmail}` : "",
+    "",
+    "No hay precios publicados. La reserva y su confirmación las gestiona Cal.com.",
   ]);
 }
 
 function interview() {
-  return doc("Solicitar una entrevista", "Formulario en dos pasos para proponer una conversación con Nelson.", [
+  return doc("Oportunidades profesionales: solicitar una entrevista", "Alternativa secundaria: formulario en dos pasos para proponer una incorporación permanente.", [
     `El formulario está en ${u("/entrevista")} y requiere un navegador. Confirma automáticamente la recepción por correo.`,
     site.contactEmail ? `Alternativa directa: ${site.contactEmail}.` : "",
   ]);
@@ -252,6 +271,7 @@ export function markdownFor(rawPath: string): string | null {
     case "/liderazgo": return leadership();
     case "/lab": return lab();
     case "/contacto": return contact();
+    case "/agendar-reunion": return meeting();
     case "/entrevista": return interview();
     case "/privacidad": return privacy();
     case "/insights": return insightList();

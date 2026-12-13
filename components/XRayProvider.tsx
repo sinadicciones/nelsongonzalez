@@ -20,7 +20,7 @@ export function XRayProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const el = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-event]");
-      if (el?.dataset.event) track(el.dataset.event, { path: location.pathname });
+      if (el?.dataset.event) track(el.dataset.event, { path: location.pathname, ...(el.dataset.eventId ? { id: el.dataset.eventId } : {}) });
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);

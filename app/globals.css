@@ -105,3 +105,6 @@ html[data-xray="on"] main a[href^="http"]:not([href*="nelsongonzalez"]) { text-d
   .field-label { display: block; margin-bottom: 0.5rem; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-mute); }
   .hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
 }
+
+/* Pilares: flujo de datos entre nodos. */
+@keyframes pl-flow { to { stroke-dashoffset: -28; } }

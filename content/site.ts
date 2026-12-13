@@ -13,15 +13,32 @@ export const site = {
   country: "Chile",
   /** Ciudad publicada en el encabezado. */
   city: "Santiago",
-  role: "Marketing Executive · Growth · Data · AI Innovation",
-  title: "Nelson González Rodríguez | Marketing Digital, Growth e IA",
+  /** Etiqueta superior del hero. */
+  eyebrow: "Independent Digital Consultant / Chile",
+  /** Posicionamiento profesional (JSON-LD jobTitle, Markdown, asistente). */
+  role: "Consultor en Marketing Digital, Inteligencia Artificial y Crecimiento Empresarial",
+  /** Conceptos complementarios del posicionamiento. */
+  positioning: ["Fractional CMO", "Director de Marketing Externo", "Growth Marketing Consultant", "Digital Business Builder", "Sales Intelligence", "AI-Driven Business Strategy"],
+  title: "Nelson González Rodríguez | Consultor de Marketing Digital, IA y Growth en Chile",
   description:
-    "Marketer chileno con 15 años en inbound, SEO, automatización, inteligencia comercial e IA. Fundador de Avizora y SinAdicciones. Trayectoria y proyectos.",
-  tagline: "Pienso como estratega. Creo como emprendedor. Ejecuto con tecnología. Lidero con empatía.",
-  /** Indicador configurable de disponibilidad laboral. */
+    "Consultor en marketing digital, inteligencia artificial y crecimiento empresarial con 15 años de experiencia. Estrategia, dirección externa, datos y desarrollo de soluciones digitales.",
+  tagline: "No solo te asesoro. También lo hago.",
+  /** Propuesta de valor ampliada. */
+  valueProp: "No solamente diseño estrategias. Tengo las herramientas, los datos, la experiencia y la tecnología para hacerlas realidad.",
+  /** Indicador configurable de disponibilidad comercial (franja superior). */
   availability: {
     open: true,
-    label: "Disponible para nuevos desafíos profesionales",
+    label: "Disponible para nuevos proyectos y dirección externa de marketing",
+    short: "Disponible · nuevos proyectos",
+  },
+  /**
+   * Alternativa secundaria: incorporación permanente a un equipo.
+   * `open: false` oculta los enlaces a /entrevista (la página sigue publicada e indexable).
+   */
+  careerOpportunities: {
+    open: true,
+    label: "Oportunidades profesionales",
+    note: "También evalúo incorporarme de forma permanente a un equipo, si el desafío lo justifica.",
   },
   /** Fotografía real de Nelson. Reemplazar `src` por la foto oficial (blanco y negro) en /public. */
   portrait: {
@@ -30,8 +47,10 @@ export const site = {
   },
   /** Visibilidad de la sección «La persona detrás del profesional» (administrable). */
   showPersonalStory: true,
-  /** Link de agendamiento (Cal.com, Calendly, Google Calendar). Pendiente de configurar. */
-  bookingUrl: null as string | null,
+  /** Agendamiento de la primera reunión (Cal.com, confirmado por Nelson). */
+  bookingUrl: "https://cal.com/nelson-gonzalez-rodriguez/30min" as string | null,
+  /** Enlace del evento en Cal.com (usuario/evento), para el calendario embebido. */
+  calLink: "nelson-gonzalez-rodriguez/30min" as string | null,
   /** Correo público de contacto (confirmado por Nelson). */
   contactEmail: "contratame@nelsongonzalez.online" as string | null,
   /**
@@ -42,6 +61,7 @@ export const site = {
   linkedin: "https://cl.linkedin.com/in/nelsongonzalezr",
   /** Google Tag Manager (público, no es secreto). Se carga solo tras el consentimiento. */
   gtmId: (process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-W8V42M9H") as string | null,
+  /** Cargos que evaluaría en caso de incorporación permanente (alternativa secundaria). */
   targetRoles: [
     "Subgerente de Marketing Digital",
     "Jefe de Marketing Digital",
@@ -53,6 +73,9 @@ export const site = {
   ],
   knowsAbout: [
     "Marketing digital",
+    "Consultoría de marketing digital",
+    "Dirección de marketing externa (Fractional CMO)",
+    "Estrategia de crecimiento empresarial",
     "Inbound marketing",
     "Growth marketing",
     "SEO",
@@ -69,13 +92,15 @@ export const site = {
 } as const;
 
 export const nav = [
-  { href: "/trayectoria", label: "Trayectoria" },
   { href: "/proyectos", label: "Proyectos" },
-  { href: "/skills", label: "Skills" },
   { href: "/lab", label: "Laboratorio" },
+  { href: "/sobre-mi", label: "Sobre mí" },
   { href: "/insights", label: "Insights", soon: true },
   { href: "/contacto", label: "Contacto" },
 ] as const;
+
+/** CTA principal del sitio: visible siempre en la navegación (y en móvil). */
+export const primaryCta = { href: "/agendar-reunion", label: "Agendar reunión", long: "Agenda una reunión conmigo" } as const;
 
 /** Páginas públicas indexables (alimenta sitemap). */
 export const publicRoutes = [
@@ -90,6 +115,8 @@ export const publicRoutes = [
   { path: "/lab/automatizacion", priority: 0.7 },
   { path: "/lab/resultados", priority: 0.6 },
   { path: "/lab/asistente", priority: 0.7 },
+  { path: "/agendar-reunion", priority: 0.9 },
   { path: "/contacto", priority: 0.6 },
+  { path: "/entrevista", priority: 0.4 },
   { path: "/privacidad", priority: 0.2 },
 ] as const;

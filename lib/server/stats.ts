@@ -25,12 +25,16 @@ export async function loadDashboard() {
   const experiments = [];
   for (const e of EXPERIMENTS) {
     const goals = [e.primary.event, ...e.secondary.map((s) => s.event)];
+    // Ventana del experimento: tras `endedAt` no se cuentan exposiciones ni conversiones.
+    const until = e.endedAt ?? "9999-12-31T00:00:00Z";
     const exposed = (await sql`select variant, count(distinct sid) as n from events
-      where name = 'experiment_exposure' and variant in ('A', 'B') and props->>'experiment' = ${e.id} group by variant`) as { variant: "A" | "B"; n: string }[];
+      where name = 'experiment_exposure' and variant in ('A', 'B') and props->>'experiment' = ${e.id}
+        and created_at < ${until}::timestamptz group by variant`) as { variant: "A" | "B"; n: string }[];
     const conv = (await sql`
-      with exp as (select distinct sid, variant from events where name = 'experiment_exposure' and variant in ('A', 'B') and props->>'experiment' = ${e.id})
+      with exp as (select distinct sid, variant from events where name = 'experiment_exposure' and variant in ('A', 'B')
+        and props->>'experiment' = ${e.id} and created_at < ${until}::timestamptz)
       select exp.variant, ev.name, count(distinct ev.sid) as c
-      from exp join events ev on ev.sid = exp.sid and ev.name = any(${goals})
+      from exp join events ev on ev.sid = exp.sid and ev.name = any(${goals}) and ev.created_at < ${until}::timestamptz
       group by 1, 2`) as { variant: "A" | "B"; name: string; c: string }[];
     experiments.push({
       ...e,

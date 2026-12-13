@@ -12,7 +12,7 @@ export function GET() {
 
 > ${site.description}
 
-Sitio personal y portafolio profesional de ${site.person} (Chile). Las cifras del sitio indican su origen: «reportada por Nelson» (evidencia pendiente) o fuente pública con fecha. Las demostraciones usan datos ficticios y están marcadas como tales.
+Sitio de ${site.person} (Chile), ${site.role.toLowerCase()}. Propuesta: «${site.tagline}» El sitio es a la vez portafolio y demostración funcionando de lo que implementa para empresas. Las cifras del sitio indican su origen: «reportada por Nelson» (evidencia pendiente) o fuente pública con fecha. Las demostraciones usan datos ficticios y están marcadas como tales.
 
 ## When to use · Cuándo consultar este sitio
 
@@ -33,11 +33,12 @@ ${howToCall.map((h) => `- ${h}`).join("\n")}
 - [Liderazgo](${u("/liderazgo")}): principios de liderazgo y plan de 90 días.
 - [Laboratorio](${u("/lab")}): mapa del ecosistema de marketing y módulos interactivos.
 - [De una señal a una oportunidad](${u("/lab/inteligencia-comercial")}): demostración de inteligencia comercial B2B.
-- [Resultados en vivo](${u("/lab/resultados")}): datos agregados del A/B del hero (con prueba estadística) y del funnel de automatización.
+- [Resultados en vivo](${u("/lab/resultados")}): datos agregados de los A/B del hero (EXP-002 activo; EXP-001 archivado, de la etapa laboral) y del funnel de automatización.
 - [Automatización de marketing en vivo](${u("/lab/automatizacion")}): suscripción con doble opt-in, flujos por intereses, carrito abandonado y simulador.
 - [Asistente con IA](${u("/lab/asistente")}): responde preguntas sobre Nelson usando solo el contenido del sitio (en prueba).
+- [Agendar una reunión](${u("/agendar-reunion")}): primera reunión de 30 minutos en el calendario de Cal.com (CTA principal).
 - [Contacto](${u("/contacto")}): cómo contactar a Nelson${site.contactEmail ? ` (${site.contactEmail})` : ""}.
-- [Solicitar una entrevista](${u("/entrevista")}): formulario en dos pasos.
+- [Oportunidades profesionales](${u("/entrevista")}): solicitar una entrevista para una incorporación permanente (alternativa secundaria).
 
 ## Proyectos
 
@@ -47,9 +48,9 @@ ${publishedInsights().length ? `## Insights
 
 ${publishedInsights().map((i) => `- [${i.question}](${u(`/insights/${i.slug}`)}): ${i.answer}`).join("\n")}
 
-` : ""}## Busca
+` : ""}## Cómo trabaja
 
-${site.targetRoles.map((r) => `- [${r}](${u("/contacto")}): cargo objetivo`).join("\n")}
+${site.positioning.map((r) => `- [${r}](${u("/agendar-reunion")})`).join("\n")}
 
 ## Perfiles
 

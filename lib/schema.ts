@@ -10,7 +10,9 @@ export const personSchema = () => ({
   name: site.person,
   alternateName: site.shortName,
   url: site.url,
-  jobTitle: "Ejecutivo de Marketing Digital · Growth · Data · IA",
+  jobTitle: site.role,
+  /** Conceptos del posicionamiento (Fractional CMO, Growth Marketing Consultant…). */
+  disambiguatingDescription: `${site.tagline} ${site.positioning.join(" · ")}.`,
   description: site.description,
   nationality: { "@type": "Country", name: "Chile" },
   homeLocation: { "@type": "Country", name: "Chile" },
@@ -23,7 +25,12 @@ export const personSchema = () => ({
   address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: "CL" },
   workLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: "CL" } },
   ...(site.contactEmail
-    ? { contactPoint: { "@type": "ContactPoint", contactType: "recruiting", email: site.contactEmail, url: `${site.url}/contacto`, availableLanguage: ["es"] } }
+    ? {
+        contactPoint: [
+          { "@type": "ContactPoint", contactType: "sales", email: site.contactEmail, url: `${site.url}/agendar-reunion`, areaServed: "CL", availableLanguage: ["es"] },
+          ...(site.careerOpportunities.open ? [{ "@type": "ContactPoint", contactType: "recruiting", email: site.contactEmail, url: `${site.url}/entrevista`, availableLanguage: ["es"] }] : []),
+        ],
+      }
     : {}),
 });
 

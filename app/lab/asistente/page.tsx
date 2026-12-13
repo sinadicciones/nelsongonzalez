@@ -8,18 +8,18 @@ import { pageMeta } from "@/lib/meta";
 import { personId } from "@/lib/schema";
 
 export const metadata = pageMeta({
-  title: "Asistente con IA para reclutadores",
-  description: "Pregunta por la trayectoria, los proyectos y las skills de Nelson González Rodríguez. Un asistente con IA que responde solo con el contenido verificable del sitio.",
+  title: "Asistente con IA: descubre cómo puedo ayudar a tu empresa",
+  description: "Cuéntale tu desafío al asistente con IA de Nelson González Rodríguez: te explica qué experiencia, proyectos y capacidades se relacionan con tu negocio, usando solo el contenido verificable del sitio.",
   path: "/lab/asistente",
 });
 
 const SUGGESTIONS = [
-  "¿Qué experiencia tiene en marketing automation?",
-  "¿Qué es Avizora y cuál fue su rol?",
-  "¿Cómo lideraría sus primeros 90 días?",
+  "Tengo una empresa B2B y me cuesta conseguir clientes nuevos. ¿Cómo podría ayudarme?",
+  "¿Qué es un director de marketing externo y cómo trabajaría Nelson?",
+  "¿Puede construir un asistente con IA o automatizar procesos de mi empresa?",
+  "¿Qué es Avizora y para qué le sirve a una empresa?",
   "¿Qué resultados reporta y cuáles están verificados?",
-  "¿Encaja para un cargo de Head of Growth?",
-  "¿Cómo puedo contactarlo?",
+  "¿Cómo agendo una reunión?",
 ];
 
 const RULES = [
@@ -43,17 +43,17 @@ export default function AssistantPage() {
   const url = `${site.url}/lab/asistente`;
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "WebPage", "@id": url, url, name: "Asistente con IA para reclutadores", inLanguage: "es-CL", author: { "@id": personId }, about: [{ "@id": personId }, "Inteligencia artificial aplicada", "Asistente conversacional"], isPartOf: { "@id": `${site.url}/lab` } }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "WebPage", "@id": url, url, name: "Asistente con IA de Nelson González Rodríguez", inLanguage: "es-CL", author: { "@id": personId }, about: [{ "@id": personId }, "Inteligencia artificial aplicada", "Asistente conversacional"], isPartOf: { "@id": `${site.url}/lab` } }} />
       <PageHero
         crumbs={[{ name: "Laboratorio", path: "/lab" }, { name: "Asistente", path: "/lab/asistente" }]}
         kicker="Laboratorio · IA aplicada · Fase 5 · En prueba"
-        title="Pregúntale al sitio, no al CV."
-        intro="Un asistente con IA que responde lo que necesitas saber sobre Nelson usando solo lo que este sitio publica, con cada cifra en su estado real."
+        title="Cuéntame tu desafío. Mi asistente te dice por dónde empezar."
+        intro="Un asistente con IA que conoce mi experiencia, mis proyectos y mis capacidades, y responde usando solo lo que este sitio publica."
       />
 
       <section id="preguntar" className="scroll-mt-28 pb-24">
         <div className="container-x">
-          <XRay entry={{ id: "AI-ASSIST", name: "Asistente para reclutadores", objective: "Responder en segundos las preguntas de selección sin perder rigor.", strategy: "IA anclada a una fuente única: el contenido versionado del sitio.", tech: ["Claude (Anthropic SDK)", "Prompt caching", "Streaming", "Route Handler (Next.js)", "Neon Postgres (topes de uso)"], skills: ["IA aplicada", "Diseño de prompts", "Producto digital", "Privacidad por diseño"], hypothesis: "Un reclutador que obtiene respuestas concretas avanza más rápido a la entrevista.", kpi: "Preguntas por sesión → solicitudes de entrevista", events: ["assistant_question", "assistant_answer", "assistant_error"], funnel: "Consideración", status: "Parcial" }}>
+          <XRay entry={{ id: "AI-ASSIST", name: "Asistente con IA", objective: "Conectar el desafío del visitante con la experiencia real de Nelson y llevarlo a una reunión, sin perder rigor.", strategy: "IA anclada a una fuente única: el contenido versionado del sitio.", tech: ["Claude (Anthropic SDK)", "Prompt caching", "Streaming", "Route Handler (Next.js)", "Neon Postgres (topes de uso)"], skills: ["IA aplicada", "Diseño de prompts", "Producto digital", "Privacidad por diseño"], hypothesis: "Quien obtiene respuestas concretas sobre su propio desafío avanza más rápido a una reunión.", kpi: "Preguntas por sesión → clics en agendar reunión", events: ["assistant_question", "assistant_answer", "assistant_error"], funnel: "Consideración", status: "Parcial" }}>
             <Assistant suggestions={SUGGESTIONS} />
           </XRay>
           <noscript><p className="mt-4 text-sm text-mute">El asistente necesita JavaScript. Todo lo que responde está publicado en <Link className="text-lime underline" href="/sobre-mi">Sobre mí</Link>, <Link className="text-lime underline" href="/trayectoria">Trayectoria</Link> y <Link className="text-lime underline" href="/proyectos">Proyectos</Link>.</p></noscript>
@@ -63,7 +63,7 @@ export default function AssistantPage() {
 
       <section className="border-t hairline py-24">
         <div className="container-x">
-          <p className="eyebrow"><span className="text-lime">Preguntas frecuentes de selección</span></p>
+          <p className="eyebrow"><span className="text-lime">Preguntas frecuentes</span></p>
           <h2 className="mt-6 max-w-4xl font-display text-[clamp(2rem,4vw,3.6rem)] font-medium leading-[0.95]">Lo que suele preguntarse, y dónde está la respuesta.</h2>
           <ul className="mt-12 grid gap-px bg-paper/10 sm:grid-cols-2 lg:grid-cols-3">
             {[
@@ -72,7 +72,7 @@ export default function AssistantPage() {
               ["Cifras y su ficha de evidencia", "/sobre-mi#metricas"],
               ["Herramientas y nivel", "/skills"],
               ["Liderazgo y plan de 90 días", "/liderazgo"],
-              ["Contacto y entrevista", "/contacto"],
+              ["Agendar una reunión", "/agendar-reunion"],
             ].map(([t, href]) => (
               <li key={href} className="bg-ink p-6"><Link href={href} className="font-display text-xl hover:text-lime">{t} →</Link><p className="mt-2 font-mono text-xs text-mute">{href}</p></li>
             ))}
@@ -105,7 +105,7 @@ export default function AssistantPage() {
             <p className="eyebrow">Lo que una IA no reemplaza</p>
             <h2 className="mt-6 max-w-3xl font-display text-[clamp(2rem,4vw,3.6rem)] font-medium leading-[0.95]">Las mejores respuestas se dan conversando.</h2>
           </div>
-          <Link href="/entrevista" className="btn-primary" data-event="interview_cta_click">Solicitar una entrevista →</Link>
+          <Link href="/agendar-reunion" className="btn-primary" data-event="meeting_started" data-event-id="asistente">Agenda una reunión conmigo →</Link>
         </div>
       </section>
     </>

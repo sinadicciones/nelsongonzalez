@@ -12,7 +12,7 @@ export const revalidate = 600;
 
 export const metadata = pageMeta({
   title: "Resultados del experimento en vivo",
-  description: "Datos agregados y en vivo de este sitio: el A/B del hero con su prueba estadística, las páginas más vistas y el funnel de la automatización por email.",
+  description: "Datos agregados y en vivo de este sitio: los A/B del hero con su prueba estadística (el comercial activo y el de la etapa laboral, archivado), las páginas más vistas y el funnel de la automatización por email.",
   path: "/lab/resultados",
 });
 
@@ -84,8 +84,9 @@ export default async function Resultados() {
                   <XRay entry={{ id: "DASH-AB", name: `${e.id} · resultados`, objective: "Publicar el resultado del A/B con su incertidumbre, no solo un porcentaje.", strategy: "Regla de decisión fijada antes de mirar los datos: muestra mínima y p < 0,05.", tech: ["Eventos propios en Neon", "Prueba z de dos proporciones", "ISR cada 10 min"], skills: ["A/B testing", "Estadística aplicada", "Analítica"], kpi: e.primary.label, events: ["experiment_exposure", e.primary.event], funnel: "Consideración", status: "Implementado" }}>
                     <div className="grid gap-12 lg:grid-cols-12">
                       <div className="lg:col-span-5">
-                        <p className="eyebrow"><span className="text-lime">{e.id}</span> · {e.name}</p>
-                        <h2 className="mt-6 font-display text-[clamp(2rem,4vw,3.4rem)] font-medium leading-[0.95]">{v.state === "ganador" ? `Gana la variante ${v.winner}.` : v.state === "sin-diferencia" ? "Por ahora, empate técnico." : "Todavía no hay ganador."}</h2>
+                        <p className="eyebrow"><span className="text-lime">{e.id}</span> · {e.name} · <span className={e.status === "activo" ? "text-lime" : ""}>{e.status === "activo" ? "Activo" : "Archivado"}</span> · {e.stage}</p>
+                        {e.status === "archivado" && <p className="mt-3 font-mono text-[11px] text-mute">Experimento de la etapa de búsqueda laboral, cerrado al reorientar el sitio{e.endedAt ? ` (${fmtDate(e.endedAt)})` : ""}. Registro histórico: no se mezcla con los resultados comerciales.</p>}
+                        <h2 className="mt-6 font-display text-[clamp(2rem,4vw,3.4rem)] font-medium leading-[0.95]">{v.state === "ganador" ? `Gana la variante ${v.winner}.` : v.state === "sin-diferencia" ? (e.status === "archivado" ? "Cerró en empate técnico." : "Por ahora, empate técnico.") : e.status === "archivado" ? "Cerró sin ganador." : "Todavía no hay ganador."}</h2>
                         <p className="mt-6 text-lg leading-relaxed text-paper/75">{v.text}</p>
                         <p className="mt-6 text-sm text-mute">Hipótesis: {e.hypothesis}</p>
                         <p className="mt-3 text-sm text-mute">Métrica principal: {e.primary.label} (por sesión expuesta). Regla: al menos {e.minPerVariant} sesiones por variante y p &lt; {num(e.alpha, 2)}.</p>

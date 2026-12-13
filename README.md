@@ -43,7 +43,7 @@ Todo el contenido vive en `content/`, tipado. En una fase posterior estos tipos 
 
 ## Mapa del sitio
 
-`/` · `/sobre-mi` · `/trayectoria` · `/proyectos` · `/proyectos/[slug]` (9) · `/skills` · `/liderazgo` · `/contacto` · `/privacidad`
+`/` · `/agendar-reunion` · `/sobre-mi` · `/trayectoria` · `/proyectos` · `/proyectos/[slug]` (9) · `/skills` · `/liderazgo` · `/contacto` · `/privacidad`
 En construcción (`noindex`): `/lab`. `/insights` y `/insights/[slug]` quedan `noindex` hasta que exista al menos un artículo publicado.
 
 ## SEO y GEO implementado
@@ -177,4 +177,16 @@ Reglas: solo cifras y casos que Nelson pueda respaldar; si un dato no tiene fuen
 Variable opcional: `INSIGHTS_DRAFTS=0` oculta los borradores también en preview.
 
 **Grafo de entidades (JSON-LD):** cada empresa del portafolio es una `Organization` con `founder` → Nelson (`#person`); InboundMarketingChile es un `Blog` con `author` → Nelson; Avizora, AnalizaText y Borra-me suman un `SoftwareApplication` con `creator` → Nelson y `provider` → la empresa. Así la relación se declara en la dirección que define schema.org.
+
+## Reorientación comercial · Fase A (mensaje y base)
+
+El sitio pasa de campaña de búsqueda laboral a plataforma de captación de clientes. La incorporación permanente queda como alternativa secundaria (`site.careerOpportunities.open` en `content/site.ts` muestra u oculta los enlaces a `/entrevista`, que sigue publicada e indexable).
+
+- **Posicionamiento** (`content/site.ts`): etiqueta, rol, conceptos (Fractional CMO, Growth Marketing Consultant…), propuesta de valor, title y description. Alimenta hero, JSON-LD (`jobTitle`, `contactPoint` de ventas y de selección), Markdown, llms.txt y el asistente.
+- **Portada**: hero con CTA principal «Agenda una reunión conmigo», secundario hacia el asistente con IA y enlace discreto a proyectos; cuatro pilares conectados (`components/Pillars.tsx`, `content/pillars.ts`); manifiesto nuevo; cierre «¿Hacemos match?» comercial.
+- **CTA permanente**: botón «Agendar reunión» en la navegación (desde tablet), en el menú móvil y una barra fija en móvil que aparece tras el hero (se oculta con X-Ray activo y en la propia página de agenda).
+- **`/agendar-reunion`**: calendario de Cal.com (`site.bookingUrl` / `site.calLink`) que se carga solo al pedirlo. La confirmación que se muestra viene de Cal.com (`bookingSuccessful`); no se simula. Eventos: `meeting_started`, `meeting_calendar_load`, `meeting_booked`.
+- **A/B**: `EXP-002 · Propuesta de valor comercial` (A: «No solo te asesoro. También lo hago.» · B: «Estrategia, datos e inteligencia artificial para hacer crecer tu empresa.»). Métrica primaria: clic en agendar reunión. `EXP-001` queda **archivado**: cada experimento cuenta solo dentro de su ventana (`endedAt`), con su propia clave de asignación, así los datos laborales y comerciales no se mezclan. `tests/experiments.test.ts` lo valida.
+
+Siguientes fases: B (servicios y casos), C (formulario por modalidad y briefing), D (ecosistema de datos), E (diagnóstico con IA), F (flujos y dashboard comercial), G (soluciones y lab).
 

@@ -6,6 +6,9 @@
  */
 import { analyticsAllowed } from "./consent";
 import { site } from "@/content/site";
+import { ACTIVE_EXPERIMENT, EXPERIMENTS } from "@/content/measurement";
+
+const ACTIVE_KEY = EXPERIMENTS.find((e) => e.id === ACTIVE_EXPERIMENT)!.storageKey;
 
 const GTM = !!site.gtmId;
 
@@ -28,10 +31,10 @@ function sid() {
   return s;
 }
 
-/** Variante de EXP-001, salvo en vistas forzadas (?variante=), que no se miden. */
+/** Variante del experimento activo, salvo en vistas forzadas (?variante=), que no se miden. */
 function variant() {
   if (sessionStorage.getItem("ne:exp-preview") === "1") return null;
-  const v = localStorage.getItem("ne:exp-001");
+  const v = localStorage.getItem(ACTIVE_KEY);
   return v === "A" || v === "B" ? v : null;
 }
 
