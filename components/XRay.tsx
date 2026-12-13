@@ -45,7 +45,7 @@ export function XRay({ id, entry, children, className = "", align = "left" }: { 
             <motion.span {...draw} className="absolute -bottom-px -left-px h-3 w-3 origin-bottom-left border-b-2 border-l-2 border-lime" />
             <motion.span {...draw} className="absolute -bottom-px -right-px h-3 w-3 origin-bottom-right border-b-2 border-r-2 border-lime" />
             {size && (
-              <span className="absolute -bottom-px right-4 translate-y-full bg-ink px-1 font-mono text-[9px] tracking-wider text-lime/80" aria-hidden>
+              <span className="absolute -bottom-px right-4 translate-y-full bg-ink px-1 font-mono text-[10px] tracking-wider text-lime/80" aria-hidden>
                 {size[0]} × {size[1]} · {e.funnel.toUpperCase()}
               </span>
             )}

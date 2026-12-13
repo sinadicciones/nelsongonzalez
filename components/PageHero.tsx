@@ -16,7 +16,7 @@ export function heroSize(text: string) {
 
 export function PageHero({ crumbs, kicker, title, intro }: { crumbs: { name: string; path: string }[]; kicker: string; title: string; intro?: string }) {
   return (
-    <section className="relative overflow-hidden pt-40 pb-20 md:pt-48 md:pb-28">
+    <section className="relative overflow-hidden pt-32 pb-14 md:pt-40 md:pb-20">
       <div className="grid-bg absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" aria-hidden />
       <div className="container-x relative">
         <Breadcrumbs items={crumbs} />

@@ -25,7 +25,7 @@ export default function Proyectos() {
               <Link href={`/proyectos/${p.slug}`} className="group grid items-center gap-6 py-10 md:grid-cols-12">
                 <span className="font-mono text-xs text-lime md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
                 <div className="md:col-span-5">
-                  <h2 className="font-display text-[clamp(2.2rem,4.6vw,4.4rem)] font-medium leading-none transition-colors group-hover:text-lime">{p.name}</h2>
+                  <h2 className="font-display text-[clamp(1.9rem,4.6vw,4.4rem)] font-medium leading-none [overflow-wrap:anywhere] transition-colors group-hover:text-lime">{p.name}</h2>
                   <p className="mt-2 font-mono text-xs text-mute">{p.domain} · {p.status}{p.tier === "insignia" ? " · insignia" : ""}</p>
                 </div>
                 <p className="text-paper/75 md:col-span-4">{p.headline}</p>

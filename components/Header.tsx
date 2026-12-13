@@ -65,14 +65,15 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           {path !== primaryCta.href && (
-            <Link href={primaryCta.href} className="hidden items-center gap-2 whitespace-nowrap bg-lime px-3.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-ink transition-opacity hover:opacity-85 sm:inline-flex" data-event="meeting_started" data-event-id="nav">
-              {primaryCta.label} <span aria-hidden>→</span>
+            <Link href={primaryCta.href} className="inline-flex items-center gap-2 whitespace-nowrap bg-lime px-3 py-2 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-ink transition-opacity hover:opacity-85 sm:px-3.5 sm:py-1.5 sm:tracking-[0.18em]" data-event="meeting_started" data-event-id="nav">
+              <span className="sm:hidden">Agendar</span><span className="hidden sm:inline">{primaryCta.label}</span> <span aria-hidden>→</span>
             </Link>
           )}
           <button
             type="button"
             role="switch"
             aria-checked={on}
+            aria-label="Marketing X-Ray"
             onClick={toggle}
             className={`group flex items-center gap-2.5 border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors ${on ? "border-lime text-lime" : "hairline text-paper/80 hover:border-paper/40"}`}
           >
@@ -80,7 +81,7 @@ export function Header() {
               <span className={`absolute top-0.5 h-2.5 w-2.5 rounded-full bg-ink transition-transform ${on ? "translate-x-3" : "translate-x-0.5"}`} />
             </span>
             <span className="hidden xl:inline">Marketing X-Ray</span>
-            <span className="whitespace-nowrap xl:hidden">X-Ray</span>
+            <span className="hidden whitespace-nowrap sm:inline xl:hidden">X-Ray</span>
           </button>
           <button
             type="button"

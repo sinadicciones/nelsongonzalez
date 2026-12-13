@@ -79,7 +79,6 @@ function Card({ m }: { m: (typeof labModules)[number] }) {
     <>
       <div className="flex items-center justify-between gap-3">
         <StatusBadge s={m.status} />
-        {m.phase && m.href && <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-mute">{m.phase}</span>}
       </div>
       <h3 className="mt-8 font-display text-2xl leading-tight transition-colors group-hover:text-lime">{m.label}</h3>
       <p className="mt-3 text-sm leading-relaxed text-paper/70">{m.what}</p>

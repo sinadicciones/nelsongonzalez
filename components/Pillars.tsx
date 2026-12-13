@@ -66,8 +66,8 @@ export function Pillars() {
 
           <g>
             <circle cx={C.x} cy={C.y} r="34" fill="#080808" stroke="#C1FF38" strokeOpacity="0.6" />
-            <text x={C.x} y={C.y - 3} textAnchor="middle" className="fill-paper font-mono text-[9px] uppercase tracking-[0.14em]">Tu</text>
-            <text x={C.x} y={C.y + 10} textAnchor="middle" className="fill-lime font-mono text-[9px] uppercase tracking-[0.14em]">negocio</text>
+            <text x={C.x} y={C.y - 3} textAnchor="middle" className="fill-paper font-mono text-[10px] uppercase tracking-[0.14em]">Tu</text>
+            <text x={C.x} y={C.y + 10} textAnchor="middle" className="fill-lime font-mono text-[10px] uppercase tracking-[0.14em]">negocio</text>
           </g>
 
           {NODES.map((n, i) => (

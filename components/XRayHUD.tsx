@@ -390,7 +390,7 @@ export function XRayHUD({ on }: { on: boolean }) {
                     </motion.div>
                   </AnimatePresence>
                 </div>
-                <p className="border-t border-lime/20 px-3 py-2 text-[9px] uppercase tracking-[0.16em] text-mute">Esqueleto real · brief editorial · sin datos de visitantes</p>
+                <p className="border-t border-lime/20 px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-mute">Esqueleto real · brief editorial · sin datos de visitantes</p>
               </>
             )}
           </div>

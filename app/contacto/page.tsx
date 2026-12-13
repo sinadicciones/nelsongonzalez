@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta({
   title: "Contacto: cuéntame qué desafío tiene tu empresa",
-  description: "Agenda una reunión o escribe a Nelson González Rodríguez para consultoría en marketing digital, dirección de marketing externa, proyectos digitales e inteligencia artificial.",
+  description: "Agenda una reunión o escribe a Nelson González Rodríguez: consultoría en marketing digital, dirección de marketing externa, proyectos digitales e IA.",
   path: "/contacto",
 });
 
@@ -16,7 +16,7 @@ export default function Contacto() {
     <>
       <PageHero crumbs={[{ name: "Contacto", path: "/contacto" }]} kicker="Contacto" title="Cuéntame qué desafío tiene tu empresa." intro="Una estrategia, una dirección de marketing externa o una solución que todavía no existe: primero quiero entender tu negocio. La forma más rápida es agendar una reunión de 30 minutos." />
       <section className="pb-32">
-        <div className="container-x"><XRay id="CTA-001" className="grid gap-px bg-paper/10 md:grid-cols-2">
+        <div className="container-x"><XRay id="CTA-001" className="grid grid-cols-1 gap-px bg-paper/10 md:grid-cols-2">
           <div className="bg-ink p-8 md:p-12">
             <p className="eyebrow text-lime">Agendar una reunión</p>
             <p className="mt-6 font-display text-3xl leading-tight">30 minutos para conocer tu desafío.</p>
@@ -30,7 +30,7 @@ export default function Contacto() {
             <p className="mt-6 font-display text-3xl leading-tight">Para empresarios, gerentes y equipos que prefieren escribir primero.</p>
             <div className="mt-10">
               {site.contactEmail ? (
-                <a href={`mailto:${site.contactEmail}?subject=Conversación%20—%20The%20Nelson%20Experiment`} className="btn-ghost" data-event="contact_email_click">{site.contactEmail}</a>
+                <a href={`mailto:${site.contactEmail}?subject=Conversación%20—%20The%20Nelson%20Experiment`} className="btn-ghost max-w-full break-all" data-event="contact_email_click">{site.contactEmail}</a>
               ) : (
                 <p className="font-mono text-xs leading-relaxed text-mute">Correo público pendiente de confirmar.</p>
               )}

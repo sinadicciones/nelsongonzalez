@@ -30,7 +30,7 @@ export default function AutomationPage() {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebPage", "@id": url, url, name: "Automatización de marketing en vivo", inLanguage: "es-CL", author: { "@id": personId }, about: ["Marketing automation", "Email marketing", "Doble opt-in", "Carrito abandonado"], isPartOf: { "@id": `${site.url}/lab` } }} />
       <PageHero
         crumbs={[{ name: "Laboratorio", path: "/lab" }, { name: "Automatización", path: "/lab/automatizacion" }]}
-        kicker="Laboratorio · Marketing Automation · Fase 4"
+        kicker="Laboratorio · Marketing Automation"
         title="No quiero contarte cómo funciona una automatización. Quiero que la experimentes."
         intro="Suscríbete y entrarás a un flujo real: cada correo te explica por qué te llegó, qué lo activó y qué tecnología lo envió. Si prefieres no esperar, el simulador te muestra los seis días en siete segundos."
       />

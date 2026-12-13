@@ -10,8 +10,8 @@ import { graph, personId, serviceNode } from "@/lib/schema";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta({
-  title: "Servicios: dirección de marketing externa, proyectos digitales y asesoría",
-  description: "Consultoría de marketing digital, IA y crecimiento en Chile: dirección de marketing externa (Fractional CMO), proyectos digitales con IA y automatización, y asesoría estratégica.",
+  title: "Servicios de marketing digital e IA",
+  description: "Consultoría de marketing digital e IA en Chile: dirección de marketing externa (Fractional CMO), proyectos digitales con IA y asesoría estratégica.",
   path: "/servicios",
 });
 
@@ -30,13 +30,13 @@ export default function Servicios() {
         crumbs={[{ name: "Servicios", path: "/servicios" }]}
         kicker="Servicios"
         title="Tres formas de trabajar juntos."
-        intro="Estrategia, datos, tecnología e IA aplicados a tu empresa. Puedo dirigir tu marketing, construir una solución concreta o ayudarte a decidir antes de invertir. Cada servicio indica su valor de entrada; el valor final va en una propuesta escrita."
+        intro="Estrategia, datos, tecnología e IA aplicados a tu empresa. Puedo dirigir tu marketing, construir una solución concreta o ayudarte a decidir antes de invertir."
       />
 
       <section className="pb-24">
         <div className="container-x">
           <XRay id="SERV-001" className="grid gap-px bg-paper/10 lg:grid-cols-3">
-            {services.map((s, i) => <ServiceCard key={s.slug} s={s} n={`0${i + 1}`} />)}
+            {services.map((s, i) => <ServiceCard key={s.slug} s={s} n={`0${i + 1}`} as="h2" />)}
           </XRay>
           <div className="mt-px flex flex-col gap-6 bg-coal p-7 md:flex-row md:items-center md:justify-between md:p-9">
             <div>

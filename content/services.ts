@@ -199,7 +199,7 @@ export const serviceFaq: { q: string; a: string }[] = [
   { q: "¿Trabajas de forma remota?", a: "Sí. También puede ser híbrido o presencial en Santiago o Viña del Mar, según lo que necesite el proyecto." },
   { q: "¿Con qué tipo de empresas trabajas?", a: "Con empresas que venden a otras empresas (B2B) o a consumidores (B2C), de distintas industrias. Lo importante es que haya un desafío comercial claro." },
   { q: "¿Prometes resultados?", a: "No prometo cifras fijas. Defino metas medibles, mido desde el primer día y ajusto. Los resultados de mis propios proyectos están publicados con su fuente y su nivel de evidencia." },
-  { q: "¿Puedes aplicar IA en mi empresa?", a: "Sí, cuando aporta. Uso IA en mis propios productos (Analizatext, Bórrame, el asistente de este sitio) y la aplico a atención, contenidos, análisis de datos y automatización, siempre con revisión humana." },
+  { q: "¿Puedes aplicar IA en mi empresa?", a: "Sí, cuando aporta. Uso IA en mis propios productos (Analizatext, Bórrame, el diagnóstico con IA de este sitio) y la aplico a atención, contenidos, análisis de datos y automatización, siempre con revisión humana." },
 ];
 
 /** «¿Qué podemos construir para tu empresa?» por proyecto. */

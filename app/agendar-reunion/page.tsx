@@ -8,7 +8,7 @@ import { graph, personId } from "@/lib/schema";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta({
-  title: "Agendar una reunión: diagnóstico comercial de 30 minutos",
+  title: "Agenda una reunión de 30 minutos",
   description: "Agenda una primera reunión de 30 minutos con Nelson González Rodríguez para conversar sobre los desafíos de marketing, datos, tecnología e IA de tu empresa.",
   path: "/agendar-reunion",
 });
@@ -29,7 +29,7 @@ export default function AgendarReunion() {
         crumbs={[{ name: "Agendar reunión", path: "/agendar-reunion" }]}
         kicker="Primera reunión · 30 minutos"
         title="Conversemos sobre tu próximo desafío."
-        intro="Una primera reunión de diagnóstico comercial de aproximadamente 30 minutos, sujeta a disponibilidad. Antes de elegir el horario, cuéntame en tres pasos qué necesitas: así llego a la reunión con tu contexto ya leído."
+        intro="30 minutos para entender tu negocio. Antes de elegir el horario, cuéntame en tres pasos qué necesitas: así llego con tu contexto ya leído."
       />
       <section className="pb-24">
         <div className="container-x grid gap-px bg-paper/10 lg:grid-cols-12">

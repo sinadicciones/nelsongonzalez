@@ -20,7 +20,7 @@ export const generateStaticParams = () => services.map((s) => ({ slug: s.slug })
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const s = getService((await params).slug);
   if (!s) return {};
-  return pageMeta({ title: `${s.name}${s.alias ? ` (${s.alias})` : ""} en Chile`, description: s.summary, path: `/servicios/${s.slug}` });
+  return pageMeta({ title: `${s.name} en Chile`, description: s.summary, path: `/servicios/${s.slug}` });
 }
 
 function List({ title, items, mark = "→" }: { title: string; items: string[]; mark?: string }) {

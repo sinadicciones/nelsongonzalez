@@ -64,15 +64,12 @@ export default function Home() {
               <HeroAB />
             </div>
             <Reveal delay={0.5}>
-              <p className="mt-10 max-w-xl text-lg leading-relaxed text-paper/80 md:text-xl">
-                15 años conectando marketing, creatividad, datos e inteligencia artificial para construir negocios, optimizar recursos y generar nuevas oportunidades de crecimiento.
-              </p>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-mute">
-                Estrategia, tecnología e infraestructura propia de datos. Todo conectado para resolver los desafíos de tu empresa.
+              <p className="mt-8 max-w-xl text-lg leading-relaxed text-paper/80 md:mt-10 md:text-xl">
+                15 años conectando marketing, creatividad, datos e inteligencia artificial. Estrategia, tecnología e infraestructura propia de datos para resolver los desafíos de tu empresa.
               </p>
             </Reveal>
             <Reveal delay={0.65}>
-              <div className="mt-10 flex flex-wrap items-start gap-3">
+              <div className="mt-8 flex flex-wrap items-start gap-3 md:mt-10">
                 <Magnetic>
                   <Link href={primaryCta.href} className="btn-primary" data-event="meeting_started" data-event-id="hero">
                     {primaryCta.long} <span aria-hidden>→</span>
@@ -83,7 +80,7 @@ export default function Home() {
                   <span className="font-mono text-[10px] normal-case tracking-normal text-mute">Diagnóstico gratis de tu negocio</span>
                 </Link>
               </div>
-              <Link href="/proyectos" className="link-u mt-6 inline-block font-mono text-xs uppercase tracking-[0.16em] text-mute hover:text-lime">Explora mis proyectos y casos →</Link>
+              <Link href="/proyectos" className="link-u mt-4 inline-block py-2 font-mono text-xs uppercase tracking-[0.16em] text-mute hover:text-lime">Explora mis proyectos y casos →</Link>
             </Reveal>
           </XRay>
           <Reveal delay={0.3} className="lg:col-span-5 lg:pt-10">
@@ -167,7 +164,7 @@ export default function Home() {
                     <span>{p.category}</span>
                     <span className={p.status === "activo" ? "text-lime" : ""}>{p.status}</span>
                   </div>
-                  <h3 className="mt-10 font-display text-3xl font-medium transition-colors group-hover:text-lime">{p.name}</h3>
+                  <h3 className="mt-10 font-display text-3xl font-medium transition-colors [overflow-wrap:anywhere] group-hover:text-lime">{p.name}</h3>
                   <p className="mt-1 font-mono text-xs text-mute">{p.domain}</p>
                   <p className="mt-6 text-sm leading-relaxed text-paper/70">{p.headline}</p>
                   <span className="mt-auto pt-8 font-mono text-[11px] uppercase tracking-[0.16em] text-mute group-hover:text-lime">Ver proyecto →</span>

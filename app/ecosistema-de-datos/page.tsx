@@ -12,8 +12,8 @@ import { pageMeta } from "@/lib/meta";
 import { getProject } from "@/content/projects";
 
 export const metadata = pageMeta({
-  title: "Ecosistema de datos: BaseDeDatosChile, Avizora y Findatos",
-  description: "Infraestructura propia de datos, inteligencia comercial y tecnología de Nelson González Rodríguez: BaseDeDatosChile, Avizora y Findatos al servicio del crecimiento empresarial.",
+  title: "Ecosistema de datos para crecer en B2B",
+  description: "BaseDeDatosChile, Avizora y Findatos: infraestructura propia de datos e inteligencia comercial para ejecutar tu estrategia de crecimiento.",
   path: "/ecosistema-de-datos",
 });
 

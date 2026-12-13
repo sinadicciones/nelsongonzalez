@@ -183,7 +183,7 @@ function DiagnosisFlow({ onReport }: { onReport: (ref: string) => void }) {
       </AnimatePresence>
 
       <div className="mt-10 flex items-center justify-between gap-4">
-        <button type="button" onClick={() => setI(Math.max(0, i - 1))} disabled={i === 0} className="font-mono text-xs text-mute hover:text-paper disabled:opacity-0">← Atrás</button>
+        <button type="button" onClick={() => setI(Math.max(0, i - 1))} disabled={i === 0} className="py-3 pr-4 font-mono text-xs text-mute hover:text-paper disabled:opacity-0">← Atrás</button>
         <button type="button" onClick={next} disabled={!canNext} className="btn-primary disabled:cursor-not-allowed disabled:opacity-40">
           {i < qs.length - 1 ? (filled || !q.optional ? "Siguiente" : "Omitir") : "Ver mi diagnóstico"} <span aria-hidden>→</span>
         </button>

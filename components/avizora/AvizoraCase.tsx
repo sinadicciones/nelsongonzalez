@@ -96,7 +96,7 @@ export function AvizoraCase() {
             ))}
           </ol>
           <p className="mt-6 max-w-3xl font-mono text-[11px] leading-relaxed text-mute">
-            <strong className="text-paper/80">Publicado:</strong> capacidad anunciada en avizora.cl. <strong className="text-paper/80">Conceptual:</strong> parte de la arquitectura de referencia, pendiente de confirmar en el backend. Ningún componente se marca como «implementado» sin esa verificación.
+            <strong className="text-paper/80">Publicado:</strong> capacidad anunciada en avizora.cl. <strong className="text-paper/80">Conceptual:</strong> parte de la arquitectura de referencia.
           </p>
         </div>
       </section>
@@ -225,7 +225,7 @@ export function AvizoraCase() {
       {/* 12 SEO */}
       <section className="border-t hairline py-28 md:py-40">
         <XRay id="SEO-001" className="container-x">
-          <SectionHead n="12" kicker="SEO y GEO" title="Una infraestructura de datos, cientos de respuestas." intro="La misma base permite crear páginas especializadas, herramientas gratuitas y contenido original para búsquedas concretas. Es SEO escalable con segmentación temática. No se informan posiciones, tráfico ni menciones en IA sin evidencia." />
+          <SectionHead n="12" kicker="SEO y GEO" title="Una infraestructura de datos, cientos de respuestas." intro="La misma base permite crear páginas especializadas, herramientas gratuitas y contenido original para búsquedas concretas. Es SEO escalable con segmentación temática." />
           <ul className="mt-16 flex flex-wrap gap-3">
             {seoClusters.map((k) => (
               <li key={k} className="border hairline px-4 py-2 font-mono text-sm text-paper/80">“{k}”</li>

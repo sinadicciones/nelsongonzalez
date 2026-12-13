@@ -14,7 +14,7 @@ import { Certifications } from "@/components/Certifications";
 
 export const metadata = pageMeta({
   title: "¿Quién es Nelson González Rodríguez?",
-  description: "Nelson González Rodríguez es un consultor chileno en marketing digital, IA y crecimiento empresarial, con cerca de 15 años en inbound, SEO, automatización e inteligencia comercial.",
+  description: "Nelson González Rodríguez es consultor chileno en marketing digital, IA y crecimiento empresarial, con cerca de 15 años en SEO, automatización e inteligencia comercial.",
   path: "/sobre-mi",
 });
 

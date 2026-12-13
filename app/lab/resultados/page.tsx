@@ -12,7 +12,7 @@ export const revalidate = 600;
 
 export const metadata = pageMeta({
   title: "Resultados del experimento en vivo",
-  description: "Datos agregados y en vivo de este sitio: los A/B del hero con su prueba estadística (el comercial activo y el de la etapa laboral, archivado), las páginas más vistas y el funnel de la automatización por email.",
+  description: "Datos en vivo de este sitio: experimentos A/B del hero con su prueba estadística, páginas más vistas y el funnel de la automatización por email.",
   path: "/lab/resultados",
 });
 
@@ -47,7 +47,7 @@ export default async function Resultados() {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebPage", "@id": url, url, name: "Resultados del experimento en vivo", inLanguage: "es-CL", author: { "@id": personId }, about: ["A/B testing", "Analítica web", "Marketing automation"], isPartOf: { "@id": `${site.url}/lab` } }} />
       <PageHero
         crumbs={[{ name: "Laboratorio", path: "/lab" }, { name: "Resultados", path: "/lab/resultados" }]}
-        kicker="Laboratorio · Analítica · Fase 3"
+        kicker="Laboratorio · Analítica"
         title="Resultados en vivo, sin maquillaje."
         intro="Lo que este sitio mide de sí mismo, tal como sale de la base de datos. Solo cuentan las visitas que aceptaron la medición, no hay datos personales y no se declara un ganador hasta que la estadística lo permita."
       />
@@ -121,7 +121,7 @@ export default async function Resultados() {
 
           <section className="border-t hairline py-24">
             <div className="container-x">
-              <p className="eyebrow"><span className="text-lime">Automatización</span> · Fase 4</p>
+              <p className="eyebrow"><span className="text-lime">Automatización</span></p>
               <h2 className="mt-6 font-display text-[clamp(2rem,4vw,3.4rem)] font-medium leading-[0.95]">Del correo a la conversación.</h2>
               <dl className="mt-12 grid gap-px bg-paper/10 sm:grid-cols-2 lg:grid-cols-4">
                 {[

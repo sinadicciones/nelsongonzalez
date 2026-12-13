@@ -50,14 +50,14 @@ export function StageScene() {
             <video ref={video} className="h-full w-full object-cover" autoPlay={!reduce} muted loop playsInline preload="metadata" poster="/nelson/podium-bw-poster.webp" aria-label="Video breve de Nelson en un podio, en blanco y negro, sin audio">
               <source src="/nelson/podium-bw.mp4" type="video/mp4" />
             </video>
-            <div className="absolute left-2 top-2 flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-paper">
+            <div className="absolute left-2 top-2 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-paper">
               <span className="h-1.5 w-1.5 rounded-full bg-lime motion-safe:animate-pulse" /> Rec
             </div>
           </div>
-          <figcaption className="border-t border-paper/15 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.16em] text-mute">Video real · cámara lenta</figcaption>
+          <figcaption className="border-t border-paper/15 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-mute">Video real · cámara lenta</figcaption>
         </figure>
 
-        <p className="absolute bottom-4 left-[clamp(1.25rem,4vw,3.5rem)] font-mono md:left-auto md:right-[clamp(1.25rem,4vw,3.5rem)] text-[9px] uppercase tracking-[0.18em] text-mute">Fotografía real · sin retoque generativo</p>
+        <p className="absolute bottom-4 left-[clamp(1.25rem,4vw,3.5rem)] font-mono md:left-auto md:right-[clamp(1.25rem,4vw,3.5rem)] text-[10px] uppercase tracking-[0.18em] text-mute">Fotografía real · sin retoque generativo</p>
       </motion.div>
       </XRay>
 

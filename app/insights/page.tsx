@@ -21,7 +21,7 @@ export default function Page() {
   if (!list.length) {
     return (
       <>
-        <PageHero crumbs={[{ name: "Insights", path: "/insights" }]} kicker="En construcción · Fase 6" title="Este experimento está en preparación." intro="Artículos con autor, fecha, fuentes y revisión editorial sobre inbound, growth, SEO y GEO, IA, sales intelligence y liderazgo." />
+        <PageHero crumbs={[{ name: "Insights", path: "/insights" }]} kicker="En construcción" title="Este experimento está en preparación." intro="Artículos con autor, fecha, fuentes y revisión editorial sobre inbound, growth, SEO y GEO, IA, sales intelligence y liderazgo." />
         <section className="pb-32">
           <div className="container-x flex flex-wrap gap-3">
             <Link href="/proyectos/avizora" className="btn-primary">Mientras tanto: prueba la demo de Avizora →</Link>
@@ -35,7 +35,7 @@ export default function Page() {
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Blog", "@id": `${url}#blog`, url, name: "Insights", description: DESCRIPTION, inLanguage: "es-CL", author: { "@id": personId }, blogPost: publishedInsights().map((i) => ({ "@id": `${url}/${i.slug}#article` })) }} />
-      <PageHero crumbs={[{ name: "Insights", path: "/insights" }]} kicker="Insights · Fase 6" title="Preguntas reales, respuestas directas." intro="Cada artículo responde una pregunta de negocio en su primer párrafo y cita la evidencia que la respalda." />
+      <PageHero crumbs={[{ name: "Insights", path: "/insights" }]} kicker="Insights" title="Preguntas reales, respuestas directas." intro="Cada artículo responde una pregunta de negocio en su primer párrafo y cita la evidencia que la respalda." />
       <section className="pb-32">
         <ol className="container-x divide-y divide-paper/10 border-y hairline">
           {list.map((i) => (

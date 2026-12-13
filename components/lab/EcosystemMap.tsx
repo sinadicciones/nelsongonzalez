@@ -11,7 +11,7 @@ const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export function StatusBadge({ s }: { s: LabStatus }) {
   const c = s === "Real" ? "border-lime text-lime" : s === "Demo" ? "border-sky-300/70 text-sky-300" : s === "En prueba" ? "border-amber-300/70 text-amber-200" : "border-paper/30 text-mute";
-  return <span className={`inline-block border px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] ${c}`}>{s}</span>;
+  return <span className={`inline-block border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] ${c}`}>{s}</span>;
 }
 
 /** Mapa interactivo: cómo se conectan adquisición, captación, automatización y conversión. */

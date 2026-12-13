@@ -19,9 +19,9 @@ export const site = {
   role: "Consultor en Marketing Digital, Inteligencia Artificial y Crecimiento Empresarial",
   /** Conceptos complementarios del posicionamiento. */
   positioning: ["Fractional CMO", "Director de Marketing Externo", "Growth Marketing Consultant", "Digital Business Builder", "Sales Intelligence", "AI-Driven Business Strategy"],
-  title: "Nelson González Rodríguez | Consultor de Marketing Digital, IA y Growth en Chile",
+  title: "Nelson González | Consultor de Marketing Digital e IA en Chile",
   description:
-    "Consultor en marketing digital, inteligencia artificial y crecimiento empresarial con 15 años de experiencia. Estrategia, dirección externa, datos y desarrollo de soluciones digitales.",
+    "Consultor en marketing digital, IA y crecimiento empresarial con 15 años de experiencia: estrategia, dirección de marketing externa, datos y soluciones digitales.",
   tagline: "No solo te asesoro. También lo hago.",
   /** Propuesta de valor ampliada. */
   valueProp: "No solamente diseño estrategias. Tengo las herramientas, los datos, la experiencia y la tecnología para hacerlas realidad.",

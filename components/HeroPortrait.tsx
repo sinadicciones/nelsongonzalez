@@ -79,10 +79,10 @@ export function HeroPortrait() {
       </motion.div>
 
       {/* Etiquetas */}
-      <div className="absolute -left-2 top-[18%] hidden border border-paper/15 bg-ink/80 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-mute backdrop-blur sm:block">
+      <div className="absolute -left-2 top-[18%] hidden border border-paper/15 bg-ink/80 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-mute backdrop-blur sm:block">
         Sujeto · N. González R.
       </div>
-      <div className="absolute -right-2 bottom-[20%] hidden border border-lime/40 bg-ink/80 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-lime backdrop-blur sm:block">
+      <div className="absolute -right-2 bottom-[20%] hidden border border-lime/40 bg-ink/80 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-lime backdrop-blur sm:block">
         ● Creatividad: 100%
       </div>
     </div>

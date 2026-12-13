@@ -16,7 +16,7 @@ export function Footer() {
           <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-mute">
             {site.name} · {site.person}
           </p>
-          <a href={site.linkedin} target="_blank" rel="noopener me" className="mt-4 inline-block font-mono text-[11px] uppercase tracking-[0.18em] text-paper/80 hover:text-lime" data-event="linkedin_click">LinkedIn ↗</a>
+          <a href={site.linkedin} target="_blank" rel="noopener me" className="mt-2 inline-block py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/80 hover:text-lime" data-event="linkedin_click">LinkedIn ↗</a>
         </div>
         <nav aria-label="Proyectos" className="md:col-span-3">
           <p className="eyebrow mb-4">Proyectos</p>
