@@ -32,7 +32,7 @@ export const viewport: Viewport = { themeColor: "#080808", colorScheme: "dark" }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-CL" className={`${space.variable} ${inter.variable} ${plex.variable}`} data-xray="off">
+    <html lang="es-CL" className={`${space.variable} ${inter.variable} ${plex.variable}`} data-xray="off" suppressHydrationWarning>
       <head>
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}.noscript-open{grid-template-rows:1fr!important}`}</style>

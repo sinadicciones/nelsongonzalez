@@ -127,23 +127,25 @@ html[data-xray="on"] main a[href^="http"]:not([href*="nelsongonzalez"]) { text-d
 @keyframes radar-spin { to { transform: rotate(360deg); } }
 .radar-sweep { transform-box: view-box; transform-origin: 50% 50%; animation: radar-spin 6s linear infinite; }
 
-/* Botón flotante de WhatsApp: rebote una sola vez por visita (la clase se pone desde JS). */
-@keyframes wsp-bounce {
-  0%, 100% { transform: translateY(0) scale(1); }
-  12% { transform: translateY(0) scale(1.08, .92); }
-  26% { transform: translateY(-28px) scale(.96, 1.05); }
-  42% { transform: translateY(0) scale(1.06, .94); }
-  55% { transform: translateY(-14px); }
-  68% { transform: translateY(0) scale(1.03, .97); }
-  80% { transform: translateY(-5px); }
-  90% { transform: translateY(0); }
+/* Botón flotante de WhatsApp: cae desde arriba rebotando, una sola vez por visita (html[data-wsp=drop]). */
+@keyframes wsp-drop {
+  0% { transform: translateY(calc(-100vh - 140px)); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  42% { transform: translateY(0) scale(1.14, .84); animation-timing-function: cubic-bezier(0, .55, .45, 1); }
+  56% { transform: translateY(-90px) scale(.94, 1.06); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  68% { transform: translateY(0) scale(1.08, .92); animation-timing-function: cubic-bezier(0, .55, .45, 1); }
+  77% { transform: translateY(-32px); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  86% { transform: translateY(0) scale(1.04, .96); animation-timing-function: cubic-bezier(0, .55, .45, 1); }
+  93% { transform: translateY(-8px); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  100% { transform: translateY(0) scale(1); }
 }
 @keyframes wsp-ring { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .6); } 100% { box-shadow: 0 0 0 22px rgba(37, 211, 102, 0); } }
-.wsp-bounce { animation: wsp-bounce 1.5s cubic-bezier(.28, .84, .42, 1) both; }
-.wsp-ring { animation: wsp-ring 1.4s ease-out .2s 3; }
+.wsp-btn { transition: transform .2s ease; transform-origin: 50% 100%; }
+.wsp-btn:hover, .wsp-btn:focus-visible { transform: scale(1.05); }
+html[data-wsp="drop"] .wsp-btn { animation: wsp-drop 1.9s .5s both; }
+html[data-wsp="drop"] .wsp-ring { animation: wsp-ring 1.4s ease-out 2.3s 2; }
 .wsp-bubble { opacity: 0; transform: translateY(8px) scale(.96); transition: opacity .35s ease, transform .35s ease; }
 .wsp-bubble-on { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  .wsp-bounce, .wsp-ring { animation: none; }
+  html[data-wsp="drop"] .wsp-btn, html[data-wsp="drop"] .wsp-ring { animation: none; }
   .wsp-bubble { transition: none; }
 }

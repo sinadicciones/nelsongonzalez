@@ -18,26 +18,22 @@ function WaIcon({ className = "" }: { className?: string }) {
 
 /**
  * Botón flotante de WhatsApp con la foto de Nelson.
- * Rebota una sola vez por visita (en la primera página que se abra), con un globo de mensaje.
+ * Una sola vez por visita (la primera página que se abra) cae desde arriba rebotando hasta su lugar y luego muestra un globo de mensaje.
  * Sin animación si la persona prefiere movimiento reducido. Funciona sin JavaScript (es un enlace).
  */
 export function WhatsAppFloat() {
   const path = usePathname();
   const { on: xray } = useXRay();
-  const [intro, setIntro] = useState(false);
   const [bubble, setBubble] = useState(false);
 
+  // El script de abajo marca <html data-wsp="drop"> antes de pintar (sin parpadeo). Aquí solo se
+  // muestra el globo cuando el botón ya aterrizó y se limpia la marca al terminar.
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem(KEY)) return;
-      sessionStorage.setItem(KEY, "1");
-    } catch {
-      return;
-    }
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const start = setTimeout(() => { setIntro(true); setBubble(true); }, 1200);
-    const hide = setTimeout(() => setBubble(false), 8000);
-    return () => { clearTimeout(start); clearTimeout(hide); };
+    if (document.documentElement.dataset.wsp !== "drop") return;
+    const show = setTimeout(() => setBubble(true), 2400);
+    const hide = setTimeout(() => setBubble(false), 9000);
+    const done = setTimeout(() => delete document.documentElement.dataset.wsp, 5600);
+    return () => { clearTimeout(show); clearTimeout(hide); clearTimeout(done); };
   }, []);
 
   const w = site.whatsapp;
@@ -46,6 +42,9 @@ export function WhatsAppFloat() {
   const href = `https://wa.me/${w.number}?text=${encodeURIComponent(w.message)}`;
 
   return (
+    <>
+    {/* Una sola vez por visita: la primera página que se abre. Corre antes de pintar el botón. */}
+    <script dangerouslySetInnerHTML={{ __html: `try{if(!sessionStorage.getItem("${KEY}")){sessionStorage.setItem("${KEY}","1");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.wsp="drop"}}catch(e){}` }} />
     <div className="pointer-events-none fixed bottom-[84px] right-4 z-[90] sm:bottom-5 sm:right-5 flex items-end gap-3" style={{ marginBottom: "env(safe-area-inset-bottom)" }}>
       <div
         aria-hidden
@@ -66,9 +65,9 @@ export function WhatsAppFloat() {
         onMouseLeave={() => setBubble(false)}
         onFocus={() => setBubble(true)}
         onBlur={() => setBubble(false)}
-        className={`pointer-events-auto relative block h-16 w-16 rounded-full shadow-[0_10px_30px_rgba(0,0,0,.55)] transition-transform hover:scale-105 focus-visible:scale-105 md:h-[72px] md:w-[72px] ${intro ? "wsp-bounce" : ""}`}
+        className="wsp-btn pointer-events-auto relative block h-16 w-16 rounded-full shadow-[0_10px_30px_rgba(0,0,0,.55)] md:h-[72px] md:w-[72px]"
       >
-        {intro && <span aria-hidden className="wsp-ring absolute inset-0 rounded-full" />}
+        <span aria-hidden className="wsp-ring absolute inset-0 rounded-full" />
         <span className="absolute inset-0 overflow-hidden rounded-full border-2 border-[#25D366] bg-coal">
           <Image src="/nelson/avatar-wsp.webp" alt="" width={72} height={72} className="h-full w-full object-cover" />
         </span>
@@ -78,5 +77,6 @@ export function WhatsAppFloat() {
         <span className="absolute right-0 top-0 h-3.5 w-3.5 rounded-full bg-lime ring-2 ring-ink" aria-hidden />
       </a>
     </div>
+    </>
   );
 }
