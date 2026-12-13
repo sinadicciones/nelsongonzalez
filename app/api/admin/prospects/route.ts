@@ -25,6 +25,17 @@ const MESSAGES: Record<string, string> = {
 
 /** Escanea un sitio y guarda el prospecto. Solo para la sesión del panel. */
 export async function POST(req: Request) {
+  try {
+    return await handle(req);
+  } catch (e) {
+    // Panel privado: se muestra la causa para poder corregirla (nunca incluye claves).
+    const detail = String((e as Error)?.message ?? e).replace(/apikey=[^&\s]+/gi, "apikey=***").slice(0, 240);
+    console.error("[prospect] error inesperado", detail);
+    return json({ error: "error", message: "Error inesperado al escanear.", detail }, 500);
+  }
+}
+
+async function handle(req: Request) {
   if (!adminRequest(req)) return json({ error: "sesion" }, 401);
   if (!sameOrigin(req)) return json({ error: "origen" }, 403);
   if (!configured().zenrows) return json({ error: "config", message: "Falta ZENROWS_API_KEY en Vercel." }, 503);
@@ -59,7 +70,7 @@ export async function POST(req: Request) {
   analysis ??= { business: { name: scanned.fp.domain, what: "", audience: "", sector: "", country: "" }, summary: "", opportunities: cands.slice(0, 5).map((c) => ({ ...c, why: c.evidence })), angle: "" };
 
   const [row] = (await db()`insert into prospects (url, domain, contact_name, contact_email, notes, fingerprint, analysis, credits)
-    values (${url}, ${scanned.fp.domain}, ${contactName}, ${contactEmail}, ${notes}, ${JSON.stringify(scanned.fp)}::jsonb, ${JSON.stringify(analysis)}::jsonb, ${scanned.credits})
+    values (${url}, ${scanned.fp.domain}, ${contactName}, ${contactEmail}, ${notes}, ${JSON.stringify(scanned.fp)}::jsonb, ${JSON.stringify(analysis)}::jsonb, ${Math.round(scanned.credits) || 0})
     returning id`) as { id: number }[];
   return json({ id: row.id, fingerprint: scanned.fp, analysis, candidates: cands, credits: scanned.credits, aiError });
 }

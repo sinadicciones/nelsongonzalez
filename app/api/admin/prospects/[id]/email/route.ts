@@ -39,6 +39,8 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
     return json({ email, contactEmail });
   } catch (e) {
     const code = e instanceof AiError ? e.code : "error";
-    return json({ error: code, message: code === "ocupado" ? "Gemini está ocupado o sin cuota. Intenta en un minuto." : "No se pudo generar el email.", detail: e instanceof AiError ? e.detail : "" }, 502);
+    const detail = e instanceof AiError ? e.detail : String((e as Error)?.message ?? "").slice(0, 240);
+    if (!(e instanceof AiError)) console.error("[prospect] email", detail);
+    return json({ error: code, message: code === "ocupado" ? "Gemini está ocupado o sin cuota. Intenta en un minuto." : "No se pudo generar el email.", detail }, 502);
   }
 }

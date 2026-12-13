@@ -36,7 +36,8 @@ async function zenrows(url: string, signal: AbortSignal) {
     // Solo se registra el estado y el código de ZenRows: nunca la clave (va en la URL de la petición, no en la respuesta).
     const code = body.trimStart().startsWith("{") ? (body.match(/"code"\s*:\s*"([\w.-]{1,40})"/)?.[1] ?? "") : "";
     if (res.ok && !looksBlocked(body)) {
-      credits += Number(res.headers.get("x-request-cost")) || a.credits;
+      // Créditos según la tabla de ZenRows (el header de costo puede venir en otra unidad o con decimales).
+      credits += a.credits;
       return { html: body, credits, fetchedWith: a.label, status: Number(res.headers.get("zr-status")) || res.status };
     }
     if (res.ok) credits += a.credits;
