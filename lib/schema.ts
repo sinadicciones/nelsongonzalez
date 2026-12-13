@@ -25,6 +25,12 @@ export const personSchema = () => ({
   ...(site.portrait.src ? { image: `${site.url}${site.portrait.src}` } : {}),
   ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
   ...(site.contactEmail ? { email: `mailto:${site.contactEmail}` } : {}),
+  /** Ciudad y país ya publicados en el encabezado del sitio (sin dirección exacta). */
+  address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: "CL" },
+  workLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: "CL" } },
+  ...(site.contactEmail
+    ? { contactPoint: { "@type": "ContactPoint", contactType: "recruiting", email: site.contactEmail, url: `${site.url}/contacto`, availableLanguage: ["es"] } }
+    : {}),
 });
 
 export const websiteSchema = () => ({

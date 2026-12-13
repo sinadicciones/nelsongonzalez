@@ -1,0 +1,241 @@
+import { howToCall, whenToUse } from "@/content/agents";
+import { labModules } from "@/content/lab";
+import { leadershipTeam, ninetyDays, pillars } from "@/content/leadership";
+import { metrics, type Metric } from "@/content/metrics";
+import { privacyNote, STORED } from "@/content/privacy";
+import { getProject, projects } from "@/content/projects";
+import { publicRoutes, site } from "@/content/site";
+import { areas, tools } from "@/content/skills";
+import { chapters } from "@/content/timeline";
+
+/**
+ * Versión Markdown de cada página para agentes de IA (negociación con `Accept: text/markdown`).
+ * Se genera desde los mismos archivos de contenido que el HTML: misma información, sin diseño.
+ */
+
+const u = (p: string) => `${site.url}${p === "/" ? "" : p}`;
+const link = (label: string, p: string) => `[${label}](${u(p)})`;
+
+const metricValue = (m: Metric) =>
+  `${m.approx ? "≈ " : ""}${m.prefix ?? ""}${m.value.toLocaleString("es-CL")}${m.valueMax ? `–${m.valueMax.toLocaleString("es-CL")}` : ""}${m.suffix ?? ""}`;
+
+const metricLine = (m: Metric) =>
+  `- **${metricValue(m)}** ${m.label} — ${m.project}. Periodo: ${m.period}. Fuente: ${m.source}. Estado: ${m.verification}.${m.note ? ` ${m.note}` : ""}`;
+
+const footer = () =>
+  [
+    "---",
+    "",
+    `Fuente: ${site.name} · ${site.person}. Versión Markdown para agentes; la versión HTML está en la misma URL.`,
+    `Más contexto: ${link("llms.txt", "/llms.txt")} · ${link("llms-full.txt", "/llms-full.txt")} · ${link("sitemap", "/sitemap.xml")}`,
+  ].join("\n");
+
+const doc = (title: string, intro: string, body: string[]) => [`# ${title}`, "", `> ${intro}`, "", ...body, "", footer(), ""].join("\n");
+
+function home() {
+  return doc(site.person, site.description, [
+    `**${site.role}.** ${site.tagline}`,
+    "",
+    `- País: ${site.country}`,
+    `- Disponibilidad: ${site.availability.open ? site.availability.label : "no indicada"}`,
+    `- Cargos que busca: ${site.targetRoles.join(", ")}`,
+    `- Especialidades: ${site.knowsAbout.join(", ")}`,
+    site.contactEmail ? `- Contacto: ${site.contactEmail} · ${link("Solicitar entrevista", "/entrevista")}` : `- Contacto: ${link("Solicitar entrevista", "/entrevista")}`,
+    "",
+    "## Cifras principales (reportadas por Nelson, ninguna auditada)",
+    "",
+    ...metrics.filter((m) => ["M-001", "M-002", "M-003", "M-004", "M-005", "M-011"].includes(m.id)).map(metricLine),
+    "",
+    "## Proyectos insignia",
+    "",
+    ...projects.filter((p) => p.tier === "insignia").map((p) => `- ${link(p.name, `/proyectos/${p.slug}`)}: ${p.summary}`),
+    "",
+    "## Cuándo usar este sitio (para agentes)",
+    "",
+    ...whenToUse.map((w) => `- **${w.job}**: ${w.detail} → ${u(w.path)}`),
+    "",
+    "## Cómo consultarlo",
+    "",
+    ...howToCall.map((h) => `- ${h}`),
+    "",
+    "## Páginas",
+    "",
+    ...publicRoutes.filter((r) => r.path !== "/").map((r) => `- ${u(r.path)}`),
+  ]);
+}
+
+function about() {
+  return doc(`¿Quién es ${site.person}?`, site.description, [
+    `- Nombre: ${site.person}`,
+    `- País: ${site.country}`,
+    "- Formación: Diseño y Diseño y Programación Multimedia (INACAP)",
+    "- Experiencia: ≈ 15 años en marketing digital (desde ≈ 2011)",
+    `- Especialidades: ${site.knowsAbout.join(", ")}`,
+    `- Busca: ${site.targetRoles.join(", ")}`,
+    `- Perfiles: ${site.sameAs.join(", ")}`,
+    "",
+    "## Las 13 cifras, con su ficha",
+    "",
+    "Histórica: ocurrió en un periodo pasado. Reportada: informada por Nelson, con evidencia pendiente de adjuntar. Ninguna cifra se presenta como auditada.",
+    "",
+    ...metrics.map(metricLine),
+  ]);
+}
+
+function trajectory() {
+  return doc("Trayectoria", "El marketing ha evolucionado. Nelson también: de los primeros sitios web a la IA aplicada y la inteligencia comercial.", chapters.flatMap((c) => [
+    `## ${c.n}. ${c.title}${c.period ? ` (${c.period})` : ""}`,
+    "",
+    c.summary,
+    "",
+    ...c.body.map((b) => `${b}\n`),
+    ...(c.projects?.length ? [`Proyectos: ${c.projects.map((p) => link(p.label, p.href)).join(", ")}`, ""] : []),
+  ]));
+}
+
+function projectList() {
+  return doc("Proyectos", "De la idea al negocio: nueve proyectos propios, cada uno con su caso documentado.", projects.map(
+    (p) => `- ${link(p.name, `/proyectos/${p.slug}`)} (${p.domain}) — ${p.category}. ${p.summary} Estado: ${p.status}. Rol: ${p.role}.`,
+  ));
+}
+
+function project(slug: string) {
+  const p = getProject(slug);
+  if (!p) return null;
+  return doc(p.name, p.summary, [
+    `- Sitio: ${p.url}${p.urlNote ? ` (${p.urlNote})` : ""}`,
+    `- Categoría: ${p.category}`,
+    `- Estado: ${p.status}`,
+    `- Relación: ${p.relation}`,
+    `- Rol de Nelson: ${p.role}`,
+    `- Fecha de creación: ${p.createdAt ?? "pendiente de confirmar"}`,
+    "",
+    `## ${p.headline}`,
+    "",
+    `**Problema.** ${p.problem}`,
+    "",
+    `**Oportunidad.** ${p.opportunity}`,
+    "",
+    `**Propuesta de valor.** ${p.valueProp}`,
+    "",
+    `**Solución.** ${p.solution}`,
+    "",
+    "## Aporte de Nelson",
+    "",
+    ...p.contribution.map((c) => `- ${c}`),
+    ...(p.commercial ? ["", `**Estrategia comercial.** ${p.commercial}`] : []),
+    ...(p.monetization ? ["", `**Monetización.** ${p.monetization}`] : []),
+    "",
+    `**Skills:** ${p.skills.join(", ")}`,
+    ...(p.reportedResults.length ? ["", "## Resultados reportados por Nelson (sin evidencia adjunta)", "", ...p.reportedResults.map((r) => `- ${r.value} ${r.label}`)] : []),
+    ...(p.publishedFacts.length ? ["", "## Datos publicados por el proyecto (no son logros personales)", "", ...p.publishedFacts.map((f) => `- ${f.value} ${f.label} (fuente: ${f.source}, revisado ${f.checkedAt})`)] : []),
+    ...(p.learnings ? ["", `**Aprendizajes.** ${p.learnings}`] : []),
+  ]);
+}
+
+function skills() {
+  return doc("Skills", "Diez áreas de competencia. Los niveles son autoevaluados por Nelson; las certificaciones aparecerán solo cuando estén respaldadas.", areas.flatMap((a) => {
+    const t = tools.filter((x) => x.area === a.name);
+    return t.length ? [`## ${a.name}`, "", a.blurb, "", ...t.map((x) => `- ${x.name}: ${x.level}`), ""] : [];
+  }));
+}
+
+function leadership() {
+  return doc("Liderazgo", "Liderar personas, no solamente proyectos.", [
+    `- Liderazgo directo: ${leadershipTeam.direct}`,
+    `- Coordinación indirecta: ${leadershipTeam.indirect}`,
+    `- ${leadershipTeam.source}`,
+    "",
+    "## Principios",
+    "",
+    ...pillars.map(([t, d]) => `- **${t}**: ${d}`),
+    "",
+    "## Los primeros 90 días",
+    "",
+    ...ninetyDays.flatMap((p) => [`### ${p.range} · ${p.verb}`, "", p.body, "", ...p.out.map((o) => `- ${o}`), ""]),
+  ]);
+}
+
+function lab() {
+  return doc("Laboratorio", "El marketing como sistema. Cada módulo indica si es real, está en prueba, es una demostración (datos ficticios) o está planificado.", [
+    ...labModules.map((m) => `- **${m.label}** [${m.status}]: ${m.what}${m.href && !m.href.startsWith("#") ? ` → ${u(m.href.split("#")[0])}` : ""}`),
+    "- **Asistente con IA** [En prueba]: responde preguntas sobre Nelson usando solo el contenido del sitio → " + u("/lab/asistente"),
+  ]);
+}
+
+function labPage(path: string) {
+  const m = labModules.find((x) => x.href?.split("#")[0] === path) ?? (path === "/lab/asistente" ? { label: "Asistente con IA", what: "Responde preguntas sobre Nelson usando solo el contenido del sitio.", status: "En prueba" } : null);
+  if (!m) return null;
+  return doc(m.label, m.what, [
+    `Estado: ${m.status}. Esta página es interactiva; la versión HTML en ${u(path)} contiene la experiencia completa.`,
+    "",
+    "Las demostraciones del laboratorio usan ejemplos ficticios y no son resultados reales.",
+  ]);
+}
+
+function contact() {
+  return doc("Contacto", "Si tu empresa piensa diferente, probablemente hacemos match.", [
+    site.contactEmail ? `- Correo: ${site.contactEmail}` : "- Correo: pendiente de confirmar",
+    `- LinkedIn: ${site.linkedin}`,
+    `- Solicitar una entrevista: ${u("/entrevista")}`,
+    `- Calendario: ${site.bookingUrl ?? "aún no publicado"}`,
+    "",
+    "## Cargos que busca",
+    "",
+    ...site.targetRoles.map((r) => `- ${r}`),
+  ]);
+}
+
+function interview() {
+  return doc("Solicitar una entrevista", "Formulario en dos pasos para proponer una conversación con Nelson.", [
+    `El formulario está en ${u("/entrevista")} y requiere un navegador. Confirma automáticamente la recepción por correo.`,
+    site.contactEmail ? `Alternativa directa: ${site.contactEmail}.` : "",
+  ]);
+}
+
+function privacy() {
+  return doc("Privacidad", "Tus datos no son parte del experimento.", [
+    privacyNote,
+    "",
+    "## Qué se guarda y para qué",
+    "",
+    ...STORED.map((s) => `- **${s.what}**: ${s.data} Para: ${s.why}`),
+  ]);
+}
+
+export function notFoundMarkdown(path: string) {
+  return [
+    "# 404 · Página no encontrada",
+    "",
+    `> La ruta \`${path}\` no existe en ${site.name}.`,
+    "",
+    "Puede que la dirección esté mal escrita o que la página haya cambiado de ruta. Para encontrar lo que buscas:",
+    "",
+    `- Índice para agentes: ${u("/llms.txt")}`,
+    `- Mapa del sitio: ${u("/sitemap.xml")}`,
+    `- Inicio: ${u("/")}`,
+    `- Proyectos: ${u("/proyectos")}`,
+    "",
+  ].join("\n");
+}
+
+/** Markdown de una ruta pública, o null si la ruta no existe (→ 404). */
+export function markdownFor(rawPath: string): string | null {
+  const path = rawPath.replace(/\/+$/, "") || "/";
+  switch (path) {
+    case "/": return home();
+    case "/sobre-mi": return about();
+    case "/trayectoria": return trajectory();
+    case "/proyectos": return projectList();
+    case "/skills": return skills();
+    case "/liderazgo": return leadership();
+    case "/lab": return lab();
+    case "/contacto": return contact();
+    case "/entrevista": return interview();
+    case "/privacidad": return privacy();
+    case "/insights": return doc("Insights", "Este experimento está en preparación: artículos con autor, fecha, fuentes y revisión editorial.", ["Todavía no hay artículos publicados."]);
+  }
+  if (path.startsWith("/proyectos/")) return project(path.slice("/proyectos/".length));
+  if (path.startsWith("/lab/")) return labPage(path);
+  return null;
+}

@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { getBrief } from "@/content/briefs";
 import { track } from "@/lib/track";
 
-type Tab = "brief" | "esqueleto" | "seo";
+type Tab = "brief" | "esqueleto" | "seo" | "ia";
 type Node = { id: string; name: string; status: string };
 type Heading = { level: number; text: string; el: HTMLElement };
 type Seo = {
@@ -27,8 +27,70 @@ type Seo = {
 const TABS: { id: Tab; label: string }[] = [
   { id: "brief", label: "Brief" },
   { id: "esqueleto", label: "Esqueleto" },
-  { id: "seo", label: "SEO en vivo" },
+  { id: "seo", label: "SEO" },
+  { id: "ia", label: "IA · GEO" },
 ];
+
+type Agent = {
+  md: { ok: boolean; status: number; type: string; vary: boolean; words: number; title: string };
+  llms: { ok: boolean; whenToUse: boolean };
+  full: boolean;
+  bots: { search: string[]; training: string[] };
+  lang: string;
+  canonicalHost: boolean;
+  entity: { person: boolean; knowsAbout: number; sameAs: number; contact: boolean; faq: boolean; profile: boolean };
+};
+
+const SEARCH_BOTS = ["OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Claude-SearchBot", "Claude-User", "Googlebot", "Bingbot"];
+const TRAINING_BOTS = ["GPTBot", "ClaudeBot", "Google-Extended", "CCBot"];
+
+/** Lo que ve un agente de IA en esta URL: se consulta en vivo, igual que lo haría el agente. */
+async function readAgent(path: string): Promise<Agent> {
+  const get = (u: string, accept?: string) => fetch(u, { headers: accept ? { Accept: accept } : {}, cache: "no-store" }).catch(() => null);
+  const [md, llms, full, robots] = await Promise.all([get(path, "text/markdown"), get("/llms.txt"), get("/llms-full.txt"), get("/robots.txt")]);
+  const mdText = md ? await md.text() : "";
+  const llmsText = llms?.ok ? await llms.text() : "";
+  const robotsText = robots?.ok ? await robots.text() : "";
+  // Agrupa robots.txt por bloques de user-agent y mira si el bloque permite "/".
+  const allowed = (bot: string) => {
+    const blocks = robotsText.split(/\n\s*\n/);
+    const b = blocks.find((x) => new RegExp(`^user-agent:\\s*${bot}\\s*$`, "im").test(x)) ?? blocks.find((x) => /^user-agent:\s*\*\s*$/im.test(x)) ?? "";
+    return !/^disallow:\s*\/\s*$/im.test(b);
+  };
+  const nodes: Record<string, unknown>[] = [];
+  document.querySelectorAll('script[type="application/ld+json"]').forEach((s) => {
+    const walk = (n: unknown): void => {
+      if (Array.isArray(n)) return n.forEach(walk);
+      if (n && typeof n === "object") { nodes.push(n as Record<string, unknown>); Object.values(n).forEach(walk); }
+    };
+    try { walk(JSON.parse(s.textContent || "{}")); } catch {}
+  });
+  const person = nodes.find((n) => n["@type"] === "Person" && n.knowsAbout);
+  const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href;
+  return {
+    md: {
+      ok: !!md?.ok && (md.headers.get("content-type") ?? "").includes("text/markdown"),
+      status: md?.status ?? 0,
+      type: (md?.headers.get("content-type") ?? "—").split(";")[0],
+      vary: /accept/i.test(md?.headers.get("vary") ?? ""),
+      words: mdText.split(/\s+/).filter(Boolean).length,
+      title: mdText.match(/^#\s+(.+)$/m)?.[1] ?? "—",
+    },
+    llms: { ok: !!llms?.ok, whenToUse: /when to use/i.test(llmsText) },
+    full: !!full?.ok,
+    bots: { search: SEARCH_BOTS.filter(allowed), training: TRAINING_BOTS.filter((b) => !allowed(b)) },
+    lang: document.documentElement.lang || "—",
+    canonicalHost: !!canonical && new URL(canonical).host === location.host,
+    entity: {
+      person: !!person,
+      knowsAbout: Array.isArray(person?.knowsAbout) ? (person!.knowsAbout as unknown[]).length : 0,
+      sameAs: Array.isArray(person?.sameAs) ? (person!.sameAs as unknown[]).length : 0,
+      contact: !!person?.contactPoint,
+      faq: nodes.some((n) => n["@type"] === "FAQPage"),
+      profile: nodes.some((n) => n["@type"] === "ProfilePage"),
+    },
+  };
+}
 
 /** Lee la página real: nada de lo técnico está escrito a mano. */
 function readSeo(): Seo {
@@ -77,6 +139,7 @@ export function XRayHUD({ on }: { on: boolean }) {
   const [heads, setHeads] = useState<Heading[]>([]);
   const [active, setActive] = useState<string | null>(null);
   const [seo, setSeo] = useState<Seo | null>(null);
+  const [agent, setAgent] = useState<Agent | null>(null);
   const [depth, setDepth] = useState(0);
 
   useEffect(() => {
@@ -99,6 +162,8 @@ export function XRayHUD({ on }: { on: boolean }) {
           .map((h) => ({ level: Number(h.tagName[1]), text: h.innerText.trim().replace(/\s+/g, " "), el: h })),
       );
       setSeo(readSeo());
+      setAgent(null);
+      readAgent(path).then(setAgent).catch(() => {});
       const io = new IntersectionObserver(
         (entries) => entries.forEach((e) => e.isIntersecting && setActive((e.target as HTMLElement).dataset.xrayId ?? null)),
         { rootMargin: "-45% 0px -45% 0px" },
@@ -168,7 +233,7 @@ export function XRayHUD({ on }: { on: boolean }) {
 
             {open && (
               <>
-                <div role="tablist" aria-label="Capas del X-Ray" className="grid grid-cols-3 border-b border-lime/20">
+                <div role="tablist" aria-label="Capas del X-Ray" className="grid grid-cols-4 border-b border-lime/20">
                   {TABS.map((t) => (
                     <button
                       key={t.id}
@@ -294,6 +359,32 @@ export function XRayHUD({ on }: { on: boolean }) {
                             <p className="mb-2 uppercase tracking-[0.14em] text-lime/70">Datos estructurados (JSON-LD)</p>
                             <Chips items={seo.schema} />
                           </div>
+                        </div>
+                      )}
+                      {tab === "ia" && (
+                        <div className="space-y-4">
+                          <p className="leading-relaxed text-mute">GEO y preparación para agentes: lo que reciben ChatGPT, Claude o Perplexity cuando leen esta URL. Consultado en vivo.</p>
+                          {!agent ? (
+                            <p className="text-mute">Consultando como agente…</p>
+                          ) : (
+                            <>
+                              <Check ok={agent.md.ok && agent.md.vary} k="Markdown" v={agent.md.ok ? `${agent.md.type} · ${agent.md.words.toLocaleString("es-CL")} palabras${agent.md.vary ? " · Vary: Accept" : " · falta Vary"}` : `no disponible (${agent.md.status})`} />
+                              <Check ok={agent.llms.ok && agent.llms.whenToUse} k="llms.txt" v={agent.llms.ok ? (agent.llms.whenToUse ? "con guía «cuándo usar»" : "sin guía «cuándo usar»") : "no encontrado"} />
+                              <Check ok={agent.full} k="llms-full.txt" v={agent.full ? "todos los hechos en un archivo" : "no encontrado"} />
+                              <Check ok={agent.bots.search.length > 0} k="Bots de búsqueda IA" v={`permitidos: ${agent.bots.search.join(", ") || "ninguno"}`} />
+                              <Check ok k="Entrenamiento" v={agent.bots.training.length ? `bloqueado: ${agent.bots.training.join(", ")}` : "permitido"} />
+                              <Check ok={agent.entity.person} k="Entidad" v={agent.entity.person ? `Person · ${agent.entity.knowsAbout} temas · ${agent.entity.sameAs} perfiles` : "sin Person en JSON-LD"} />
+                              <Check ok={agent.entity.contact} k="Contacto" v={agent.entity.contact ? "contactPoint + dirección (ciudad)" : "sin contactPoint"} />
+                              <Check ok={agent.lang !== "—"} k="Idioma" v={agent.lang} />
+                              <Check ok={agent.canonicalHost} k="Canonical" v={agent.canonicalHost ? "coincide con el dominio servido" : "apunta a otro host (revisar dominio principal)"} />
+                              <Check ok k="Respuestas citables" v={[agent.entity.faq && "FAQPage", agent.entity.profile && "ProfilePage"].filter(Boolean).join(" · ") || "en esta página no"} />
+                              <div>
+                                <p className="mb-2 uppercase tracking-[0.14em] text-lime/70">Lo que lee el agente</p>
+                                <p className="text-paper/85">«{agent.md.title}»</p>
+                                <a className="mt-2 inline-block text-lime underline underline-offset-4" href={`${path === "/" ? "/index" : path}.md`} target="_blank" rel="noopener">Abrir versión Markdown ↗</a>
+                              </div>
+                            </>
+                          )}
                         </div>
                       )}
                     </motion.div>

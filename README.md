@@ -151,3 +151,12 @@ Estado: **en prueba** hasta validarlo con la clave real en producción.
 - **API:** `POST /api/assistant` (Claude vía `@anthropic-ai/sdk`, streaming de texto plano). Prompt caching sobre las reglas + base de conocimiento (deterministas). Fallback del servidor ante rechazos.
 - **Costo:** 10 preguntas / 10 min y 30 / día por visitante (hash de IP), tope global diario `ASSISTANT_DAILY_CAP` (200 por defecto), máximo 2.000 tokens de salida por respuesta, preguntas de hasta 500 caracteres e historial de 8 mensajes. La tabla `assistant_log` guarda solo tokens y estado, nunca el texto.
 - **Variables:** `ANTHROPIC_API_KEY` (obligatoria), `ASSISTANT_DAILY_CAP`, `ASSISTANT_DISABLED=1` para apagarlo. `GET /api/health` muestra `configured.assistant`.
+
+## Preparación para agentes de IA (GEO)
+
+- **Markdown por negociación** (`proxy.ts` + `/api/md`): cualquier página pedida con `Accept: text/markdown` responde Markdown (`Content-Type: text/markdown`, `Vary: Accept`) desde el mismo contenido (`lib/agent-markdown.ts`). También `/ruta.md` e `/index.md`. Rutas inexistentes: 404 con cuerpo Markdown que enlaza a llms.txt y al sitemap. Los navegadores siguen recibiendo HTML.
+- **llms.txt** con secciones «When to use» y «How to use» (`content/agents.ts`) y **llms-full.txt** con todos los hechos del sitio.
+- **JSON-LD**: Person con `contactPoint` (recruiting) y `address` (solo ciudad y país, ya publicados).
+- **Rutas estándar**: `/about`, `/contact`, `/privacy` redirigen (308) a las páginas en español.
+- **Marketing X-Ray → pestaña «IA · GEO»**: consulta en vivo lo que recibe un agente en cada URL.
+- **Pruebas**: `npm test` (negociación de Accept) y `npm run check:agents -- https://nelsongonzalez.online` (verifica todos los endpoints de un despliegue).

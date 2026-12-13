@@ -11,6 +11,8 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://nelsongonzalez.online").replace(/\/$/, ""),
   locale: "es_CL",
   country: "Chile",
+  /** Ciudad publicada en el encabezado. */
+  city: "Santiago",
   role: "Marketing Executive · Growth · Data · AI Innovation",
   title: "Nelson González Rodríguez | Marketing Digital, Growth e IA",
   description:

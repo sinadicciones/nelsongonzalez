@@ -1,5 +1,6 @@
 import { site } from "@/content/site";
 import { projects } from "@/content/projects";
+import { howToCall, whenToUse } from "@/content/agents";
 
 export const dynamic = "force-static";
 
@@ -11,6 +12,16 @@ export function GET() {
 > ${site.description}
 
 Sitio personal y portafolio profesional de ${site.person} (Chile). Las cifras del sitio indican su origen: «reportada por Nelson» (evidencia pendiente) o fuente pública con fecha. Las demostraciones usan datos ficticios y están marcadas como tales.
+
+## When to use · Cuándo consultar este sitio
+
+${whenToUse.map((w) => `- [${w.job}](${u(w.path)}): ${w.detail}`).join("\n")}
+
+## How to use · Cómo consultarlo
+
+${howToCall.map((h) => `- ${h}`).join("\n")}
+- [Texto completo para agentes](${u("/llms-full.txt")}): todos los hechos del sitio en un solo archivo.
+- [Portada en Markdown](${u("/index.md")}): equivalente a pedir ${site.url} con \`Accept: text/markdown\`.
 
 ## Páginas principales
 
@@ -33,11 +44,16 @@ ${projects.map((p) => `- [${p.name}](${u(`/proyectos/${p.slug}`)}): ${p.summary}
 
 ## Busca
 
-${site.targetRoles.map((r) => `- ${r}`).join("\n")}
+${site.targetRoles.map((r) => `- [${r}](${u("/contacto")}): cargo objetivo`).join("\n")}
 
 ## Perfiles
 
-${site.sameAs.map((s) => `- ${s}`).join("\n")}
+${site.sameAs.map((s) => `- [LinkedIn](${s}): perfil profesional verificado`).join("\n")}
+
+## Optional
+
+- [Privacidad](${u("/privacidad")}): qué datos guarda el sitio y para qué.
+- [Mapa del sitio](${u("/sitemap.xml")}): todas las URL indexables.
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }
