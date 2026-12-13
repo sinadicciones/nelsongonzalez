@@ -12,6 +12,7 @@ export const ALLOWED_EVENTS = [
   "meeting_started", "meeting_calendar_load", "meeting_booked", "lead_started", "lead_step", "lead_submitted",
   "business_diagnosis_started", "business_diagnosis_completed", "pillar_focus", "ecosystem_industry",
   "tool_click", "growth_asset_open", "growth_filter", "geo_audit_started", "geo_audit_scanned", "geo_audit_completed",
+  "whatsapp_click",
 ] as const;
 
 /** Propiedades que se guardan (el resto se descarta). Nunca datos personales. */

@@ -126,3 +126,24 @@ html[data-xray="on"] main a[href^="http"]:not([href*="nelsongonzalez"]) { text-d
 /* Radar de señales: gira sobre el centro del SVG, no sobre la cuña. */
 @keyframes radar-spin { to { transform: rotate(360deg); } }
 .radar-sweep { transform-box: view-box; transform-origin: 50% 50%; animation: radar-spin 6s linear infinite; }
+
+/* Botón flotante de WhatsApp: rebote una sola vez por visita (la clase se pone desde JS). */
+@keyframes wsp-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  12% { transform: translateY(0) scale(1.08, .92); }
+  26% { transform: translateY(-28px) scale(.96, 1.05); }
+  42% { transform: translateY(0) scale(1.06, .94); }
+  55% { transform: translateY(-14px); }
+  68% { transform: translateY(0) scale(1.03, .97); }
+  80% { transform: translateY(-5px); }
+  90% { transform: translateY(0); }
+}
+@keyframes wsp-ring { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .6); } 100% { box-shadow: 0 0 0 22px rgba(37, 211, 102, 0); } }
+.wsp-bounce { animation: wsp-bounce 1.5s cubic-bezier(.28, .84, .42, 1) both; }
+.wsp-ring { animation: wsp-ring 1.4s ease-out .2s 3; }
+.wsp-bubble { opacity: 0; transform: translateY(8px) scale(.96); transition: opacity .35s ease, transform .35s ease; }
+.wsp-bubble-on { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .wsp-bounce, .wsp-ring { animation: none; }
+  .wsp-bubble { transition: none; }
+}

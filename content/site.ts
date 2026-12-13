@@ -51,6 +51,12 @@ export const site = {
   bookingUrl: "https://cal.com/nelson-gonzalez-rodriguez/30min" as string | null,
   /** Enlace del evento en Cal.com (usuario/evento), para el calendario embebido. */
   calLink: "nelson-gonzalez-rodriguez/30min" as string | null,
+  /** WhatsApp público (confirmado por Nelson). `number` sin «+» ni espacios, para wa.me. */
+  whatsapp: {
+    number: "56939014212",
+    display: "+56 9 3901 4212",
+    message: "Hola Nelson, quisiera consultar por un proyecto.",
+  } as { number: string; display: string; message: string } | null,
   /** Correo público de contacto (confirmado por Nelson). */
   contactEmail: "contratame@nelsongonzalez.online" as string | null,
   /**

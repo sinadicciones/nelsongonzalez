@@ -37,6 +37,7 @@ function build() {
     "",
     "# Contacto",
     site.contactEmail ? `Correo público: ${site.contactEmail}` : null,
+    site.whatsapp ? `WhatsApp: ${site.whatsapp.display} (https://wa.me/${site.whatsapp.number}); hay un botón flotante de WhatsApp en todo el sitio.` : null,
     `LinkedIn: ${site.linkedin}`,
     "Agendar una reunión de 30 minutos (CTA principal): /agendar-reunion (calendario de Cal.com, sujeto a disponibilidad; videollamada o presencial en Santiago o Viña del Mar si es posible).",
     site.careerOpportunities.open ? "Oportunidades profesionales (incorporación permanente): /entrevista." : null,
