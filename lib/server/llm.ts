@@ -30,7 +30,9 @@ function httpError(provider: string, status: number, body: string): AiError {
   // Solo se registra el estado y el tipo de error, nunca la clave ni el contenido del usuario.
   const kinds = [...body.matchAll(/"(?:status|type|code|reason|quotaId|quotaValue)"\s*:\s*"([\w.-]{1,80})"/g)].map((m) => m[1]);
   const kind = [...new Set(kinds)].slice(0, 5).join(" ");
-  const detail = `${provider} ${status} ${kind}`.trim();
+  // En 403 se agrega el inicio del mensaje de Google (sin números de proyecto ni claves) para saber qué permiso falta.
+  const msg = status === 403 ? (body.match(/"message"\s*:\s*"([^"]{1,160})/)?.[1] ?? "").replace(/projects?\/[\w-]+|\d{6,}|AIza[\w-]+/g, "…").slice(0, 110) : "";
+  const detail = `${provider} ${status} ${kind}${msg ? ` · ${msg}` : ""}`.trim();
   console.warn(`[${provider}] ${status} ${kind}`);
   return new AiError(status === 429 ? "ocupado" : "error", detail);
 }
@@ -97,7 +99,7 @@ function discoverGemini(): Promise<string[]> {
   return geminiFound;
 }
 
-const RETRY = new Set([404, 429, 500, 503]);
+const RETRY = new Set([403, 404, 429, 500, 503]);
 async function geminiPost(method: string, body: unknown, signal: AbortSignal) {
   const send = (model: string) => fetch(`${GEMINI}/models/${encodeURIComponent(model)}:${method}`, {
     method: "POST",
@@ -108,7 +110,7 @@ async function geminiPost(method: string, body: unknown, signal: AbortSignal) {
   const first = geminiWorking || env.geminiModel;
   let res = await send(first);
   if (!RETRY.has(res.status)) { if (res.ok) geminiWorking = first; return res; }
-  // 404: el modelo no existe para esta clave; 429: sin cuota; 500/503: saturado. Se prueban los disponibles.
+  // 403: la clave no tiene permiso para ese modelo; 404: no existe; 429: sin cuota; 500/503: saturado. Se prueban los disponibles.
   let worst = res.status === 429 ? res : null;
   console.warn(`[gemini] ${first} → ${res.status}`);
   for (const model of (await discoverGemini()).filter((m) => m !== first)) {
