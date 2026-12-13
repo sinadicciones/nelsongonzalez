@@ -3,7 +3,7 @@
 Portafolio ejecutivo de **Nelson González Rodríguez**: marketing digital, growth, data e IA.
 Este no es un currículum. Es una campaña de marketing.
 
-**Dominio objetivo:** nelsongonzalez.online · **Estado:** Fase 3 (Medición) y Fase 4 (Automatización)
+**Dominio objetivo:** nelsongonzalez.online · **Estado:** Fase 3 (Medición), Fase 4 (Automatización) y Fase 5 (Asistente con IA, en prueba)
 
 ## Stack
 
@@ -140,3 +140,14 @@ Estado: **en prueba** hasta acumular datos reales en producción.
 - **GA4 opcional:** con `NEXT_PUBLIC_GA_ID` se carga gtag solo tras el consentimiento (publicidad denegada).
 - **Panel público** `/lab/resultados` (ISR cada 10 min): resultado de EXP-001 con prueba z de dos proporciones y regla de decisión fijada de antemano (≥ 200 sesiones por variante y p < 0,05), funnel de la automatización, páginas e interacciones.
 - **Excluir tus visitas:** abre el sitio una vez con `?interno=1` (se recuerda en ese navegador; `?interno=0` lo revierte). Las vistas forzadas `?variante=A|B` no cuentan para el experimento.
+
+## Funcionalidades de la Fase 5 · Asistente con IA
+
+Estado: **en prueba** hasta validarlo con la clave real en producción.
+
+- **Página** `/lab/asistente` (indexable; el contenido explicativo se ve sin JavaScript) y módulo «Asistente con IA» en `/lab`.
+- **Fuente única:** `lib/server/knowledge.ts` genera la base de conocimiento desde `content/*.ts` (perfil, trayectoria, proyectos, cifras con su estado de verificación, skills, liderazgo y módulos del laboratorio). Si un dato no está en el contenido, el asistente responde que el sitio no lo publica.
+- **Reglas:** no inventa cargos, fechas, títulos ni resultados; cita las cifras como reportadas; separa datos publicados por un proyecto de logros de Nelson; no presenta demos como resultados; no responde sobre datos personales ni salario.
+- **API:** `POST /api/assistant` (Claude vía `@anthropic-ai/sdk`, streaming de texto plano). Prompt caching sobre las reglas + base de conocimiento (deterministas). Fallback del servidor ante rechazos.
+- **Costo:** 10 preguntas / 10 min y 30 / día por visitante (hash de IP), tope global diario `ASSISTANT_DAILY_CAP` (200 por defecto), máximo 2.000 tokens de salida por respuesta, preguntas de hasta 500 caracteres e historial de 8 mensajes. La tabla `assistant_log` guarda solo tokens y estado, nunca el texto.
+- **Variables:** `ANTHROPIC_API_KEY` (obligatoria), `ASSISTANT_DAILY_CAP`, `ASSISTANT_DISABLED=1` para apagarlo. `GET /api/health` muestra `configured.assistant`.

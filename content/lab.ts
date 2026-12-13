@@ -66,6 +66,7 @@ export const labModules: { id: string; label: string; what: string; status: LabS
   { id: "analitica", label: "Analítica", what: "Medición propia con consentimiento y un panel público con datos agregados.", status: "En prueba", phase: "Fase 3", href: "/lab/resultados", cta: "Ver panel" },
   { id: "automatizacion", label: "Automatización", what: "Flujos por comportamiento, con simulador para verlos sin esperar días.", status: "Demo", href: "/lab/automatizacion", cta: "Simular 6 días" },
   { id: "email", label: "Email Marketing", what: "Suscripción real con doble opt-in y envíos con Resend.", status: "Real", href: "/lab/automatizacion#suscribirse", cta: "Suscribirme" },
+  { id: "asistente", label: "Asistente con IA", what: "Pregúntale al sitio por la trayectoria de Nelson: responde solo con lo publicado.", status: "En prueba", phase: "Fase 5", href: "/lab/asistente", cta: "Preguntar" },
   { id: "carrito", label: "Carrito abandonado", what: "Inicia una solicitud de entrevista, no la termines y mira qué pasa.", status: "En prueba", phase: "Fase 4", href: "/entrevista", cta: "Probar" },
 ];
 

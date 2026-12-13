@@ -5,6 +5,7 @@ import { WordReveal } from "@/components/WordReveal";
 import { pageMeta } from "@/lib/meta";
 import { XRay } from "@/components/XRay";
 import Link from "next/link";
+import { leadershipTeam, pillars } from "@/content/leadership";
 
 export const metadata = pageMeta({
   title: "Liderazgo: liderar personas, no solo proyectos",
@@ -12,15 +13,7 @@ export const metadata = pageMeta({
   path: "/liderazgo",
 });
 
-const PILLARS = [
-  ["Empatía", "Entender a cada persona antes de pedirle resultados."],
-  ["Propósito", "Conectar las motivaciones individuales con los objetivos del negocio."],
-  ["Asertividad", "Decir lo importante a tiempo y con respeto."],
-  ["Claridad", "Objetivos, responsables y plazos que todos entienden."],
-  ["Humildad", "Aprender del equipo y reconocer los errores propios."],
-  ["Responsabilidad", "Responder por los resultados, buenos y malos."],
-  ["Resultados", "La empatía no reemplaza la exigencia: la hace sostenible."],
-];
+const PILLARS = pillars;
 
 export default function Liderazgo() {
   return (
@@ -29,8 +22,8 @@ export default function Liderazgo() {
       <section className="pb-24">
         <div className="container-x">
           <dl className="grid gap-px bg-paper/10 font-mono text-xs sm:grid-cols-2">
-            <div className="bg-ink p-6"><dt className="uppercase tracking-[0.14em] text-mute">Liderazgo directo</dt><dd className="mt-2 font-display text-4xl text-paper">3–5 profesionales</dd></div>
-            <div className="bg-ink p-6"><dt className="uppercase tracking-[0.14em] text-mute">Coordinación indirecta</dt><dd className="mt-2 font-display text-4xl text-paper">Hasta 15 profesionales</dd></div>
+            <div className="bg-ink p-6"><dt className="uppercase tracking-[0.14em] text-mute">Liderazgo directo</dt><dd className="mt-2 font-display text-4xl text-paper">{leadershipTeam.direct}</dd></div>
+            <div className="bg-ink p-6"><dt className="uppercase tracking-[0.14em] text-mute">Coordinación indirecta</dt><dd className="mt-2 font-display text-4xl text-paper">{leadershipTeam.indirect}</dd></div>
           </dl>
           <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-mute">Cifras reportadas por Nelson</p>
           <ul className="mt-20">

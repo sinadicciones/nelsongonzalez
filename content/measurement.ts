@@ -7,6 +7,7 @@ export const ALLOWED_EVENTS = [
   "contact_email_click", "linkedin_click", "booking_calendar_click", "social_profile_click", "video_play", "reel_play",
   "xray_toggle", "xray_tab", "xray_card_open", "xray_skeleton_jump", "marketer_mode_enabled", "lab_signal_industry",
   "lab_signal_open", "lab_flow_play", "lab_flow_email", "lab_ecosystem_node", "avizora_demo_interaction",
+  "assistant_question", "assistant_answer", "assistant_error",
 ] as const;
 
 /** Propiedades que se guardan (el resto se descarta). Nunca datos personales. */

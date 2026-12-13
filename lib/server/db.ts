@@ -95,6 +95,17 @@ const SCHEMA = [
   )`,
   `create index if not exists events_name_time on events (name, created_at)`,
   `create index if not exists events_sid on events (sid)`,
+  `create table if not exists assistant_log (
+    id bigserial primary key,
+    created_at timestamptz not null default now(),
+    status text not null,
+    model text,
+    input_tokens int not null default 0,
+    output_tokens int not null default 0,
+    cache_read_tokens int not null default 0,
+    cache_write_tokens int not null default 0
+  )`,
+  `create index if not exists assistant_log_time on assistant_log (created_at)`,
 ];
 
 /** Crea las tablas si no existen (idempotente, una vez por instancia). */
