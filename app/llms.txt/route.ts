@@ -40,6 +40,7 @@ ${howToCall.map((h) => `- ${h}`).join("\n")}
 - [Servicios](${u("/servicios")}): dirección de marketing externa, proyectos digitales y asesoría estratégica, con preguntas frecuentes.
 - [Diagnóstico con IA](${u("/diagnostico-ia")}): preguntas sobre el negocio del visitante, un informe preliminar con oportunidades y un chat que responde dudas sobre el informe y sobre Nelson, solo con el contenido del sitio.
 - [Auditoría de visibilidad en IA](${u("/auditoria-visibilidad-ia")}): herramienta gratuita (GEO/LLMO). Revisa si los rastreadores de IA pueden leer un sitio y si una IA con búsqueda web recomienda a la empresa; puntaje con pesos publicados, diagnóstico y soluciones por plataforma.
+- [Activos digitales de growth](${u("/activos-growth")}): 19 herramientas gratuitas, scans, experiencias y estudios propios construidos en los proyectos de Nelson, por objetivo, con el dolor que resuelven y por qué funcionan.
 - [Ecosistema de datos](${u("/ecosistema-de-datos")}): BaseDeDatosChile, Avizora y Findatos, la infraestructura propia para ejecutar la estrategia, con una demo por industria (ejemplo ficticio).
 - [Agendar una reunión](${u("/agendar-reunion")}): primera reunión de 30 minutos en el calendario de Cal.com (CTA principal).
 - [Contacto](${u("/contacto")}): cómo contactar a Nelson${site.contactEmail ? ` (${site.contactEmail})` : ""}.

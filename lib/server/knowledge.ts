@@ -1,4 +1,5 @@
 import "server-only";
+import { growthAssets, growthPage } from "@/content/growth-assets";
 import { platforms, responsibleUse } from "@/content/ecosystem";
 import { certifications } from "@/content/certifications";
 import { services, serviceFaq, projectOffers, priceLabel } from "@/content/services";
@@ -118,6 +119,10 @@ function build() {
     "- Auditoría de visibilidad en IA [En prueba]: revisa si los rastreadores de IA pueden leer un sitio y si una IA con búsqueda web recomienda a la empresa, con puntaje, diagnóstico y soluciones (/auditoria-visibilidad-ia).",
     "- Diagnóstico con IA [En prueba]: preguntas guiadas sobre el negocio del visitante, informe preliminar y este mismo asistente para resolver dudas (/diagnostico-ia).",
     "Las demostraciones usan ejemplos ficticios y se separan de los resultados reales.",
+    "",
+    `# Activos digitales de growth (${growthPage.path})`,
+    "Herramientas, scans, experiencias y estudios publicados en los proyectos de Nelson. Los datos de cada uno son los que publica el propio activo.",
+    ...growthAssets.map((a) => `- ${a.name} (${a.project}, ${a.format}): ${a.mechanic} Por qué funciona: ${a.why} ${a.url}`),
   );
   return out.join("\n");
 }

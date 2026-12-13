@@ -97,11 +97,14 @@ export const freeTools = [
   { href: "/diagnostico-ia", label: "Diagnóstico con IA", short: "Diagnóstico con IA", hint: "Oportunidades de crecimiento para tu negocio, a partir de tus respuestas.", cta: "Hacer el diagnóstico" },
 ] as const;
 
+/** Vitrina de activos de growth: va en el menú Herramientas, después de las herramientas. */
+export const growthShowcase = { href: "/activos-growth", label: "Activos digitales de growth", short: "Activos de growth", hint: "19 herramientas, experiencias y estudios que construí para captar y enganchar, y por qué funcionan.", cta: "Ver los activos" } as const;
+
 export type NavItem = { href: string; label: string; items?: readonly { href: string; label: string; hint: string }[] };
 
 export const nav: NavItem[] = [
   { href: "/servicios", label: "Servicios" },
-  { href: freeTools[0].href, label: "Herramientas", items: freeTools },
+  { href: freeTools[0].href, label: "Herramientas", items: [...freeTools, growthShowcase] },
   { href: "/proyectos", label: "Proyectos" },
   { href: "/ecosistema-de-datos", label: "Ecosistema" },
   { href: "/lab", label: "Laboratorio" },
@@ -128,6 +131,7 @@ export const publicRoutes = [
   { path: "/ecosistema-de-datos", priority: 0.8 },
   { path: "/diagnostico-ia", priority: 0.8 },
   { path: "/auditoria-visibilidad-ia", priority: 0.8 },
+  { path: "/activos-growth", priority: 0.8 },
   { path: "/agendar-reunion", priority: 0.9 },
   { path: "/contacto", priority: 0.6 },
   { path: "/entrevista", priority: 0.4 },

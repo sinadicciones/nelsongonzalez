@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site, primaryCta, freeTools } from "@/content/site";
+import { site, primaryCta, freeTools, growthShowcase } from "@/content/site";
 import { EXPERIMENTS, ACTIVE_EXPERIMENT } from "@/content/measurement";
 import { metrics, headlineMetricIds } from "@/content/metrics";
 import { services } from "@/content/services";
@@ -148,6 +148,14 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          <Link href={growthShowcase.href} className="group mt-px flex flex-col gap-3 border hairline p-7 transition-colors hover:border-lime/50 md:flex-row md:items-center md:justify-between md:p-10" data-event="tool_click" data-event-id="home-activos-growth">
+            <span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-lime">Vitrina</span>
+              <span className="mt-2 block font-display text-2xl leading-tight">{growthShowcase.label}</span>
+              <span className="mt-2 block max-w-2xl text-mute">{growthShowcase.hint}</span>
+            </span>
+            <span className="shrink-0 font-mono text-xs uppercase tracking-[0.16em] text-paper group-hover:text-lime">{growthShowcase.cta} →</span>
+          </Link>
         </div>
       </section>
 

@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="es-CL" className={`${space.variable} ${inter.variable} ${plex.variable}`} data-xray="off">
       <head>
         <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}.noscript-open{grid-template-rows:1fr!important}`}</style>
         </noscript>
       </head>
       <body className="grain min-h-screen">

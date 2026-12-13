@@ -190,6 +190,13 @@ Variable opcional: `INSIGHTS_DRAFTS=0` oculta los borradores también en preview
 - Tabla `geo_audits`, borrada a los 12 meses por el cron.
 - Prueba local con sitios en 127.0.0.1: `GEO_ALLOW_PRIVATE=1` (no tiene efecto en Vercel).
 
+## Activos digitales de growth
+
+- **`/activos-growth`**: vitrina de 19 herramientas, scans, experiencias y estudios publicados en los proyectos, agrupados por objetivo (`content/growth-assets.ts`). Cada ficha: dolor, cómo funciona, objetivo, por qué funciona y solo datos que publica el propio activo.
+- Presentación animada de seis principios (`components/growth/GrowthDeck.tsx`), mazo de capturas en el hero y capturas largas que se recorren solas en pantalla (`ShotFrame`). Con movimiento reducido todo queda fijo; sin JS todo el texto sigue en el HTML.
+- Capturas en `public/activos/` (`{clave}.webp` 960×600 y `{clave}-largo.webp` 720 px de ancho). Para actualizarlas, volver a capturar la página pública y reemplazar el archivo.
+- Eventos `growth_filter` y `growth_asset_open`. Enlazada en el menú Herramientas, la portada, el pie, el laboratorio, llms.txt y la versión Markdown.
+
 ## Reorientación comercial · Fase E (diagnóstico con IA)
 
 - **`/diagnostico-ia`**: preguntas progresivas (`content/diagnosis.ts`, se adaptan a las respuestas) → `/api/diagnosis` genera un informe con salida estructurada (JSON Schema), sin precios, que termina en agendar con la modalidad sugerida.

@@ -10,6 +10,7 @@ import { diagnosisPage, questions } from "@/content/diagnosis";
 import { ecosystemPage, platforms, responsibleUse, responsibleUseNote, steps, industries, stepText } from "@/content/ecosystem";
 import { privacyNote, STORED } from "@/content/privacy";
 import { aiCrawlers, checkDefs, geoFaq, geoPage, geoSteps } from "@/content/geo";
+import { growthAssets, growthGoals, growthPage, growthPrinciples } from "@/content/growth-assets";
 import { getProject, projects } from "@/content/projects";
 import { publicRoutes, site } from "@/content/site";
 import { areas, tools } from "@/content/skills";
@@ -347,6 +348,22 @@ export function markdownFor(rawPath: string): string | null {
       "Debajo hay un chat que responde, solo con el contenido del sitio, dudas sobre el informe o sobre la experiencia, los proyectos y los servicios de Nelson.",
       "",
       `Agendar: ${u("/agendar-reunion")}`,
+    ]);
+    case "/activos-growth": return doc(growthPage.title, `${growthPage.h1} ${growthPage.intro}`, [
+      "## Cómo se diseña un activo que capta",
+      ...growthPrinciples.map((p) => `${p.n}. **${p.t}**: ${p.d} Ejemplo: ${p.ex}`),
+      "",
+      ...growthGoals.flatMap((g) => [
+        `## ${g.label}`, g.idea, `Métrica: ${g.metric}`, "",
+        ...growthAssets.filter((a) => a.goal === g.id).flatMap((a) => [
+          `### ${a.name} · ${a.project}`,
+          `- Dolor: ${a.pain}`, `- Cómo funciona: ${a.mechanic}`, `- Objetivo: ${a.objective}`, `- Por qué funciona: ${a.why}`,
+          `- Enlace: ${a.url}${a.caseHref ? ` · Caso: ${u(a.caseHref)}` : ""}`, "",
+        ]),
+      ]),
+      growthPage.note,
+      "",
+      `Diseñar un activo: ${u("/agendar-reunion?modalidad=proyecto")}`,
     ]);
     case "/auditoria-visibilidad-ia": return doc("Auditoría de visibilidad en IA", `${geoPage.title} ${geoPage.intro}`, [
       "Herramienta gratuita e interactiva (requiere JavaScript). Datos: sitio web, marca, tres palabras clave, país y ciudad; opcionales: plataforma del sitio, industria, público, descripción del negocio, competidores, si publica contenido y si tiene perfil de empresa en Google.",

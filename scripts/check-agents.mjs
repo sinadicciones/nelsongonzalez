@@ -33,7 +33,7 @@ const get = (path, headers = {}, redirect = "follow") => fetch(base + path, { he
   check("  JSON-LD Person con contactPoint y address", t.includes('"contactPoint"') && t.includes('"PostalAddress"'));
 }
 // 2. Otras páginas y sufijo .md
-for (const [p, title] of [["/sobre-mi", "# ¿Quién es"], ["/proyectos/avizora", "# Avizora"], ["/privacidad", "# Privacidad"], ["/diagnostico-ia", "# Diagnóstico con IA"], ["/auditoria-visibilidad-ia", "# Auditoría de visibilidad en IA"]]) {
+for (const [p, title] of [["/sobre-mi", "# ¿Quién es"], ["/proyectos/avizora", "# Avizora"], ["/privacidad", "# Privacidad"], ["/diagnostico-ia", "# Diagnóstico con IA"], ["/auditoria-visibilidad-ia", "# Auditoría de visibilidad en IA"], ["/activos-growth", "# Activos digitales de growth"]]) {
   const r = await get(p, { Accept: "text/markdown" });
   const t = await r.text();
   check(`${p} en Markdown (su propio contenido)`, r.status === 200 && (r.headers.get("content-type") ?? "").startsWith("text/markdown") && t.startsWith(title), `${r.status} ${t.split("\n")[0]}`);

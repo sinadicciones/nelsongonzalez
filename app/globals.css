@@ -109,3 +109,17 @@ html[data-xray="on"] main a[href^="http"]:not([href*="nelsongonzalez"]) { text-d
 /* Pilares: flujo de datos entre nodos. */
 @keyframes pl-flow { to { stroke-dashoffset: -28; } }
 @keyframes dxbar { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+
+/* Activos de growth: la captura larga se recorre sola mientras está en pantalla. */
+.shot-scroll { transform: translateY(0); will-change: transform; }
+.shot[data-live="on"] .shot-scroll, .shot:hover .shot-scroll { animation: shot-scroll 18s ease-in-out infinite; }
+@keyframes shot-scroll { 0%, 8% { transform: translateY(0); } 70%, 80% { transform: translateY(var(--shift)); } 100% { transform: translateY(0); } }
+.shot-zoom { transition: transform 6s ease-out; }
+.shot:hover .shot-zoom, .shot[data-live="on"] .shot-zoom { transform: scale(1.06); }
+@keyframes growth-dash { to { stroke-dashoffset: -60; } }
+.growth-dash { animation: growth-dash 3s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .shot-scroll, .shot[data-live="on"] .shot-scroll, .shot:hover .shot-scroll, .growth-dash { animation: none !important; }
+  .shot-zoom { transform: none !important; }
+}
+@keyframes deck-bar { from { width: 0; } to { width: 100%; } }
