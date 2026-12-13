@@ -193,7 +193,7 @@ export const serviceByModality = (m: ModalityId) => services.find((s) => s.modal
 /** Preguntas frecuentes comerciales. */
 export const serviceFaq: { q: string; a: string }[] = [
   { q: "¿Cómo empezamos?", a: "Completas un formulario breve (qué necesitas, tu empresa y tu desafío) y eliges un horario para una primera reunión de unos 30 minutos. Llego a esa reunión con tu contexto ya leído." },
-  { q: "¿Cuánto cuesta?", a: "Cada servicio indica su valor de entrada: dirección de marketing externa desde $1.000.000 al mes, proyectos desde $2.000.000 y asesoría desde $500.000. El valor final depende del alcance: después de la reunión te envío una propuesta escrita con alcance, etapas e inversión." },
+  { q: "¿Cuánto cuesta?", a: "Cada servicio indica su valor de entrada: dirección de marketing externa desde $1.000.000 al mes, proyectos desde $2.000.000 y asesoría desde $500.000, todos más IVA. El valor final depende del alcance: después de la reunión te envío una propuesta escrita con alcance, etapas e inversión." },
   { q: "¿Qué pasa después de la primera reunión?", a: "Si tiene sentido trabajar juntos, te envío una propuesta escrita: asesoría, un proyecto concreto o dirección externa de marketing, con alcance, etapas e inversión. Si no, te lo digo y, cuando puedo, te oriento hacia otra alternativa." },
   { q: "¿Trabajas con mi equipo o con mi agencia?", a: "Sí. En la dirección externa coordino al equipo interno, agencias y freelancers. En los proyectos me integro con quienes ya trabajan en tu empresa." },
   { q: "¿Trabajas de forma remota?", a: "Sí. También puede ser híbrido o presencial en Santiago o Viña del Mar, según lo que necesite el proyecto." },
@@ -216,4 +216,4 @@ export const projectOffers: Record<string, { title: string; text: string; servic
 };
 
 /** «Desde $1.000.000 al mes» (formato chileno). */
-export const priceLabel = (s: Service) => `Desde $${s.priceFrom.amount.toLocaleString("es-CL")} ${s.priceFrom.unit}`;
+export const priceLabel = (s: Service) => `Desde $${s.priceFrom.amount.toLocaleString("es-CL")} ${s.priceFrom.unit} + IVA`;
