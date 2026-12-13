@@ -106,6 +106,33 @@ const SCHEMA = [
     cache_write_tokens int not null default 0
   )`,
   `create index if not exists assistant_log_time on assistant_log (created_at)`,
+  `create table if not exists leads (
+    id bigserial primary key,
+    token text not null unique,
+    modality text not null,
+    name text not null,
+    email text not null,
+    company text not null,
+    role text,
+    phone text,
+    website text,
+    industry text,
+    audience text,
+    team text,
+    need text not null,
+    challenge text,
+    goal text,
+    timeline text,
+    budget text,
+    work_mode text,
+    consent_text text not null,
+    consent_at timestamptz not null default now(),
+    status text not null default 'nuevo',
+    variant text,
+    created_at timestamptz not null default now(),
+    booked_at timestamptz
+  )`,
+  `create index if not exists leads_created on leads (created_at)`,
 ];
 
 /** Crea las tablas si no existen (idempotente, una vez por instancia). */

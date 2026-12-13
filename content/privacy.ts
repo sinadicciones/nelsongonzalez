@@ -2,6 +2,7 @@
 export const STORED = [
   { what: "Medición (con consentimiento)", data: "Nombre del evento, ruta de la página, variante A/B y un identificador aleatorio de sesión. Sin IP ni datos personales.", why: "Publicar resultados agregados del sitio y del experimento A/B." },
   { what: "Suscripción", data: "Correo, nombre (opcional), intereses, texto exacto del consentimiento y su fecha, estado (pendiente, confirmada, de baja).", why: "Enviarte los tres correos del flujo que pediste." },
+  { what: "Solicitud de reunión", data: "Modalidad que te interesa, nombre, correo, empresa, cargo, teléfono y web (opcionales), industria, tu desafío, plazo, presupuesto estimado (opcional), modalidad de trabajo, el texto del consentimiento y su fecha, y si luego reservaste en el calendario.", why: "Preparar la reunión y responder tu solicitud. No se usa para correos de marketing." },
   { what: "Solicitud de entrevista", data: "Nombre, correo, empresa, cargo, disponibilidad, mensaje y si autorizaste un recordatorio.", why: "Responder tu solicitud y, solo si lo autorizaste, recordártela una vez." },
   { what: "Registro de envíos", data: "A qué dirección se envió qué correo del flujo, cuándo y su identificador en Resend. No se guarda el contenido.", why: "No repetir envíos y respetar la frecuencia máxima." },
   { what: "Eventos de entrega", data: "Rebotes y reclamos informados por Resend.", why: "Dejar de escribir a direcciones que no existen o que marcaron spam." },

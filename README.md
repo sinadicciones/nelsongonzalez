@@ -190,3 +190,5 @@ El sitio pasa de campaña de búsqueda laboral a plataforma de captación de cli
 
 Siguientes fases: B (servicios y casos), C (formulario por modalidad y briefing), D (ecosistema de datos), E (diagnóstico con IA), F (flujos y dashboard comercial), G (soluciones y lab).
 
+**Formulario previo a la reunión** (adelantado de la fase C): en `/agendar-reunion` el calendario aparece después de tres pasos (`components/LeadFlow.tsx`): modalidad → empresa → desafío, plazo y presupuesto estimado (opcional). Las opciones y los rangos de presupuesto se editan en `content/leadForm.ts` y el servidor (`/api/leads`) valida contra ellos. Se guarda en la tabla `leads`, Nelson recibe un **briefing** por correo (flujo 006, requiere `NOTIFY_EMAIL` y Resend) y el calendario de Cal.com se abre con nombre, correo y un resumen precargados. Si Cal.com confirma la reserva, el prospecto pasa a estado `reunion`. El envío también cancela los correos de marketing pendientes de esa dirección. Eventos: `lead_started`, `lead_step`, `lead_submitted`, `meeting_booked`.
+

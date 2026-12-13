@@ -287,3 +287,71 @@ export function notifyEmail(b: BookingData): EmailOut {
     behind,
   };
 }
+
+/* ───────── 006 · Briefing comercial (interno) ───────── */
+
+export type LeadBrief = {
+  ref: string;
+  modality: string;
+  name: string;
+  email: string;
+  company: string;
+  role?: string | null;
+  phone?: string | null;
+  website?: string | null;
+  industry?: string | null;
+  audience?: string | null;
+  team?: string | null;
+  needQuestion: string;
+  need: string;
+  challenge?: string | null;
+  goal?: string | null;
+  timeline?: string | null;
+  budget?: string | null;
+  workMode?: string | null;
+  variant?: string | null;
+};
+
+export function leadBriefEmail(l: LeadBrief): EmailOut {
+  const f = getFlow("briefing");
+  const behind: Behind = {
+    trigger: f.trigger,
+    condition: f.condition,
+    segment: l.modality,
+    tech: "Next.js · Neon Postgres · Resend · Cal.com",
+    objective: "Llegar a la reunión con el contexto ya leído: speed to lead y calificación previa.",
+    skills: "Lead qualification · Sales intelligence · Marketing automation",
+    variant: l.variant ?? "—",
+  };
+  const rows: [string, string | null | undefined][] = [
+    ["Modalidad", l.modality],
+    ["Nombre", l.name],
+    ["Cargo", l.role],
+    ["Empresa", l.company],
+    ["Correo", l.email],
+    ["Teléfono", l.phone],
+    ["Sitio web", l.website],
+    ["Industria", l.industry],
+    ["Vende a", l.audience],
+    ["Equipo de marketing", l.team],
+    [l.needQuestion, l.need],
+    ["Desafío principal", l.challenge],
+    ["Objetivo", l.goal],
+    ["Plazo", l.timeline],
+    ["Presupuesto estimado", l.budget],
+    ["Modalidad de trabajo", l.workMode],
+  ];
+  const row = ([k, v]: [string, string | null | undefined]) => (v ? `<tr><td style="padding:5px 12px 5px 0;color:#6b6b6b;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="padding:5px 0;white-space:pre-wrap">${esc(v)}</td></tr>` : "");
+  const body = `<h1 style="margin:0 0 6px;font:600 22px/1.2 -apple-system,Segoe UI,Roboto,sans-serif">Briefing: ${esc(l.company)}</h1>
+<p style="margin:0 0 18px;color:#6b6b6b;font-size:14px">Formulario previo a la reunión · ref. ${esc(l.ref)} · todavía no confirma horario: si reserva, llegará el aviso de Cal.com.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:15px">${rows.map(row).join("")}</table>
+<p style="margin:20px 0 0;color:#6b6b6b;font-size:14px">Responde este correo para escribirle directamente (reply-to).</p>`;
+  return {
+    flow: f.id,
+    subject: `Briefing: ${l.company} · ${l.modality}`,
+    preheader: `${l.name} · ${l.budget ?? "presupuesto sin indicar"}`,
+    html: layout({ code: f.code, preheader: "Nuevo prospecto", body, behind, footer: "Aviso interno." }),
+    text: `Briefing: ${l.company} (ref. ${l.ref})\n` + rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n") + behindText(behind),
+    behind,
+  };
+}

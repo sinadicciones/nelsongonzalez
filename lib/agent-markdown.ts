@@ -199,6 +199,8 @@ function meeting() {
   return doc("Agendar una reunión", "Conversemos sobre tu próximo desafío.", [
     "Primera reunión de diagnóstico comercial de aproximadamente 30 minutos, sujeta a disponibilidad. Por videollamada o, si es posible, presencial en Santiago.",
     "",
+    "Antes del calendario, un formulario de tres pasos (requiere navegador): modalidad (dirección de marketing externa, proyecto o producto digital, asesoría estratégica u orientación), datos de la empresa y desafío, con presupuesto estimado opcional. Luego el calendario se abre con esos datos precargados.",
+    "",
     site.bookingUrl ? `- Calendario (Cal.com): ${site.bookingUrl}` : "- Calendario: aún no publicado",
     site.contactEmail ? `- Alternativa: ${site.contactEmail}` : "",
     "",

@@ -9,7 +9,7 @@ export const ALLOWED_EVENTS = [
   "lab_signal_open", "lab_flow_play", "lab_flow_email", "lab_ecosystem_node", "avizora_demo_interaction",
   "assistant_question", "assistant_answer", "assistant_error",
   // Etapa comercial (desde la reorientación de diciembre de 2026).
-  "meeting_started", "meeting_calendar_load", "meeting_booked", "lead_submitted",
+  "meeting_started", "meeting_calendar_load", "meeting_booked", "lead_started", "lead_step", "lead_submitted",
   "business_diagnosis_started", "business_diagnosis_completed", "pillar_focus",
 ] as const;
 

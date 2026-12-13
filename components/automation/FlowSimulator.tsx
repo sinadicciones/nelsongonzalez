@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { getFlow, interests, type FlowId, type InterestId } from "@/content/automation";
-import { abandonEmail, bookingConfirmEmail, caseEmail, confirmEmail, contentEmail, notifyEmail, welcomeEmail, type EmailOut } from "@/lib/email/templates";
+import { abandonEmail, bookingConfirmEmail, caseEmail, confirmEmail, contentEmail, notifyEmail, leadBriefEmail, welcomeEmail, type EmailOut } from "@/lib/email/templates";
 import { track } from "@/lib/track";
 
 const DAY = 24 * 60;
@@ -77,6 +77,7 @@ function build(flow: FlowId, name: string, ints: InterestId[]): EmailOut {
     case "carrito": return abandonEmail({ baseUrl: DEMO, name: n, resumeUrl: `${DEMO}/entrevista?b=demo`, optOutUrl: `${DEMO}/baja?b=demo` });
     case "entrevista": return bookingConfirmEmail({ baseUrl: DEMO, name: n, preferred: "Martes o jueves en la mañana" });
     case "aviso": return notifyEmail({ name: name || "Persona de ejemplo", email: "persona@empresa-ejemplo.cl", company: "Empresa Ejemplo SpA", role: "Gerencia de Marketing", preferred: "Martes o jueves en la mañana", message: "Buscamos liderar growth.", subscribed: true });
+    case "briefing": return leadBriefEmail({ ref: "demo", modality: "Desarrollo de un proyecto o producto digital", name: name || "Persona de ejemplo", email: "persona@empresa-ejemplo.cl", company: "Empresa Ejemplo SpA", role: "Gerencia Comercial", industry: "Servicios B2B", audience: "A empresas (B2B)", needQuestion: "¿Qué necesitas construir?", need: "Un asistente con IA que califique a los prospectos que llegan por la web (ejemplo ficticio).", timeline: "En 1 a 3 meses", budget: "Aún no lo sé", workMode: "Remota", variant: "A" });
   }
 }
 

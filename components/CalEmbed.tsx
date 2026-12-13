@@ -13,8 +13,13 @@ const NS = "reunion";
  * Calendario de Cal.com que se carga solo al hacer clic (no se contacta a terceros antes).
  * La confirmación que se muestra viene del propio Cal.com (evento bookingSuccessful): no se simula.
  */
-export function CalEmbed({ calLink, url }: { calLink: string; url: string }) {
-  const [state, setState] = useState<"idle" | "loading" | "ready" | "booked" | "error">("idle");
+type Prefill = { name?: string; email?: string; notes?: string };
+
+export function CalEmbed({ calLink, url, prefill, autoLoad = false, onBooked }: { calLink: string; url: string; prefill?: Prefill; autoLoad?: boolean; onBooked?: () => void }) {
+  const [state, setState] = useState<"idle" | "loading" | "ready" | "booked" | "error">(autoLoad ? "loading" : "idle");
+  const config = { layout: "month_view", theme: "dark", ...(prefill?.name ? { name: prefill.name } : {}), ...(prefill?.email ? { email: prefill.email } : {}), ...(prefill?.notes ? { notes: prefill.notes } : {}) };
+  const qs = new URLSearchParams(Object.entries({ name: prefill?.name ?? "", email: prefill?.email ?? "", notes: prefill?.notes ?? "" }).filter(([, v]) => v)).toString();
+  const direct = qs ? `${url}?${qs}` : url;
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -51,15 +56,17 @@ export function CalEmbed({ calLink, url }: { calLink: string; url: string }) {
     }
     w.Cal!("init", NS, { origin: "https://cal.com" });
     const api = w.Cal!.ns![NS];
-    api("inline", { elementOrSelector: "#cal-inline", calLink, config: { layout: "month_view", theme: "dark" } });
+    api("inline", { elementOrSelector: "#cal-inline", calLink, config });
     api("ui", { theme: "dark", cssVarsPerTheme: { dark: { "cal-brand": "#C1FF38" } }, hideEventTypeDetails: false, layout: "month_view" });
     const booked = () => {
       setState("booked");
       track("meeting_booked", { id: "cal" });
+      onBooked?.();
     };
     api("on", { action: "linkReady", callback: () => setState((s) => (s === "loading" ? "ready" : s)) });
     api("on", { action: "bookingSuccessful", callback: booked });
     api("on", { action: "bookingSuccessfulV2", callback: booked });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state, calLink]);
 
   return (
@@ -72,7 +79,7 @@ export function CalEmbed({ calLink, url }: { calLink: string; url: string }) {
             <button type="button" className="btn-primary" onClick={() => { setState("loading"); track("meeting_calendar_load", { id: "cal" }); }}>
               Ver horarios disponibles <span aria-hidden>→</span>
             </button>
-            <a href={url} target="_blank" rel="noopener" className="btn-ghost" data-event="booking_calendar_click">Abrir en Cal.com ↗</a>
+            <a href={direct} target="_blank" rel="noopener" className="btn-ghost" data-event="booking_calendar_click">Abrir en Cal.com ↗</a>
           </div>
         </div>
       )}
@@ -80,7 +87,7 @@ export function CalEmbed({ calLink, url }: { calLink: string; url: string }) {
         <div className="relative">
           {state === "loading" && <p className="absolute inset-x-0 top-6 text-center font-mono text-xs uppercase tracking-[0.16em] text-mute" role="status">Cargando calendario…</p>}
           <div id="cal-inline" ref={box} className="min-h-[640px] w-full overflow-auto" />
-          <p className="mt-4 font-mono text-[11px] text-mute">¿No carga? <a href={url} target="_blank" rel="noopener" className="underline hover:text-lime">Abre el calendario en Cal.com ↗</a></p>
+          <p className="mt-4 font-mono text-[11px] text-mute">¿No carga? <a href={direct} target="_blank" rel="noopener" className="underline hover:text-lime">Abre el calendario en Cal.com ↗</a></p>
         </div>
       )}
       {state === "booked" && (
@@ -94,7 +101,7 @@ export function CalEmbed({ calLink, url }: { calLink: string; url: string }) {
         <div className="border hairline bg-coal/60 p-8 md:p-12" role="alert">
           <p className="font-display text-2xl">No pude cargar el calendario aquí.</p>
           <p className="mt-3 text-sm text-mute">Puede ser un bloqueador o la conexión. Puedes agendar directamente en Cal.com:</p>
-          <a href={url} target="_blank" rel="noopener" className="btn-primary mt-6" data-event="booking_calendar_click">Abrir el calendario ↗</a>
+          <a href={direct} target="_blank" rel="noopener" className="btn-primary mt-6" data-event="booking_calendar_click">Abrir el calendario ↗</a>
         </div>
       )}
     </div>
