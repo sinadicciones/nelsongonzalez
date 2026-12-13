@@ -179,6 +179,17 @@ Variable opcional: `INSIGHTS_DRAFTS=0` oculta los borradores también en preview
 
 **Grafo de entidades (JSON-LD):** cada empresa del portafolio es una `Organization` con `founder` → Nelson (`#person`); InboundMarketingChile es un `Blog` con `author` → Nelson; Avizora, AnalizaText y Borra-me suman un `SoftwareApplication` con `creator` → Nelson y `provider` → la empresa. Así la relación se declara en la dirección que define schema.org.
 
+## Auditoría de visibilidad en IA (GEO / LLMO)
+
+- **`/auditoria-visibilidad-ia`**: el visitante ingresa sitio, marca, tres palabras clave, país y ciudad (y, opcionalmente, plataforma, industria, público, negocio, competidores, contenido y perfil de Google). Acepta `?sitio=` y `?marca=` para precargar.
+- **Paso 1 · `/api/geo/scan`** (sin IA): lee la portada, robots.txt, sitemap y llms.txt con `lib/server/safe-fetch.ts` (solo http/https y puertos estándar, rechaza IP internas en cada conexión y en cada redirección, máx. 4 redirecciones, tiempo y tamaño limitados). Los chequeos, pesos y el puntaje están en `content/geo.ts` y se publican en la página. Si el sitio no responde, no se guarda nada ni se consulta a la IA.
+- **Paso 2 · `/api/geo/ask`** (una llamada por palabra clave): pregunta a Claude con la herramienta de búsqueda web, como lo haría un cliente y sin nombrar la marca; detecta mención, cita y competidores. No se presenta como respuesta de ChatGPT, Gemini ni Perplexity.
+- **Paso 3 · `/api/geo/report`**: diagnóstico y plan de solución con salida estructurada (JSON Schema) a partir de las mediciones. Sin precios.
+- **`/api/geo/send`**: envío opcional a Nelson (flujo 008); nombre y correo viajan solo en el correo.
+- Costos y abuso: 4 auditorías por hora y 10 al día por IP; cada llamada a la IA cuenta para `ASSISTANT_DAILY_CAP`. Usa la misma `ANTHROPIC_API_KEY`; sin ella, la herramienta entrega solo la parte técnica con sus soluciones.
+- Tabla `geo_audits`, borrada a los 12 meses por el cron.
+- Prueba local con sitios en 127.0.0.1: `GEO_ALLOW_PRIVATE=1` (no tiene efecto en Vercel).
+
 ## Reorientación comercial · Fase E (diagnóstico con IA)
 
 - **`/diagnostico-ia`**: preguntas progresivas (`content/diagnosis.ts`, se adaptan a las respuestas) → `/api/diagnosis` genera un informe con salida estructurada (JSON Schema), sin precios, que termina en agendar con la modalidad sugerida.

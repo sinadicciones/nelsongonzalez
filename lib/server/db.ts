@@ -142,6 +142,16 @@ const SCHEMA = [
     created_at timestamptz not null default now(),
     sent_at timestamptz
   )`,
+  `create table if not exists geo_audits (
+    id bigserial primary key,
+    token text not null unique,
+    input jsonb not null,
+    scan jsonb not null,
+    answers jsonb not null default '[]',
+    report jsonb,
+    created_at timestamptz not null default now(),
+    sent_at timestamptz
+  )`,
 ];
 
 /** Crea las tablas si no existen (idempotente, una vez por instancia). */

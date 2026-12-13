@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { getFlow, interests, type FlowId, type InterestId } from "@/content/automation";
-import { abandonEmail, bookingConfirmEmail, caseEmail, confirmEmail, contentEmail, notifyEmail, leadBriefEmail, diagnosisEmail, welcomeEmail, type EmailOut } from "@/lib/email/templates";
+import { abandonEmail, bookingConfirmEmail, caseEmail, confirmEmail, contentEmail, notifyEmail, leadBriefEmail, diagnosisEmail, geoAuditEmail, welcomeEmail, type EmailOut } from "@/lib/email/templates";
 import { track } from "@/lib/track";
 
 const DAY = 24 * 60;
@@ -79,6 +79,7 @@ function build(flow: FlowId, name: string, ints: InterestId[]): EmailOut {
     case "aviso": return notifyEmail({ name: name || "Persona de ejemplo", email: "persona@empresa-ejemplo.cl", company: "Empresa Ejemplo SpA", role: "Gerencia de Marketing", preferred: "Martes o jueves en la mañana", message: "Buscamos liderar growth.", subscribed: true });
     case "briefing": return leadBriefEmail({ ref: "demo", modality: "Desarrollo de un proyecto o producto digital", name: name || "Persona de ejemplo", email: "persona@empresa-ejemplo.cl", company: "Empresa Ejemplo SpA", role: "Gerencia Comercial", industry: "Servicios B2B", audience: "A empresas (B2B)", needQuestion: "¿Qué necesitas construir?", need: "Un asistente con IA que califique a los prospectos que llegan por la web (ejemplo ficticio).", timeline: "En 1 a 3 meses", budget: "Aún no lo sé", workMode: "Remota", variant: "A" });
     case "diagnostico": return diagnosisEmail({ ref: "demo", name: name || "Persona de ejemplo", email: "persona@empresa-ejemplo.cl", company: "Empresa Ejemplo SpA", answers: [["¿A qué se dedica tu empresa?", "Distribución de insumos a clínicas (ejemplo ficticio)."]], report: { context: "Empresa B2B con ventas por referidos.", challenge: "Depende de referidos para crecer.", opportunities: [{ title: "Prospección por señales", why: "Llegar antes que la competencia.", actions: ["Definir el cliente ideal", "Priorizar empresas con señales"] }], modality: "Proyecto de crecimiento digital", modalityWhy: "Necesita implementar, no solo definir." } });
+    case "auditoria": return geoAuditEmail({ ref: "demo", name: name || "Persona de ejemplo", email: "persona@empresa-ejemplo.cl", input: { brand: "Empresa Ejemplo", website: "https://empresa-ejemplo.cl/", keywords: ["arriendo de maquinaria"], platform: "wordpress", city: "Santiago", country: "CL", business: "Arriendo de maquinaria (ejemplo ficticio)." }, checks: [{ label: "Datos estructurados de la empresa", status: "fail", detail: "Sin datos estructurados." }], tech: 58, presence: 0, overall: 35, answers: [{ query: "Estoy buscando arriendo de maquinaria en Santiago, Chile. ¿Qué empresas me recomiendas?", mentioned: false, cited: false, companies: ["Competidor A", "Competidor B"] }], report: { summary: "La IA no menciona la marca y la portada no describe la empresa con datos estructurados (ejemplo ficticio).", solutions: [{ title: "Describir la empresa con datos estructurados" }] } });
   }
 }
 

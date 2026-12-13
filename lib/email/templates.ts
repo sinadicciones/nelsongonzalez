@@ -403,3 +403,56 @@ ${opps}
     behind,
   };
 }
+
+export type GeoAuditBrief = {
+  ref: string;
+  name: string;
+  email: string;
+  input: { brand: string; website: string; keywords: string[]; platform: string; city: string; country: string; business: string };
+  checks: { label: string; status: string; detail: string }[];
+  tech: number;
+  presence: number | null;
+  overall: number;
+  answers: { query: string; mentioned: boolean; cited: boolean; companies: string[] }[];
+  report: { summary: string; solutions: { title: string }[] } | null;
+};
+
+/** Aviso interno: auditoría de visibilidad en IA que el visitante decidió enviar a Nelson. */
+export function geoAuditEmail(d: GeoAuditBrief): EmailOut {
+  const f = getFlow("auditoria");
+  const behind: Behind = {
+    trigger: f.trigger,
+    condition: f.condition,
+    segment: d.input.platform,
+    tech: "Next.js · lectura segura del sitio · Claude con búsqueda web · Neon Postgres · Resend",
+    objective: "Llegar a la reunión con los problemas de visibilidad en IA ya medidos.",
+    skills: "SEO técnico · GEO · Arquitectura de contenidos · IA aplicada",
+    variant: "—",
+  };
+  const row = ([k, v]: [string, string]) => `<tr><td style="padding:5px 12px 5px 0;color:#6b6b6b;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="padding:5px 0;white-space:pre-wrap">${esc(v)}</td></tr>`;
+  const who: [string, string][] = [["Nombre", d.name], ["Correo", d.email], ["Marca", d.input.brand], ["Sitio", d.input.website], ["Plataforma", d.input.platform], ["Palabras clave", d.input.keywords.join(", ")], ...(d.input.business ? [["Negocio", d.input.business] as [string, string]] : [])];
+  const score = `Puntaje ${d.overall}/100 · técnico ${d.tech} · presencia ${d.presence ?? "sin medir"}`;
+  const bad = d.checks.filter((c) => c.status === "fail" || c.status === "warn");
+  const answers = d.answers.map((a) => `${a.mentioned ? "✓" : "✗"} ${a.query}${a.cited ? " (citada)" : ""} — recomendó: ${a.companies.join(", ") || "—"}`);
+  const body = `<h1 style="margin:0 0 6px;font:600 22px/1.2 -apple-system,Segoe UI,Roboto,sans-serif">Auditoría IA: ${esc(d.input.brand)}</h1>
+<p style="margin:0 0 18px;color:#6b6b6b;font-size:14px">${esc(score)} · ref. ${esc(d.ref)} · todavía no agenda.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:15px">${who.map(row).join("")}</table>
+<h2 style="margin:22px 0 6px;font-size:16px">Chequeos por mejorar</h2>
+<ul style="margin:0;padding-left:18px">${bad.map((c) => `<li><strong>${esc(c.label)}:</strong> ${esc(c.detail)}</li>`).join("") || "<li>Ninguno</li>"}</ul>
+<h2 style="margin:22px 0 6px;font-size:16px">Respuestas de la IA</h2>
+<ul style="margin:0;padding-left:18px">${answers.map((a) => `<li>${esc(a)}</li>`).join("") || "<li>Sin medir</li>"}</ul>
+${d.report ? `<h2 style="margin:22px 0 6px;font-size:16px">Diagnóstico</h2><p style="margin:0 0 8px">${esc(d.report.summary)}</p><ul style="margin:0;padding-left:18px">${d.report.solutions.map((s) => `<li>${esc(s.title)}</li>`).join("")}</ul>` : ""}
+<p style="margin:20px 0 0;color:#6b6b6b;font-size:14px">Responde este correo para escribirle directamente (reply-to).</p>`;
+  const text = `Auditoría IA: ${d.input.brand} (ref. ${d.ref})\n${score}\n` + who.map(([k, v]) => `${k}: ${v}`).join("\n")
+    + "\n\nChequeos por mejorar\n" + bad.map((c) => `- ${c.label}: ${c.detail}`).join("\n")
+    + "\n\nRespuestas de la IA\n" + answers.join("\n")
+    + (d.report ? `\n\nDiagnóstico\n${d.report.summary}\n` + d.report.solutions.map((s) => `- ${s.title}`).join("\n") : "") + behindText(behind);
+  return {
+    flow: f.id,
+    subject: `Auditoría IA: ${d.input.brand} · ${d.overall}/100`,
+    preheader: d.report?.summary.slice(0, 90) ?? score,
+    html: layout({ code: f.code, preheader: "Nueva auditoría de visibilidad en IA", body, behind, footer: "Aviso interno." }),
+    text,
+    behind,
+  };
+}

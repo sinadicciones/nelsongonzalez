@@ -11,6 +11,7 @@ export const ALLOWED_EVENTS = [
   // Etapa comercial (desde la reorientación de diciembre de 2026).
   "meeting_started", "meeting_calendar_load", "meeting_booked", "lead_started", "lead_step", "lead_submitted",
   "business_diagnosis_started", "business_diagnosis_completed", "pillar_focus", "ecosystem_industry",
+  "geo_audit_started", "geo_audit_scanned", "geo_audit_completed",
 ] as const;
 
 /** Propiedades que se guardan (el resto se descarta). Nunca datos personales. */

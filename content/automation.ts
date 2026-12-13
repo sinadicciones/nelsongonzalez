@@ -73,7 +73,7 @@ export const getInterest = (id: string) => interests.find((i) => i.id === id);
 
 /* ───────── Flujos ───────── */
 
-export type FlowId = "confirmacion" | "bienvenida" | "contenido" | "caso" | "carrito" | "entrevista" | "aviso" | "briefing" | "diagnostico";
+export type FlowId = "confirmacion" | "bienvenida" | "contenido" | "caso" | "carrito" | "entrevista" | "aviso" | "briefing" | "diagnostico" | "auditoria";
 
 export type FlowDef = {
   id: FlowId;
@@ -98,6 +98,7 @@ export const flows: FlowDef[] = [
   { id: "aviso", code: "005-B", name: "Aviso interno a Nelson", kind: "Interno", trigger: "Solicitud de entrevista completada", condition: "—", delayLabel: "Inmediato", delayMin: 0, stopsWhen: "—" },
   { id: "briefing", code: "006", name: "Briefing comercial a Nelson", kind: "Interno", trigger: "Formulario previo a la reunión enviado", condition: "Consentimiento de contacto marcado", delayLabel: "Inmediato", delayMin: 0, stopsWhen: "—" },
   { id: "diagnostico", code: "007", name: "Diagnóstico con IA a Nelson", kind: "Interno", trigger: "Visitante envía su diagnóstico", condition: "Autorización marcada", delayLabel: "Inmediato", delayMin: 0, stopsWhen: "—" },
+  { id: "auditoria", code: "008", name: "Auditoría de visibilidad en IA a Nelson", kind: "Interno", trigger: "Visitante envía su auditoría", condition: "Autorización marcada", delayLabel: "Inmediato", delayMin: 0, stopsWhen: "—" },
 ];
 
 export const getFlow = (id: FlowId) => flows.find((f) => f.id === id)!;

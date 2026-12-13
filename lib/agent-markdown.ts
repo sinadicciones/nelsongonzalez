@@ -9,6 +9,7 @@ import { services, getService, serviceFaq, projectOffers, priceLabel } from "@/c
 import { diagnosisPage, questions } from "@/content/diagnosis";
 import { ecosystemPage, platforms, responsibleUse, responsibleUseNote, steps, industries, stepText } from "@/content/ecosystem";
 import { privacyNote, STORED } from "@/content/privacy";
+import { aiCrawlers, checkDefs, geoFaq, geoPage, geoSteps } from "@/content/geo";
 import { getProject, projects } from "@/content/projects";
 import { publicRoutes, site } from "@/content/site";
 import { areas, tools } from "@/content/skills";
@@ -346,6 +347,26 @@ export function markdownFor(rawPath: string): string | null {
       "Debajo hay un chat que responde, solo con el contenido del sitio, dudas sobre el informe o sobre la experiencia, los proyectos y los servicios de Nelson.",
       "",
       `Agendar: ${u("/agendar-reunion")}`,
+    ]);
+    case "/auditoria-visibilidad-ia": return doc("Auditoría de visibilidad en IA", `${geoPage.title} ${geoPage.intro}`, [
+      "Herramienta gratuita e interactiva (requiere JavaScript). Datos: sitio web, marca, tres palabras clave, país y ciudad; opcionales: plataforma del sitio, industria, público, descripción del negocio, competidores, si publica contenido y si tiene perfil de empresa en Google.",
+      "",
+      "## Cómo se calcula",
+      "Puntaje = 60 % preparación técnica + 40 % presencia. Presencia por pregunta: mencionada 60 %, sitio citado 25 %, sitio visto en los resultados 15 %. La presencia se mide con Claude con búsqueda web, sin nombrar la marca; ChatGPT, Gemini y Perplexity pueden responder distinto.",
+      "",
+      ...checkDefs.map((c) => `- ${c.label} (peso ${c.weight}): ${c.what}`),
+      "",
+      "## Cómo aparecer en las respuestas de la IA",
+      ...geoSteps.map((s, n) => `${n + 1}. **${s.t}**: ${s.d}`),
+      "",
+      "## Rastreadores por asistente",
+      ...aiCrawlers.map((c) => `- ${c.assistant}: buscar y citar: ${c.search}; entrenamiento: ${c.training}`),
+      "",
+      "## Preguntas frecuentes",
+      ...geoFaq.flatMap((f) => [`**${f.q}** ${f.a}`, ""]),
+      geoPage.disclaimer,
+      "",
+      `Implementarlo con Nelson: ${u("/agendar-reunion?modalidad=proyecto")}`,
     ]);
     case "/agendar-reunion": return meeting();
     case "/entrevista": return interview();

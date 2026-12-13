@@ -119,6 +119,7 @@ export const publicRoutes = [
   { path: "/servicios", priority: 0.9 },
   { path: "/ecosistema-de-datos", priority: 0.8 },
   { path: "/diagnostico-ia", priority: 0.8 },
+  { path: "/auditoria-visibilidad-ia", priority: 0.8 },
   { path: "/agendar-reunion", priority: 0.9 },
   { path: "/contacto", priority: 0.6 },
   { path: "/entrevista", priority: 0.4 },

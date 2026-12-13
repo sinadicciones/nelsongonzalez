@@ -45,6 +45,7 @@ export default function Servicios() {
             </div>
             <div className="flex shrink-0 flex-wrap gap-3">
               <Link href="/diagnostico-ia" className="btn-ghost">Hacer el diagnóstico con IA</Link>
+              <Link href="/auditoria-visibilidad-ia" className="btn-ghost">Auditar mi visibilidad en IA</Link>
               <Link href="/agendar-reunion?modalidad=orientacion" className="btn-primary" data-event="meeting_started" data-event-id="services-orientacion">Necesito orientación <span aria-hidden>→</span></Link>
             </div>
           </div>
