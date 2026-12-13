@@ -149,3 +149,15 @@ html[data-wsp="drop"] .wsp-ring { animation: wsp-ring 1.4s ease-out 2.3s 2; }
   html[data-wsp="drop"] .wsp-btn, html[data-wsp="drop"] .wsp-ring { animation: none; }
   .wsp-bubble { transition: none; }
 }
+
+/* Recorrido de /lab/automatizacion: un pulso recorre las cuatro etapas. */
+.journey-pulse { animation: journey-pulse 6s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@keyframes journey-pulse {
+  0% { left: 0; opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-pulse { animation: none; left: 0; opacity: 1; }
+}

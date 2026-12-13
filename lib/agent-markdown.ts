@@ -2,6 +2,7 @@ import { pillars as brandPillars, pillarsClosing } from "@/content/pillars";
 import { howToCall, whenToUse } from "@/content/agents";
 import { getInsight, visibleInsights } from "@/content/insights";
 import { labModules } from "@/content/lab";
+import { automationApplications, automationConcepts, automationFaq, automationRules, flows as automationFlows, journey } from "@/content/automation";
 import { leadershipTeam, ninetyDays, pillars } from "@/content/leadership";
 import { metrics, headlineMetricIds, type Metric } from "@/content/metrics";
 import { certifications } from "@/content/certifications";
@@ -236,6 +237,35 @@ function lab() {
   ]);
 }
 
+function automation() {
+  return doc("Automatización de marketing en vivo", "Un flujo real de email marketing que explica cómo funciona mientras lo recibes: doble opt-in, contenido según intereses, reunión y carrito abandonado.", [
+    `Suscripción real en ${u("/lab/automatizacion")} (requiere navegador). El simulador de la página muestra seis días en siete segundos sin enviar nada.`,
+    "",
+    "## El recorrido en cuatro etapas",
+    "",
+    ...journey.flatMap((j) => [`### ${j.stage} · ${j.title} (${j.code})`, "", j.what, "", `- Por qué importa: ${j.why}`, `- En este sitio: ${j.here}`, ""]),
+    "## Conceptos",
+    "",
+    ...automationConcepts.map((c) => `- **${c.term}**: ${c.def} Aquí: ${c.here} Error común: ${c.mistake}`),
+    "",
+    "## Flujos",
+    "",
+    ...automationFlows.filter((f) => f.id !== "entrevista" && f.id !== "aviso").map((f) => `- ${f.code} · ${f.name} (${f.kind}): se activa cuando ${f.trigger.toLowerCase()}; ${f.delayLabel.toLowerCase()}; se detiene si ${f.stopsWhen === "—" ? "no aplica" : f.stopsWhen.toLowerCase()}.`),
+    "",
+    "## Reglas",
+    "",
+    ...automationRules.map((r) => `- **${r.label}**: ${r.text}`),
+    "",
+    "## La misma lógica en otros negocios (ejemplos ilustrativos)",
+    "",
+    ...automationApplications.flatMap((a) => [`### ${a.sector}`, "", ...a.steps.map((s) => `- ${s.stage}: ${s.text}`), ""]),
+    "## Preguntas frecuentes",
+    "",
+    ...automationFaq.flatMap((f) => [`### ${f.q}`, "", f.a, ""]),
+    `¿Quieres un flujo así en tu empresa? Agenda una reunión: ${u("/agendar-reunion")}`,
+  ]);
+}
+
 function labPage(path: string) {
   const m = labModules.find((x) => x.href?.split("#")[0] === path) ?? null;
   if (!m) return null;
@@ -267,7 +297,7 @@ function meeting() {
     site.bookingUrl ? `- Calendario (Cal.com): ${site.bookingUrl}` : "- Calendario: aún no publicado",
     site.contactEmail ? `- Alternativa: ${site.contactEmail}` : "",
     "",
-    "Valores de entrada por servicio en /servicios. La reserva y su confirmación las gestiona Cal.com.",
+    `Inversión: ${BUDGET_LABEL}. Servicios en ${u("/servicios")}. La reserva y su confirmación las gestiona Cal.com.`,
   ]);
 }
 
@@ -335,6 +365,7 @@ export function markdownFor(rawPath: string): string | null {
     case "/skills": return skills();
     case "/liderazgo": return leadership();
     case "/lab": return lab();
+    case "/lab/automatizacion": return automation();
     case "/contacto": return contact();
     case "/servicios": return serviceList();
     case "/ecosistema-de-datos": return ecosystemDoc();

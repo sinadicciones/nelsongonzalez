@@ -4,14 +4,16 @@ import { JsonLd } from "@/components/JsonLd";
 import { XRay } from "@/components/XRay";
 import { FlowSimulator } from "@/components/automation/FlowSimulator";
 import { SubscribeForm } from "@/components/automation/SubscribeForm";
-import { automationRules, flows } from "@/content/automation";
+import { Journey } from "@/components/automation/Journey";
+import { Reveal } from "@/components/Reveal";
+import { automationApplications, automationConcepts, automationFaq, automationRules, flows } from "@/content/automation";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/meta";
 import { personId } from "@/lib/schema";
 
 export const metadata = pageMeta({
   title: "Automatización de marketing en vivo",
-  description: "Suscríbete y experimenta una automatización real: doble opt-in, contenido según tus intereses y carrito abandonado al agendar una reunión. Con simulador de 6 días.",
+  description: "Aprende automatización de marketing experimentándola: doble opt-in, nurturing por intereses, conversión y carrito abandonado, con simulador de 6 días y ejemplos para tu negocio.",
   path: "/lab/automatizacion",
 });
 
@@ -27,13 +29,22 @@ export default function AutomationPage() {
   const url = `${site.url}/lab/automatizacion`;
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "WebPage", "@id": url, url, name: "Automatización de marketing en vivo", inLanguage: "es-CL", author: { "@id": personId }, about: ["Marketing automation", "Email marketing", "Doble opt-in", "Carrito abandonado"], isPartOf: { "@id": `${site.url}/lab` } }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "WebPage", "@id": url, url, name: "Automatización de marketing en vivo", inLanguage: "es-CL", author: { "@id": personId }, about: ["Marketing automation", "Email marketing", "Doble opt-in", "Carrito abandonado", "Lead nurturing"], isPartOf: { "@id": `${site.url}/lab` } }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", "@id": `${url}#preguntas`, mainEntity: automationFaq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
       <PageHero
         crumbs={[{ name: "Laboratorio", path: "/lab" }, { name: "Automatización", path: "/lab/automatizacion" }]}
         kicker="Laboratorio · Marketing Automation"
         title="No quiero contarte cómo funciona una automatización. Quiero que la experimentes."
-        intro="Suscríbete y entrarás a un flujo real: cada correo te explica por qué te llegó, qué lo activó y qué tecnología lo envió. Si prefieres no esperar, el simulador te muestra los seis días en siete segundos."
+        intro="Suscríbete y entrarás a un flujo real: cada correo te explica por qué te llegó, qué lo activó y qué tecnología lo envió. Si prefieres no esperar, el simulador te muestra los seis días en siete segundos. Al final, la misma lógica aplicada a tu negocio."
       />
+
+      <nav aria-label="En esta página" className="pb-12">
+        <div className="container-x flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-[0.14em]">
+          {[["#suscribirse", "Probarla"], ["#recorrido", "El recorrido"], ["#simulador", "Simulador"], ["#conceptos", "Conceptos"], ["#tu-negocio", "En tu negocio"], ["#preguntas", "Preguntas"]].map(([href, label], i) => (
+            <a key={href} href={href} className="border hairline px-3 py-2 text-paper/70 transition-colors hover:border-lime hover:text-lime"><span className="text-lime">{String(i + 1).padStart(2, "0")}</span> {label}</a>
+          ))}
+        </div>
+      </nav>
 
       <section id="suscribirse" className="scroll-mt-28 pb-24">
         <div className="container-x">
@@ -55,7 +66,20 @@ export default function AutomationPage() {
         </div>
       </section>
 
-      <section className="border-t hairline py-24">
+      <section id="recorrido" className="scroll-mt-28 border-t hairline py-24">
+        <div className="container-x">
+          <p className="eyebrow"><span className="text-lime">El recorrido</span> · lo que activas al suscribirte</p>
+          <div className="mt-6 grid gap-8 md:grid-cols-12 md:items-end">
+            <h2 className="font-display text-[clamp(2rem,4vw,3.6rem)] font-medium leading-[0.95] md:col-span-7">Cuatro etapas. Cada una con un trabajo distinto.</h2>
+            <p className="text-lg leading-relaxed text-mute md:col-span-5">Toda automatización de marketing, en cualquier industria, resuelve estas cuatro preguntas: ¿tengo permiso?, ¿qué le digo mientras decide?, ¿cuál es el siguiente paso? y ¿qué pasa si se queda a medio camino?</p>
+          </div>
+          <div className="mt-12">
+            <Journey />
+          </div>
+        </div>
+      </section>
+
+      <section id="simulador" className="scroll-mt-28 border-t hairline py-24">
         <div className="container-x">
           <p className="eyebrow"><span className="text-lime">Simulador</span> · sin envíos</p>
           <h2 className="mt-6 max-w-4xl font-display text-[clamp(2rem,4vw,3.6rem)] font-medium leading-[0.95]">Seis días en siete segundos.</h2>
@@ -65,6 +89,26 @@ export default function AutomationPage() {
               <FlowSimulator />
             </XRay>
           </div>
+        </div>
+      </section>
+
+      <section id="conceptos" className="scroll-mt-28 border-t hairline py-24">
+        <div className="container-x">
+          <p className="eyebrow"><span className="text-lime">Conceptos</span> · para leer cualquier automatización</p>
+          <h2 className="mt-6 max-w-4xl font-display text-[clamp(2rem,4vw,3.6rem)] font-medium leading-[0.95]">Seis ideas que separan un flujo útil de uno molesto.</h2>
+          <ul className="mt-12 grid gap-px bg-paper/10 sm:grid-cols-2 lg:grid-cols-3">
+            {automationConcepts.map((c, i) => (
+              <Reveal as="li" key={c.term} delay={(i % 3) * 0.06} className="flex flex-col bg-ink p-7 md:p-8">
+                <span className="font-mono text-xs text-lime">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-4 font-display text-2xl leading-tight">{c.term}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-paper/80">{c.def}</p>
+                <div className="mt-auto space-y-3 pt-6 text-sm">
+                  <p className="border-l-2 border-lime/60 pl-3 leading-relaxed text-paper/75"><span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-lime">Aquí</span>{c.here}</p>
+                  <p className="border-l-2 border-paper/15 pl-3 leading-relaxed text-mute"><span className="block font-mono text-[10px] uppercase tracking-[0.14em]">Error común</span>{c.mistake}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -94,6 +138,32 @@ export default function AutomationPage() {
         </div>
       </section>
 
+      <section id="tu-negocio" className="scroll-mt-28 border-t hairline py-24">
+        <div className="container-x">
+          <p className="eyebrow"><span className="text-lime">En tu negocio</span> · la misma lógica, otro contexto</p>
+          <div className="mt-6 grid gap-8 md:grid-cols-12 md:items-end">
+            <h2 className="font-display text-[clamp(2rem,4vw,3.6rem)] font-medium leading-[0.95] md:col-span-7">Cambia lo que vendes. Las cuatro etapas se mantienen.</h2>
+            <p className="text-lg leading-relaxed text-mute md:col-span-5">Un carrito abandonado no es solo una tienda online: es cualquier proceso que alguien empezó y no terminó. Así se traduce este experimento a tres tipos de negocio.</p>
+          </div>
+          <div className="mt-12 grid gap-px bg-paper/10 lg:grid-cols-3">
+            {automationApplications.map((a, i) => (
+              <Reveal key={a.sector} delay={i * 0.08} className="bg-ink p-7 md:p-8">
+                <h3 className="font-display text-2xl">{a.sector}</h3>
+                <ol className="mt-6 space-y-0">
+                  {a.steps.map((st, n) => (
+                    <li key={st.stage} className="grid grid-cols-[28px_1fr] gap-3 border-t hairline py-4 text-sm">
+                      <span className="font-mono text-xs text-lime">{String(n + 1).padStart(2, "0")}</span>
+                      <span><span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-mute">{st.stage}</span><span className="mt-1 block leading-relaxed text-paper/80">{st.text}</span></span>
+                    </li>
+                  ))}
+                </ol>
+              </Reveal>
+            ))}
+          </div>
+          <p className="mt-6 font-mono text-[11px] text-mute">Ejemplos ilustrativos: muestran la mecánica, no son casos de clientes ni resultados.</p>
+        </div>
+      </section>
+
       <section className="border-t hairline py-24">
         <div className="container-x grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -113,13 +183,36 @@ export default function AutomationPage() {
         </div>
       </section>
 
-      <section className="border-t hairline py-24">
-        <div className="container-x flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-          <div>
-            <p className="eyebrow">El último paso del funnel</p>
-            <h2 className="mt-6 max-w-3xl font-display text-[clamp(2rem,4vw,3.6rem)] font-medium leading-[0.95]">¿Y si en vez de simularlo, conversamos?</h2>
+      <section id="preguntas" className="scroll-mt-28 border-t hairline py-24">
+        <div className="container-x grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <p className="eyebrow"><span className="text-lime">Preguntas</span></p>
+            <h2 className="mt-6 font-display text-[clamp(2rem,4vw,3.2rem)] font-medium leading-[0.95]">Lo que suelen preguntarme.</h2>
           </div>
-          <Link href="/agendar-reunion" className="btn-primary" data-event="meeting_started" data-event-id="lab-automatizacion">Agendar una reunión →</Link>
+          <div className="md:col-span-8">
+            {automationFaq.map((f) => (
+              <details key={f.q} className="group border-t hairline py-5 last:border-b">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 font-display text-xl leading-snug transition-colors hover:text-lime [&::-webkit-details-marker]:hidden">
+                  {f.q}<span aria-hidden className="mt-1 font-mono text-sm text-lime transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 max-w-2xl leading-relaxed text-paper/75">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t hairline py-24">
+        <div className="container-x grid gap-px bg-paper/10 md:grid-cols-12">
+          <div className="bg-ink p-8 md:col-span-8 md:p-12">
+            <p className="eyebrow">El último paso del funnel</p>
+            <h2 className="mt-6 max-w-3xl font-display text-[clamp(2rem,4vw,3.6rem)] font-medium leading-[0.95]">¿Quieres un flujo así en tu empresa?</h2>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mute">Conversemos qué disparadores tiene tu negocio, qué debería pasar después de cada uno y cuándo tiene que detenerse. Y si llegas a mitad de camino del formulario, ya sabes lo que va a pasar.</p>
+          </div>
+          <div className="flex flex-col justify-end gap-4 bg-ink p-8 md:col-span-4 md:p-12">
+            <Link href="/agendar-reunion" className="btn-primary justify-center" data-event="meeting_started" data-event-id="lab-automatizacion">Agendar una reunión →</Link>
+            <Link href="/servicios" className="btn-ghost justify-center" data-event="tool_click" data-event-id="lab-automatizacion-servicios">Ver cómo trabajo</Link>
+          </div>
         </div>
       </section>
     </>

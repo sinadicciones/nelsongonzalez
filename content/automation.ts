@@ -116,3 +116,90 @@ export const automationRules = [
 export const CONSENT_TEXT =
   "Acepto recibir por email hasta 3 correos de The Nelson Experiment según mis intereses. Puedo darme de baja en cualquier momento.";
 export const REMINDER_TEXT = "Si no termino la solicitud, recuérdamelo una sola vez por email.";
+
+/* ───────── Contenido educativo de /lab/automatizacion ───────── */
+
+/** El recorrido completo: cuatro etapas, cada una con su correo real en este sitio. */
+export const journey = [
+  {
+    stage: "Permiso",
+    code: "000",
+    title: "Doble opt-in",
+    what: "La persona deja su correo y confirma con un clic que realmente quiere recibir algo.",
+    why: "Una lista con permiso confirmado entrega mejor y responde más que una lista grande sin él.",
+    here: "Te suscribes, llega «Confirma tu suscripción» y sin ese clic no recibes nada más.",
+  },
+  {
+    stage: "Relación",
+    code: "001 · 002 · 004",
+    title: "Nurturing segmentado",
+    what: "Una secuencia corta que entrega valor según lo que la persona dijo que le interesa.",
+    why: "Nadie compra en la primera visita. El contenido correcto mantiene la conversación viva sin presionar.",
+    here: "Bienvenida, contenido según tus intereses a los 2 días y el caso más parecido a los 5.",
+  },
+  {
+    stage: "Conversión",
+    code: "006",
+    title: "La reunión",
+    what: "El objetivo del flujo: pasar del correo a una conversación sobre un proyecto concreto.",
+    why: "Llegar a la reunión con contexto la vuelve útil desde el primer minuto, para ambas partes.",
+    here: "El formulario previo a la reunión me envía tu contexto y detiene el contenido pendiente.",
+  },
+  {
+    stage: "Recuperación",
+    code: "003",
+    title: "Carrito abandonado",
+    what: "Si alguien empezó y no terminó, un recordatorio oportuno le ayuda a retomar donde quedó.",
+    why: "Quien ya avanzó mostró la intención más alta. Olvidarlo es perder a la persona más cercana a decidir.",
+    here: "Si me contaste tu proyecto y no elegiste horario, y lo autorizaste, un único correo a las 24 horas.",
+  },
+] as const;
+
+/** Conceptos que sirven para entender cualquier automatización. */
+export const automationConcepts = [
+  { term: "Disparador", def: "El evento que inicia un flujo: una suscripción, un formulario enviado, una compra, un clic.", here: "Enviar el formulario de reunión dispara el briefing y, si lo autorizas, el recordatorio.", mistake: "Disparar por fecha y no por comportamiento: todos reciben lo mismo, haya hecho lo que haya hecho." },
+  { term: "Condición", def: "Lo que debe ser cierto para que el paso se ejecute cuando llega su momento.", here: "El recordatorio solo sale si todavía no elegiste horario y si lo pediste.", mistake: "Revisar las condiciones solo al inicio: a las 24 horas la persona quizás ya convirtió." },
+  { term: "Segmentación", def: "Dividir a las personas según lo que se sabe de ellas para hablarle distinto a cada grupo.", here: "Los intereses que marcas deciden el contenido del correo 002 y el caso del 004.", mistake: "Pedir datos para segmentar y después enviarle el mismo correo a todos." },
+  { term: "Lead magnet", def: "Lo que se ofrece a cambio del correo: una guía, una herramienta, una clase, una experiencia.", here: "La experiencia misma: cada correo muestra por qué te llegó y qué lo activó.", mistake: "Prometer algo genérico que atrae a personas que nunca van a comprar." },
+  { term: "Salida", def: "La regla que saca a la persona del flujo cuando ya logró el objetivo o ya no quiere seguir.", here: "Pedir una reunión cancela el contenido; elegir horario cancela el recordatorio; la baja lo cancela todo.", mistake: "Seguir enviando promociones a alguien que ya compró o ya agendó." },
+  { term: "Medición", def: "Saber qué paso funciona: confirmaciones, clics, conversiones y recuperaciones atribuibles a cada correo.", here: "El panel de resultados cuenta recordatorios enviados y conversiones posteriores, con datos agregados.", mistake: "Medir aperturas como si fueran resultados de negocio." },
+] as const;
+
+/** La misma lógica aplicada a otros negocios. Ejemplos ilustrativos, no casos ni resultados. */
+export const automationApplications = [
+  {
+    sector: "E-commerce",
+    steps: [
+      { stage: "Permiso", text: "Suscripción confirmada a cambio de una guía de compra o un beneficio de bienvenida." },
+      { stage: "Relación", text: "Productos y contenidos según la categoría que la persona navegó." },
+      { stage: "Conversión", text: "La compra. Al comprar, se detienen las promociones pendientes." },
+      { stage: "Recuperación", text: "Carrito con productos y sin pago: un recordatorio con lo que quedó adentro." },
+    ],
+  },
+  {
+    sector: "Servicios B2B",
+    steps: [
+      { stage: "Permiso", text: "Descarga de una guía o uso de una herramienta gratuita, con correo confirmado." },
+      { stage: "Relación", text: "Un caso del mismo rubro y contenido sobre el problema que la empresa declaró." },
+      { stage: "Conversión", text: "Reunión agendada con el contexto ya cargado para el equipo comercial." },
+      { stage: "Recuperación", text: "Cotización empezada y no enviada: un recordatorio para retomarla." },
+    ],
+  },
+  {
+    sector: "Educación y cursos",
+    steps: [
+      { stage: "Permiso", text: "Inscripción confirmada a una clase abierta o a un material de muestra." },
+      { stage: "Relación", text: "Contenido según el nivel o el objetivo que eligió la persona." },
+      { stage: "Conversión", text: "Matrícula. Al matricularse, cambia a un flujo de bienvenida al curso." },
+      { stage: "Recuperación", text: "Matrícula iniciada sin pago: un recordatorio antes del cierre de inscripciones." },
+    ],
+  },
+] as const;
+
+export const automationFaq = [
+  { q: "¿Qué es la automatización de marketing?", a: "Es definir de antemano qué comunicación recibe una persona según lo que hace: si se suscribe, si muestra interés en un tema, si empieza algo y no lo termina. Un sistema la ejecuta en el momento correcto y la detiene cuando la persona ya avanzó." },
+  { q: "¿Sirve el carrito abandonado si no vendo productos?", a: "Sí. Un carrito abandonado es cualquier proceso que alguien empezó y no terminó: una cotización, una reserva, una matrícula o, como en este sitio, una reunión sin horario elegido. La lógica es la misma: un recordatorio oportuno, con permiso y que se cancela si la persona ya terminó." },
+  { q: "¿Por qué usar doble opt-in si algunas personas no confirman?", a: "Porque la lista queda con direcciones reales de personas que pidieron estar ahí. Eso protege la entregabilidad y hace que las métricas del flujo reflejen interés real, no correos mal escritos o inscritos por terceros." },
+  { q: "¿Cuántos correos debería tener un flujo?", a: "Los necesarios para llevar a la persona al siguiente paso, y no más. Este flujo tiene tres correos de contenido y un recordatorio opcional, con un máximo de un correo de marketing cada 20 horas." },
+  { q: "¿Qué herramientas se necesitan?", a: "Depende del negocio y de lo que ya usa. Aquí funciona con Resend, una base de datos Postgres y una tarea programada; en otras empresas puede ser una plataforma de email marketing o un CRM. Lo que más importa es definir bien disparadores, condiciones y salidas." },
+] as const;
