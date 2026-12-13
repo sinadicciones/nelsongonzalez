@@ -123,3 +123,6 @@ html[data-xray="on"] main a[href^="http"]:not([href*="nelsongonzalez"]) { text-d
   .shot-zoom { transform: none !important; }
 }
 @keyframes deck-bar { from { width: 0; } to { width: 100%; } }
+/* Radar de señales: gira sobre el centro del SVG, no sobre la cuña. */
+@keyframes radar-spin { to { transform: rotate(360deg); } }
+.radar-sweep { transform-box: view-box; transform-origin: 50% 50%; animation: radar-spin 6s linear infinite; }

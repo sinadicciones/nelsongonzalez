@@ -24,14 +24,16 @@ export function SignalRadar() {
           <line x1={R} y1={20} x2={R} y2={R * 2 - 20} stroke="rgba(245,245,245,.06)" />
           <line x1={20} y1={R} x2={R * 2 - 20} y2={R} stroke="rgba(245,245,245,.06)" />
           {!reduce && (
-            <motion.g style={{ originX: "50%", originY: "50%" }} animate={{ rotate: 360 }} transition={{ duration: 6, repeat: Infinity, ease: "linear" }}>
-              <path d={`M ${R} ${R} L ${R} ${R - 190} A 190 190 0 0 1 ${R + 134} ${R - 134} Z`} fill="url(#sweep)" />
-            </motion.g>
+            <g className="radar-sweep">
+              <path d={`M ${R} ${R} L ${R} ${R - 180} A 180 180 0 0 1 ${R + 127} ${R - 127} Z`} fill="url(#sweep)" />
+              <line x1={R} y1={R} x2={R + 127} y2={R - 127} stroke="#C1FF38" strokeOpacity="0.6" strokeWidth="1.5" />
+            </g>
           )}
           <defs>
-            <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#C1FF38" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="#C1FF38" stopOpacity="0" />
+            {/* Gira en sentido horario: el borde que avanza (45°) brilla y la estela se apaga hacia las 12. */}
+            <linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1={R + 20} y1={R - 170} x2={R + 110} y2={R - 80}>
+              <stop offset="0%" stopColor="#C1FF38" stopOpacity="0" />
+              <stop offset="100%" stopColor="#C1FF38" stopOpacity="0.32" />
             </linearGradient>
           </defs>
           {pts.map((p) => (
