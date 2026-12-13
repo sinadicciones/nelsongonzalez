@@ -1,8 +1,8 @@
 /**
  * Formulario previo a la reunión: qué necesita, su empresa y presupuesto estimado.
  * Las opciones viven aquí (editables sin tocar componentes) y el servidor valida contra ellas.
- * Los rangos de presupuesto son referenciales para calificar la conversación. El valor de entrada público de cada
- * servicio está en content/services.ts (priceFrom).
+ * Los rangos de presupuesto son referenciales para calificar la conversación. Los servicios no publican precio
+ * (content/services.ts): el presupuesto se conversa en la reunión.
  */
 
 export type ModalityId = "direccion" | "proyecto" | "asesoria" | "orientacion";

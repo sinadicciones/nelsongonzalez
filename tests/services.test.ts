@@ -26,13 +26,10 @@ test("cada proyecto tiene su bloque «¿Qué podemos construir?» con un servici
   }
 });
 
-test("cada servicio publica solo un valor de entrada, y la FAQ coincide con él", () => {
+test("los servicios no publican precios: el presupuesto se conversa en la reunión", () => {
   const faq = serviceFaq.find((f) => f.q === "¿Cuánto cuesta?")!.a;
-  for (const s of services) {
-    assert.ok(s.priceFrom.amount > 0, s.slug);
-    assert.ok(faq.includes(`$${s.priceFrom.amount.toLocaleString("es-CL")}`), s.slug);
-  }
-  assert.doesNotMatch(JSON.stringify(services.map(({ priceFrom, ...rest }) => rest)), /\$\s?\d|USD|CLP/);
+  assert.match(faq, /presupuesto/);
+  assert.doesNotMatch(JSON.stringify({ services, serviceFaq }), /\$\s?\d|USD|CLP|IVA/);
 });
 
 test("las cifras de los proyectos enlazan a métricas existentes", () => {

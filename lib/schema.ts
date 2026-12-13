@@ -97,5 +97,4 @@ export const serviceNode = (s: Service) => ({
   provider: { "@id": personId },
   areaServed: { "@type": "Country", name: "Chile" },
   availableLanguage: "es",
-  offers: { "@type": "Offer", url: `${site.url}/servicios/${s.slug}`, priceCurrency: "CLP", priceSpecification: { "@type": "PriceSpecification", minPrice: s.priceFrom.amount, priceCurrency: "CLP", valueAddedTaxIncluded: false } },
 });

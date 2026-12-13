@@ -5,7 +5,7 @@ import { labModules } from "@/content/lab";
 import { leadershipTeam, ninetyDays, pillars } from "@/content/leadership";
 import { metrics, headlineMetricIds, type Metric } from "@/content/metrics";
 import { certifications } from "@/content/certifications";
-import { services, getService, serviceFaq, projectOffers, priceLabel } from "@/content/services";
+import { services, getService, serviceFaq, projectOffers, BUDGET_LABEL } from "@/content/services";
 import { diagnosisPage, questions } from "@/content/diagnosis";
 import { ecosystemPage, platforms, responsibleUse, responsibleUseNote, steps, industries, stepText } from "@/content/ecosystem";
 import { privacyNote, STORED } from "@/content/privacy";
@@ -177,7 +177,7 @@ function ecosystemDoc() {
 
 function serviceList() {
   return doc("Servicios", "Tres formas de trabajar con Nelson. Cada una indica su valor de entrada; el valor final se define en una propuesta escrita después de la primera reunión.", [
-    ...services.flatMap((s) => [`## ${s.name}${s.alias ? ` (${s.alias})` : ""}`, "", s.summary, "", `- Valor: ${priceLabel(s)} (CLP, referencial)`, `- Detalle: ${link(s.name, `/servicios/${s.slug}`)}`, `- Agendar con esta modalidad: ${u(`/agendar-reunion?modalidad=${s.modality}`)}`, ""]),
+    ...services.flatMap((s) => [`## ${s.name}${s.alias ? ` (${s.alias})` : ""}`, "", s.summary, "", `- Inversión: ${BUDGET_LABEL.toLowerCase()} (sin precio publicado)`, `- Detalle: ${link(s.name, `/servicios/${s.slug}`)}`, `- Agendar con esta modalidad: ${u(`/agendar-reunion?modalidad=${s.modality}`)}`, ""]),
     `¿No sabes cuál? ${u("/agendar-reunion?modalidad=orientacion")}`,
     "",
     "## Preguntas frecuentes",
@@ -194,7 +194,7 @@ function service(slug: string) {
     `**${s.headline}**`,
     "",
     `- Formato: ${s.format}`,
-    `- Valor: ${priceLabel(s)} (CLP, referencial; el valor final va en la propuesta escrita)`,
+    `- Inversión: ${BUDGET_LABEL.toLowerCase()}; el valor va en una propuesta escrita según el alcance`,
     `- Agendar: ${u(`/agendar-reunion?modalidad=${s.modality}`)}`,
     "",
     ...sec("Para quién es", s.forWho),
