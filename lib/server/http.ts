@@ -25,12 +25,19 @@ export async function readBody(req: Request): Promise<{ body: Body; isForm: bool
 export const one = (b: Body, k: string) => (Array.isArray(b[k]) ? (b[k] as string[])[0] : (b[k] as string | undefined)) ?? "";
 export const many = (b: Body, k: string) => (Array.isArray(b[k]) ? (b[k] as string[]) : b[k] ? [b[k] as string] : []);
 
-/** Mismo origen: bloquea envíos de formularios desde otros sitios. */
+/**
+ * Mismo origen: bloquea envíos de formularios desde otros sitios.
+ * Usa primero Sec-Fetch-Site (lo envían los navegadores modernos). Ojo: con una política
+ * de referencia «no-referrer», los formularios envían «Origin: null» aunque sean del mismo sitio.
+ */
 export function sameOrigin(req: Request) {
+  const site = req.headers.get("sec-fetch-site");
+  if (site) return site === "same-origin" || site === "none";
   const origin = req.headers.get("origin");
-  if (!origin) return true;
+  if (!origin || origin === "null") return true;
   try {
-    return new URL(origin).host === new URL(req.url).host;
+    const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? new URL(req.url).host;
+    return new URL(origin).host === host;
   } catch {
     return false;
   }

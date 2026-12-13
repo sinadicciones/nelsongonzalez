@@ -13,7 +13,10 @@ export const dynamic = "force-dynamic";
  */
 export async function POST(req: Request) {
   const { body, isForm } = await readBody(req);
-  const fail = (message: string, status = 400) => reply(req, isForm, { ok: false, message }, "/confirmar?estado=invalido", status);
+  const fail = (message: string, status = 400) => {
+    console.warn("[confirm] rechazado:", status, message);
+    return reply(req, isForm, { ok: false, message }, `/confirmar?estado=${status === 410 ? "invalido" : "error"}`, status);
+  };
   if (!sameOrigin(req)) return fail("Origen no permitido.", 403);
   if (!configured().database) return fail("No disponible.", 503);
   const tok = one(body, "t");

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { pageMeta } from "@/lib/meta";
 
-export const metadata = { ...pageMeta({ title: "Darme de baja", description: "Deja de recibir correos de The Nelson Experiment.", path: "/baja", noindex: true }), referrer: "no-referrer" as const };
+export const metadata = { ...pageMeta({ title: "Darme de baja", description: "Deja de recibir correos de The Nelson Experiment.", path: "/baja", noindex: true }), referrer: "same-origin" as const };
 
 export default async function Baja({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;

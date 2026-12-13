@@ -4,7 +4,7 @@ import { BookingForm } from "@/components/automation/BookingForm";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/meta";
 
-export const metadata = { ...pageMeta({ title: "Solicitar una entrevista", description: "Solicita una conversación de 30 minutos con Nelson González Rodríguez sobre roles de marketing digital, growth e innovación.", path: "/entrevista", noindex: true }), referrer: "no-referrer" as const };
+export const metadata = { ...pageMeta({ title: "Solicitar una entrevista", description: "Solicita una conversación de 30 minutos con Nelson González Rodríguez sobre roles de marketing digital, growth e innovación.", path: "/entrevista", noindex: true }), referrer: "same-origin" as const };
 
 export default async function Entrevista({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
