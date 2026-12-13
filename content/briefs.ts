@@ -128,7 +128,7 @@ const briefs: Record<string, PageBrief> = {
     entities: ["Nelson González Rodríguez", "Marketing digital", "Chile"],
     layers: [
       { layer: "Responder", question: "¿Qué necesito saber?", answer: "Preguntas frecuentes con respuestas citables." },
-      { layer: "Probar", question: "¿Con qué evidencia?", answer: "Las 13 métricas con su estado de verificación." },
+      { layer: "Probar", question: "¿Con qué evidencia?", answer: "Las métricas con su estado de verificación y las certificaciones." },
       { layer: "Humanizar", question: "¿Quién es la persona?", answer: "Historia personal: reinventarse también es una competencia." },
     ],
     cta: "Conversemos → /contacto",

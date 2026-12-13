@@ -55,7 +55,7 @@ export const chapters: Chapter[] = [
     summary: "BaseDeDatosChile.cl, ecommerce, automatización y crecimiento comercial.",
     body: [
       "BaseDeDatosChile.cl comenzó en Wix, migró a Shopify y hoy opera sobre una plataforma propia desarrollada con IA.",
-      "Durante la pandemia, cuando las empresas buscaban canales digitales de adquisición, alcanzó USD 15.000 de facturación mensual y más de 1.000 clientes (cifras reportadas).",
+      "Durante la pandemia, cuando las empresas buscaban canales digitales de adquisición, superó los 8.800 clientes con al menos una compra (exportación de Shopify).",
     ],
     projects: [{ label: "BaseDeDatosChile.cl", href: "/proyectos/basededatoschile" }],
   },

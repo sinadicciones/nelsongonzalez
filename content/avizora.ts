@@ -140,6 +140,6 @@ export const metricDefinitions = [
   { term: "Empresas monitoreadas", def: "Empresas que el sistema revisa activamente. Otras páginas mencionan 1,7 millones; no se mezcla con la cifra anterior hasta validar su definición." },
   { term: "Empresas con señales", def: "Empresas con al menos un acontecimiento reciente. Cifra publicada: 29.228." },
   { term: "Total de señales", def: "Acontecimientos detectados en una ventana de tiempo. Cifra publicada: 55.375 en 90 días." },
-  { term: "Fuentes conectadas", def: "Fuentes integradas en producción: 8, según Nelson (13-12-2026). La portada de avizora.cl menciona 12; la lista de esta página incluye también categorías y sistemas propios." },
+  { term: "Fuentes conectadas", def: "Fuentes integradas en producción: las 13 listadas en esta página, confirmadas por Nelson (13-12-2026). La portada de avizora.cl menciona 12." },
   { term: "Frecuencia de actualización", def: "Varía por fuente. La portada anuncia revisiones cada 15 minutos." },
 ];

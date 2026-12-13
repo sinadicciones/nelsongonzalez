@@ -10,6 +10,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { pageMeta } from "@/lib/meta";
 import { XRay } from "@/components/XRay";
 import { personId } from "@/lib/schema";
+import { Certifications } from "@/components/Certifications";
 
 export const metadata = pageMeta({
   title: "¿Quién es Nelson González Rodríguez?",
@@ -41,8 +42,8 @@ const FAQ: { q: string; a: React.ReactNode; plain: string }[] = [
   },
   {
     q: "¿Qué resultados ha conseguido en marketing digital?",
-    plain: "Según cifras reportadas por él: entre USD 25.000 y USD 50.000 mensuales de presupuesto publicitario gestionado para agencias; USD 15.000 de facturación mensual y más de 1.000 clientes en BaseDeDatosChile durante la pandemia; cerca de 200.000 seguidores orgánicos en SinAdicciones; y más de 50.000 suscriptores en TuCumpleañosFeliz. Documentadas con captura: 3.294 cotizaciones de tratamiento en 12 meses en SinAdicciones, 7.479 suscriptores de email y un ROAS de 5,15x en Meta Ads en BaseDeDatosChile.",
-    a: <>Según cifras reportadas por él: entre USD 25.000 y USD 50.000 mensuales de presupuesto publicitario gestionado para agencias; USD 15.000 de facturación mensual y más de 1.000 clientes en BaseDeDatosChile durante la pandemia; cerca de 200.000 seguidores orgánicos en SinAdicciones; y más de 50.000 suscriptores en TuCumpleañosFeliz. Documentadas con captura: 3.294 cotizaciones de tratamiento en 12 meses en SinAdicciones, 7.479 suscriptores de email y un ROAS de 5,15x en Meta Ads en BaseDeDatosChile. <a href="#metricas">Ver las fichas de evidencia</a>.</>,
+    plain: "Según cifras reportadas por él: entre USD 25.000 y USD 50.000 mensuales de presupuesto publicitario gestionado para agencias; cerca de 200.000 seguidores orgánicos en seis meses en SinAdicciones; y más de 50.000 suscriptores en TuCumpleañosFeliz. Documentadas: 3.294 cotizaciones de tratamiento en 12 meses en SinAdicciones; 8.818 clientes con compra, 7.479 suscriptores de email y un ROAS de 5,15x en Meta Ads en BaseDeDatosChile.",
+    a: <>Según cifras reportadas por él: entre USD 25.000 y USD 50.000 mensuales de presupuesto publicitario gestionado para agencias; cerca de 200.000 seguidores orgánicos en seis meses en SinAdicciones; y más de 50.000 suscriptores en TuCumpleañosFeliz. Documentadas: 3.294 cotizaciones de tratamiento en 12 meses en SinAdicciones; 8.818 clientes con compra, 7.479 suscriptores de email y un ROAS de 5,15x en Meta Ads en BaseDeDatosChile. <a href="#metricas">Ver las fichas de evidencia</a>.</>,
   },
   {
     q: "¿Cómo utiliza la inteligencia artificial?",
@@ -95,8 +96,15 @@ export default function SobreMi() {
 
       <section id="metricas" className="scroll-mt-24 border-t hairline py-24 md:py-32">
         <div className="container-x">
-          <SectionHead kicker="Resultados profesionales" title="Las 13 cifras, con su ficha." intro="Histórica: ocurrió en un periodo pasado. Reportada: informada por Nelson, con evidencia pendiente de adjuntar. Ninguna cifra se presenta como auditada." />
+          <SectionHead kicker="Resultados profesionales" title="Las cifras, con su ficha." intro="Documentada: respaldada por una captura o exportación revisada. Reportada: informada por Nelson, sin evidencia adjunta. Ninguna cifra se presenta como auditada." />
           <div className="mt-16"><MetricsGrid items={metrics} /></div>
+        </div>
+      </section>
+
+      <section id="certificaciones" className="scroll-mt-24 border-t hairline py-24 md:py-32">
+        <div className="container-x">
+          <SectionHead kicker="Certificaciones" title="Formación continua." intro="Certificaciones obtenidas a lo largo de la trayectoria. Algunas son de renovación periódica." />
+          <div className="mt-16"><Certifications /></div>
         </div>
       </section>
 

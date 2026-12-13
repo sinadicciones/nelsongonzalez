@@ -1,4 +1,5 @@
 import "server-only";
+import { certifications } from "@/content/certifications";
 import { pillars as brandPillars } from "@/content/pillars";
 import { site } from "@/content/site";
 import { chapters } from "@/content/timeline";
@@ -28,6 +29,7 @@ function build() {
     `Disponibilidad: ${site.availability.open ? site.availability.label : "No indicada"}.`,
     `Alternativa secundaria: ${site.careerOpportunities.open ? `${site.careerOpportunities.note} Cargos que evaluaría: ${site.targetRoles.join("; ")}.` : "no está buscando incorporación permanente."}`,
     `Temas que domina (según el sitio): ${site.knowsAbout.join("; ")}.`,
+    `Certificaciones obtenidas (algunas de renovación periódica, sin fecha publicada): ${certifications.map((c) => `${c.name} (${c.issuer})`).join("; ")}.`,
     "Formación: Diseño y Diseño y Programación Multimedia en INACAP. El sitio no indica años de estudio ni títulos adicionales.",
     "",
     "# Contacto",

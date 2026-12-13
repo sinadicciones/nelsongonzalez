@@ -144,7 +144,7 @@ export default function Home() {
             <MetricsGrid items={headline} />
           </XRay>
           <Reveal>
-            <Link href="/sobre-mi#metricas" className="link-u mt-8 inline-block font-mono text-xs uppercase tracking-[0.16em] text-mute hover:text-lime">Ver las 13 métricas con evidencia →</Link>
+            <Link href="/sobre-mi#metricas" className="link-u mt-8 inline-block font-mono text-xs uppercase tracking-[0.16em] text-mute hover:text-lime">Ver las {metrics.length} métricas con evidencia →</Link>
           </Reveal>
         </div>
       </section>

@@ -1,3 +1,4 @@
+import { certifications } from "@/content/certifications";
 import { site } from "@/content/site";
 import { projects, type Project } from "@/content/projects";
 
@@ -17,6 +18,7 @@ export const personSchema = () => ({
   nationality: { "@type": "Country", name: "Chile" },
   homeLocation: { "@type": "Country", name: "Chile" },
   knowsAbout: site.knowsAbout,
+  hasCredential: certifications.map((c) => ({ "@type": "EducationalOccupationalCredential", name: c.name, credentialCategory: "certification", recognizedBy: { "@type": "Organization", name: c.issuer } })),
   alumniOf: { "@type": "EducationalOrganization", name: "INACAP" },
   ...(site.portrait.src ? { image: `${site.url}${site.portrait.src}` } : {}),
   ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),

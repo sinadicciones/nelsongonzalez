@@ -2,6 +2,7 @@ import { site } from "@/content/site";
 import { projects } from "@/content/projects";
 import { howToCall, whenToUse } from "@/content/agents";
 import { publishedInsights } from "@/content/insights";
+import { metrics } from "@/content/metrics";
 
 export const dynamic = "force-static";
 
@@ -26,7 +27,7 @@ ${howToCall.map((h) => `- ${h}`).join("\n")}
 
 ## Páginas principales
 
-- [Sobre mí](${u("/sobre-mi")}): quién es, preguntas frecuentes y las 13 métricas con su estado de verificación.
+- [Sobre mí](${u("/sobre-mi")}): quién es, preguntas frecuentes y las ${metrics.length} métricas con su estado de verificación y las certificaciones.
 - [Trayectoria](${u("/trayectoria")}): evolución profesional en ocho capítulos.
 - [Proyectos](${u("/proyectos")}): nueve proyectos propios con caso de estudio.
 - [Skills](${u("/skills")}): competencias y herramientas (niveles autoevaluados).

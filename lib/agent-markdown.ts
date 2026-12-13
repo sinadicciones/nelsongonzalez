@@ -4,6 +4,7 @@ import { getInsight, visibleInsights } from "@/content/insights";
 import { labModules } from "@/content/lab";
 import { leadershipTeam, ninetyDays, pillars } from "@/content/leadership";
 import { metrics, headlineMetricIds, type Metric } from "@/content/metrics";
+import { certifications } from "@/content/certifications";
 import { privacyNote, STORED } from "@/content/privacy";
 import { getProject, projects } from "@/content/projects";
 import { publicRoutes, site } from "@/content/site";
@@ -84,9 +85,11 @@ function about() {
     `- Hoy: consultor independiente, dirección de marketing externa y proyectos digitales`,
     `- Perfiles: ${site.sameAs.join(", ")}`,
     "",
-    "## Las 13 cifras, con su ficha",
+    `- Certificaciones obtenidas: ${certifications.map((c) => `${c.name} (${c.issuer})`).join(", ")}`,
     "",
-    "Histórica: ocurrió en un periodo pasado. Reportada: informada por Nelson, con evidencia pendiente de adjuntar. Ninguna cifra se presenta como auditada.",
+    "## Las cifras, con su ficha",
+    "",
+    "Documentada: respaldada por una captura o exportación revisada. Reportada: informada por Nelson, sin evidencia adjunta. Ninguna cifra se presenta como auditada.",
     "",
     ...metrics.map(metricLine),
   ]);

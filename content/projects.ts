@@ -146,7 +146,7 @@ export const projects: Project[] = [
     skills: ["Growth Marketing", "Content Marketing", "Community Building", "Inbound Marketing", "Automatización", "Storytelling"],
     reportedResults: [
       { value: "3.294", label: "cotizaciones reales de tratamiento en 12 meses (dashboard, dic 2026)" },
-      { value: "≈ 200K", label: "seguidores con crecimiento orgánico" },
+      { value: "≈ 200K", label: "seguidores en 6 meses (orgánico)" },
       { value: "+1M", label: "reproducciones en varios videos" },
       { value: "≈ 3.000", label: "participantes en el Reto de 21 días" },
     ],
@@ -202,8 +202,7 @@ export const projects: Project[] = [
     monetization: "Venta de productos de información empresarial.",
     skills: ["SEO", "Ecommerce", "Inbound Marketing", "Email Marketing", "Gestión comercial", "Optimización de costos"],
     reportedResults: [
-      { value: "USD 15K", label: "facturación mensual alcanzada (pandemia)" },
-      { value: "+1.000", label: "clientes" },
+      { value: "8.818", label: "clientes con al menos una compra (Shopify, 2026)" },
       { value: "7.479", label: "suscriptores de email (Omnisend, dic 2026)" },
       { value: "5,15x", label: "ROAS en la campaña de Meta Ads con más inversión (nov 2023 – dic 2026)" },
     ],
