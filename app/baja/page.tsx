@@ -17,7 +17,7 @@ export default async function Baja({ searchParams }: { searchParams: Promise<Rec
       : estado === "invalido"
         ? { kicker: "Enlace inválido", title: "No encontré esta suscripción.", body: "Puede que ya estuviera dada de baja." }
         : b
-          ? { kicker: "Recordatorio", title: "¿Cancelar el recordatorio?", body: "No recibirás el correo para continuar tu solicitud de entrevista." }
+          ? { kicker: "Recordatorio", title: "¿Cancelar el recordatorio?", body: "No recibirás el correo para retomar tu solicitud." }
           : { kicker: "Baja", title: "¿Dejar de recibir correos?", body: "Un clic y se cancelan todos los envíos pendientes. Sin preguntas." };
 
   return (

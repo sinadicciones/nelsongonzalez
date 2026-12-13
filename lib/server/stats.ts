@@ -54,7 +54,8 @@ export async function loadDashboard() {
       (select count(*) from bookings where email not like '%@resend.dev') as booking_started,
       (select count(*) from bookings where email not like '%@resend.dev' and status = 'completed') as booking_completed,
       (select count(*) from flow_runs where flow = 'carrito' and status = 'sent') as carts_sent,
-      (select count(*) from bookings b where b.status = 'completed' and exists (select 1 from flow_runs r where r.flow = 'carrito' and r.ref = b.token and r.status = 'sent' and r.sent_at < b.completed_at)) as carts_recovered,
+      ((select count(*) from bookings b where b.status = 'completed' and exists (select 1 from flow_runs r where r.flow = 'carrito' and r.ref = b.token and r.status = 'sent' and r.sent_at < b.completed_at))
+        + (select count(*) from leads l where l.booked_at is not null and exists (select 1 from flow_runs r where r.flow = 'carrito' and r.ref = l.token and r.status = 'sent' and r.sent_at < l.booked_at))) as carts_recovered,
       (select count(*) from email_log where status = 'sent') as emails_sent`) as Record<string, string>[];
 
   return {

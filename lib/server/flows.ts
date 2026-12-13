@@ -79,15 +79,20 @@ async function processRun(run: Run): Promise<"sent" | "skipped" | "deferred" | "
   };
 
   if (run.flow === "carrito") {
-    const [b] = (await sql`select token, name, email, status, reminder_consent from bookings where token = ${run.ref}`) as { token: string; name: string; email: string; status: string; reminder_consent: boolean }[];
-    if (!b || b.status !== "started" || !b.reminder_consent) return done("skipped").then(() => "skipped" as const);
-    const sub = await getSubscriber(b.email);
+    // Reunión: formulario enviado sin elegir horario. Si no, solicitud de /entrevista sin terminar.
+    const [l] = (await sql`select token, name, email, booked_at, reminder_consent from leads where token = ${run.ref}`) as { token: string; name: string; email: string; booked_at: string | null; reminder_consent: boolean }[];
+    const [b] = l ? [] : ((await sql`select token, name, email, status, reminder_consent from bookings where token = ${run.ref}`) as { token: string; name: string; email: string; status: string; reminder_consent: boolean }[]);
+    if (l ? l.booked_at || !l.reminder_consent : !b || b.status !== "started" || !b.reminder_consent) return done("skipped").then(() => "skipped" as const);
+    const c = (l ?? b)!;
+    const kind = l ? "reunion" as const : "entrevista" as const;
+    const sub = await getSubscriber(c.email);
     if (sub && (sub.status === "unsubscribed" || sub.status === "bounced" || sub.status === "complained")) return done("skipped").then(() => "skipped" as const);
     const base = baseUrl();
-    const resume = `${base}/entrevista?b=${encodeURIComponent(b.token)}`;
-    const optOut = `${base}/baja?b=${encodeURIComponent(b.token)}`;
-    const email = abandonEmail({ baseUrl: base, name: b.name, resumeUrl: resume, optOutUrl: optOut });
-    const r = await send({ to: b.email, email, idempotencyKey: `abandon-${run.id}`, unsubUrl: optOut, oneClickUrl: `${base}/api/unsubscribe?b=${encodeURIComponent(b.token)}` });
+    const tok = encodeURIComponent(c.token);
+    const resume = l ? `${base}/agendar-reunion?ref=${tok}` : `${base}/entrevista?b=${tok}`;
+    const optOut = `${base}/baja?b=${tok}`;
+    const email = abandonEmail({ baseUrl: base, name: c.name, resumeUrl: resume, optOutUrl: optOut, kind });
+    const r = await send({ to: c.email, email, idempotencyKey: `abandon-${run.id}`, unsubUrl: optOut, oneClickUrl: `${base}/api/unsubscribe?b=${tok}` });
     if (!r.ok) throw new Error(r.error);
     // Pedido explícitamente: no se aplaza, pero cuenta para la frecuencia de los siguientes.
     if (sub) await sql`update subscribers set last_marketing_at = now() where id = ${sub.id}`;

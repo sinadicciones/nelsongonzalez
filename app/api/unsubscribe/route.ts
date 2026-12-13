@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
  * Baja. Acepta:
  *  - POST de un clic (RFC 8058) desde el cliente de correo: ?t=… con cuerpo List-Unsubscribe=One-Click.
  *  - POST del formulario de /baja.
- * `t` = token de suscriptor · `b` = token de solicitud de entrevista (solo cancela el recordatorio).
+ * `t` = token de suscriptor · `b` = token de una solicitud de reunión o de entrevista (solo cancela el recordatorio).
  */
 export async function POST(req: Request) {
   const url = new URL(req.url);
@@ -28,7 +28,10 @@ export async function POST(req: Request) {
     if (rows[0]) await sql`update flow_runs set status = 'cancelled' where email = ${rows[0].email} and status = 'scheduled'`;
     found = !!exists;
   } else if (b) {
-    const rows = (await sql`update bookings set reminder_consent = false where token = ${b} returning email`) as { email: string }[];
+    const rows = [
+      ...((await sql`update leads set reminder_consent = false where token = ${b} returning email`) as { email: string }[]),
+      ...((await sql`update bookings set reminder_consent = false where token = ${b} returning email`) as { email: string }[]),
+    ];
     if (rows[0]) await sql`update flow_runs set status = 'cancelled' where ref = ${b} and flow = 'carrito' and status = 'scheduled'`;
     found = rows.length > 0;
   }

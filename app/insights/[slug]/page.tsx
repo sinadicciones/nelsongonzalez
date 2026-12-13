@@ -87,7 +87,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 <ul className="mt-4 space-y-2">{projects.map((p) => <li key={p.slug}><Link href={`/proyectos/${p.slug}`} className="font-display text-xl hover:text-lime">{p.name} →</Link></li>)}</ul>
               </div>
             )}
-            <Link href="/entrevista" className="btn-primary" data-event="interview_cta_click">Conversemos →</Link>
+            <Link href="/agendar-reunion" className="btn-primary" data-event="meeting_started" data-event-id="insight">Conversemos →</Link>
           </aside>
         </div>
       </article>

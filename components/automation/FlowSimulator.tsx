@@ -18,46 +18,45 @@ const fmt = (t: number) => {
   return `Día ${d} · ${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 };
 
-/** Reproduce la lógica del servidor (lib/server/flows.ts) sin enviar nada. */
+/** Reproduce la lógica del servidor (lib/server/flows.ts y /api/leads) sin enviar nada. */
 function simulate(o: { subscribe: boolean; booking: boolean; reminder: boolean; complete: Complete }): Evt[] {
   const ev: Evt[] = [];
-  const bookStart = 20 * 60; // día 0, 20:00
-  const completeAt = !o.booking || o.complete === "nunca" ? Infinity : o.complete === "antes" ? bookStart + 3 * 60 : bookStart + DAY + 2 * 60;
-  const marketing: { key: string; t: number; flow: FlowId; label: string; requires: "sub" | "booking" }[] = [];
+  const formAt = 20 * 60; // día 0, 20:00: envía el formulario previo a la reunión
+  const bookedAt = !o.booking || o.complete === "nunca" ? Infinity : o.complete === "antes" ? formAt + 3 * 60 : formAt + DAY + 2 * 60;
+  const stopAt = o.booking ? formAt : Infinity; // pedir la reunión detiene el contenido pendiente
+  const marketing: { key: string; t: number; flow: FlowId; label: string }[] = [];
 
   if (o.subscribe) {
     ev.push({ key: "sub", t: 0, label: "Te suscribes en /lab/automatizacion", status: "action" });
     ev.push({ key: "000", t: 0, flow: "confirmacion", label: getFlow("confirmacion").name, status: "sent", note: "Transaccional · no cuenta para la frecuencia" });
     ev.push({ key: "ok", t: 6, label: "Haces clic en «Confirmar»", status: "action" });
-    marketing.push({ key: "001", t: 6, flow: "bienvenida", label: getFlow("bienvenida").name, requires: "sub" });
-    marketing.push({ key: "002", t: 6 + 2 * DAY, flow: "contenido", label: getFlow("contenido").name, requires: "sub" });
-    marketing.push({ key: "004", t: 6 + 5 * DAY, flow: "caso", label: getFlow("caso").name, requires: "sub" });
+    marketing.push({ key: "001", t: 6, flow: "bienvenida", label: getFlow("bienvenida").name });
+    marketing.push({ key: "002", t: 6 + 2 * DAY, flow: "contenido", label: getFlow("contenido").name });
+    marketing.push({ key: "004", t: 6 + 5 * DAY, flow: "caso", label: getFlow("caso").name });
   }
   if (o.booking) {
-    ev.push({ key: "bstart", t: bookStart, label: `Inicias la solicitud de entrevista${o.reminder ? " y autorizas un recordatorio" : ""}`, status: "action" });
-    if (o.reminder) marketing.push({ key: "003", t: bookStart + DAY, flow: "carrito", label: getFlow("carrito").name, requires: "booking" });
+    ev.push({ key: "bstart", t: formAt, label: `Me cuentas tu proyecto en /agendar-reunion${o.reminder ? " y autorizas un recordatorio" : ""}`, status: "action" });
+    ev.push({ key: "006", t: formAt, flow: "briefing", label: getFlow("briefing").name, status: "sent", note: "Interno · llega con el contexto de tu proyecto" });
+    if (o.reminder) marketing.push({ key: "003", t: formAt + DAY, flow: "carrito", label: getFlow("carrito").name });
   }
-  if (completeAt < Infinity) {
-    ev.push({ key: "bdone", t: completeAt, label: "Completas la solicitud", status: "action" });
-    ev.push({ key: "005", t: completeAt, flow: "entrevista", label: getFlow("entrevista").name, status: "sent", note: "Transaccional" });
-    ev.push({ key: "005b", t: completeAt, flow: "aviso", label: getFlow("aviso").name, status: "sent", note: "Interno · reply-to al candidato" });
-  }
+  if (bookedAt < Infinity) ev.push({ key: "bdone", t: bookedAt, label: "Eliges horario en el calendario", status: "action", note: "La invitación y sus recordatorios los envía Cal.com" });
 
   // Cola de marketing: la conversión cancela y la frecuencia aplaza.
   // El recordatorio 003 fue pedido explícitamente: no se aplaza, pero sí cuenta para la frecuencia.
   let last = -Infinity;
   for (const m of marketing.sort((a, b) => a.t - b.t)) {
-    const stoppable = m.flow !== "bienvenida";
-    if (stoppable && m.t >= completeAt) {
-      ev.push({ key: m.key, t: completeAt, flow: m.flow, label: m.label, status: "cancelled", note: "Cancelado: ya completaste la solicitud" });
+    const cut = m.flow === "carrito" ? bookedAt : m.flow === "bienvenida" ? Infinity : stopAt;
+    const why = m.flow === "carrito" ? "Cancelado: ya elegiste horario" : "Cancelado: ya pediste una reunión";
+    if (m.t >= cut) {
+      ev.push({ key: m.key, t: cut, flow: m.flow, label: m.label, status: "cancelled", note: why });
       continue;
     }
     let t = m.t;
     if (m.flow !== "carrito" && t - last < GAP) {
       t = last + GAP;
       ev.push({ key: `${m.key}-d`, t: m.t, flow: m.flow, label: m.label, status: "deferred", note: `Aplazado a ${fmt(t)} · máx. 1 correo de marketing cada 20 h` });
-      if (stoppable && t >= completeAt) {
-        ev.push({ key: m.key, t: completeAt, flow: m.flow, label: m.label, status: "cancelled", note: "Cancelado: ya completaste la solicitud" });
+      if (t >= cut) {
+        ev.push({ key: m.key, t: cut, flow: m.flow, label: m.label, status: "cancelled", note: why });
         continue;
       }
     }
@@ -74,7 +73,7 @@ function build(flow: FlowId, name: string, ints: InterestId[]): EmailOut {
     case "bienvenida": return welcomeEmail({ baseUrl: DEMO, name: n, interests: ints, unsubUrl: `${DEMO}/baja?t=demo`, variant: "A" });
     case "contenido": return contentEmail({ baseUrl: DEMO, name: n, interests: ints, unsubUrl: `${DEMO}/baja?t=demo` });
     case "caso": return caseEmail({ baseUrl: DEMO, name: n, interests: ints, unsubUrl: `${DEMO}/baja?t=demo` });
-    case "carrito": return abandonEmail({ baseUrl: DEMO, name: n, resumeUrl: `${DEMO}/entrevista?b=demo`, optOutUrl: `${DEMO}/baja?b=demo` });
+    case "carrito": return abandonEmail({ baseUrl: DEMO, name: n, resumeUrl: `${DEMO}/agendar-reunion?ref=demo`, optOutUrl: `${DEMO}/baja?b=demo` });
     case "entrevista": return bookingConfirmEmail({ baseUrl: DEMO, name: n, preferred: "Martes o jueves en la mañana" });
     case "aviso": return notifyEmail({ name: name || "Persona de ejemplo", email: "persona@empresa-ejemplo.cl", company: "Empresa Ejemplo SpA", role: "Gerencia de Marketing", preferred: "Martes o jueves en la mañana", message: "Buscamos liderar growth.", subscribed: true });
     case "briefing": return leadBriefEmail({ ref: "demo", modality: "Desarrollo de un proyecto o producto digital", name: name || "Persona de ejemplo", email: "persona@empresa-ejemplo.cl", company: "Empresa Ejemplo SpA", role: "Gerencia Comercial", industry: "Servicios B2B", audience: "A empresas (B2B)", needQuestion: "¿Qué necesitas construir?", need: "Un asistente con IA que califique a los prospectos que llegan por la web (ejemplo ficticio).", timeline: "En 1 a 3 meses", budget: "Aún no lo sé", workMode: "Remota", variant: "A" });
@@ -153,12 +152,12 @@ export function FlowSimulator() {
         </fieldset>
         <div className="mt-6 space-y-3 text-sm">
           <label className="flex items-center gap-3"><input type="checkbox" checked={subscribe} onChange={(e) => setSubscribe(e.target.checked)} className="size-4 accent-[#C1FF38]" />Me suscribo y confirmo</label>
-          <label className="flex items-center gap-3"><input type="checkbox" checked={booking} onChange={(e) => setBooking(e.target.checked)} className="size-4 accent-[#C1FF38]" />Esa noche inicio una solicitud de entrevista</label>
+          <label className="flex items-center gap-3"><input type="checkbox" checked={booking} onChange={(e) => setBooking(e.target.checked)} className="size-4 accent-[#C1FF38]" />Esa noche te cuento mi proyecto para agendar</label>
           <label className={`flex items-center gap-3 ${booking ? "" : "opacity-40"}`}><input type="checkbox" disabled={!booking} checked={reminder} onChange={(e) => setReminder(e.target.checked)} className="size-4 accent-[#C1FF38]" />Autorizo un recordatorio</label>
         </div>
         <fieldset className={`mt-5 ${booking ? "" : "opacity-40"}`} disabled={!booking}>
-          <legend className="field-label">¿Completo la solicitud?</legend>
-          {([["nunca", "No la completo"], ["antes", "Sí, el mismo día"], ["despues", "Sí, después del recordatorio"]] as const).map(([v, l]) => (
+          <legend className="field-label">¿Elijo horario en el calendario?</legend>
+          {([["nunca", "No lo elijo"], ["antes", "Sí, esa misma noche"], ["despues", "Sí, después del recordatorio"]] as const).map(([v, l]) => (
             <label key={v} className="mt-2 flex items-center gap-3 text-sm"><input type="radio" name="sim-complete" checked={complete === v} onChange={() => setComplete(v)} className="size-4 accent-[#C1FF38]" />{l}</label>
           ))}
         </fieldset>

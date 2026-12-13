@@ -13,5 +13,6 @@ export async function POST(req: Request) {
   await ensureSchema();
   await db()`update leads set status = 'reunion', booked_at = coalesce(booked_at, now())
     where token = ${ref} and created_at > now() - interval '2 days'`;
+  await db()`update flow_runs set status = 'cancelled' where flow = 'carrito' and ref = ${ref} and status = 'scheduled'`;
   return reply(req, isForm, { ok: true }, "/agendar-reunion");
 }

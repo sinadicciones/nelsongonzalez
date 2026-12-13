@@ -11,7 +11,7 @@ import { personId } from "@/lib/schema";
 
 export const metadata = pageMeta({
   title: "Automatización de marketing en vivo",
-  description: "Suscríbete y experimenta una automatización real: doble opt-in, contenido según tus intereses, carrito abandonado y entrevista. Con simulador de 6 días.",
+  description: "Suscríbete y experimenta una automatización real: doble opt-in, contenido según tus intereses y carrito abandonado al agendar una reunión. Con simulador de 6 días.",
   path: "/lab/automatizacion",
 });
 
@@ -46,7 +46,7 @@ export default function AutomationPage() {
                 <li><span className="font-mono text-xs text-lime">002 · +2 días</span><br />Contenido según lo que marcaste.</li>
                 <li><span className="font-mono text-xs text-lime">004 · +5 días</span><br />El caso de estudio más cercano a tu interés.</li>
               </ol>
-              <p className="mt-8 text-sm text-mute">Si solicitas una entrevista en el camino, el flujo se detiene solo.</p>
+              <p className="mt-8 text-sm text-mute">Si pides una reunión en el camino, el flujo se detiene solo.</p>
             </div>
             <div className="bg-ink p-8 md:p-12 lg:col-span-7">
               <SubscribeForm />
@@ -78,7 +78,7 @@ export default function AutomationPage() {
                 <tr className="border-b hairline"><th className="py-3 pr-4">Flujo</th><th className="py-3 pr-4">Tipo</th><th className="py-3 pr-4">Se activa cuando</th><th className="py-3 pr-4">Condición</th><th className="py-3 pr-4">Cuándo</th><th className="py-3">Se detiene si</th></tr>
               </thead>
               <tbody>
-                {flows.map((f) => (
+                {flows.filter((f) => f.id !== "entrevista" && f.id !== "aviso").map((f) => (
                   <tr key={f.id} className="border-b hairline align-top">
                     <td className="py-4 pr-4"><span className="font-mono text-xs text-lime">{f.code}</span><br /><span className="text-paper">{f.name}</span></td>
                     <td className="py-4 pr-4 text-paper/75">{f.kind}</td>
@@ -119,7 +119,7 @@ export default function AutomationPage() {
             <p className="eyebrow">El último paso del funnel</p>
             <h2 className="mt-6 max-w-3xl font-display text-[clamp(2rem,4vw,3.6rem)] font-medium leading-[0.95]">¿Y si en vez de simularlo, conversamos?</h2>
           </div>
-          <Link href="/entrevista" className="btn-primary" data-event="interview_cta_click">Solicitar una entrevista →</Link>
+          <Link href="/agendar-reunion" className="btn-primary" data-event="meeting_started" data-event-id="lab-automatizacion">Agendar una reunión →</Link>
         </div>
       </section>
     </>

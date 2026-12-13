@@ -133,6 +133,7 @@ const SCHEMA = [
     booked_at timestamptz
   )`,
   `create index if not exists leads_created on leads (created_at)`,
+  `alter table leads add column if not exists reminder_consent boolean not null default false`,
   `create table if not exists diagnoses (
     id bigserial primary key,
     token text not null unique,

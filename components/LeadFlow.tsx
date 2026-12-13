@@ -25,14 +25,25 @@ export function LeadFlow({ calLink, bookingUrl, careerOpen }: { calLink: string;
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const [ref, setRef] = useState<string>("");
+  const [resumed, setResumed] = useState(false);
   const top = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const modality = data.modality as ModalityId | undefined;
   const m = modalities.find((x) => x.id === modality);
 
+  // Llegada desde el recordatorio (?ref=…): el contexto ya está guardado, se abre directo el calendario.
   // Llegada desde /servicios: ?modalidad=… preselecciona la modalidad y abre el paso «Tu empresa».
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("modalidad");
+    const sp = new URLSearchParams(window.location.search);
+    const back = sp.get("ref");
+    if (back && /^[\w-]{6,40}$/.test(back)) {
+      setRef(back);
+      setResumed(true);
+      setStep(3);
+      track("lead_resumed");
+      return;
+    }
+    const q = sp.get("modalidad");
     if (!isModality(q)) return;
     setData((d) => (d.modality ? d : { ...d, modality: q }));
     setStep((s) => (s === 0 ? 1 : s));
@@ -48,6 +59,7 @@ export function LeadFlow({ calLink, bookingUrl, careerOpen }: { calLink: string;
     const next: Data = { ...data };
     fd.forEach((v, k) => { if (typeof v === "string") next[k] = v; });
     if (!fd.has("consent") && form.querySelector('[name="consent"]')) next.consent = "";
+    if (!fd.has("reminder") && form.querySelector('[name="reminder"]')) next.reminder = "";
     setData(next);
     return next;
   };
@@ -72,7 +84,7 @@ export function LeadFlow({ calLink, bookingUrl, careerOpen }: { calLink: string;
     setError(null);
     try {
       const variant = localStorage.getItem(EXP_KEY);
-      const res = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...all, consent: all.consent === "on", variant }) });
+      const res = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...all, consent: all.consent === "on", reminder: all.reminder === "on", variant }) });
       const r = (await res.json().catch(() => ({ ok: false }))) as { ok: boolean; message?: string; ref?: string };
       if (!r.ok) {
         setError(r.message ?? "No pude guardar el formulario. Prueba de nuevo.");
@@ -216,6 +228,10 @@ export function LeadFlow({ calLink, bookingUrl, careerOpen }: { calLink: string;
             <p className="text-xs text-mute">El presupuesto es opcional y referencial: sirve para proponerte algo realista, no para descartar tu solicitud.</p>
             <div className="hp" aria-hidden><label>No completar <input type="text" name="website_hp" tabIndex={-1} autoComplete="off" /></label></div>
             <label className="flex items-start gap-3 text-sm text-paper/75">
+              <input type="checkbox" name="reminder" className="mt-1 size-4 accent-[#C1FF38]" defaultChecked={v("reminder") === "on"} />
+              <span>Opcional: si no alcanzo a elegir horario, recuérdamelo una sola vez por correo en 24 horas.</span>
+            </label>
+            <label className="flex items-start gap-3 text-sm text-paper/75">
               <input type="checkbox" name="consent" required className="mt-1 size-4 accent-[#C1FF38]" defaultChecked={v("consent") === "on"} />
               <span>{LEAD_CONSENT} <Link href="/privacidad" className="underline underline-offset-4">Privacidad</Link>.</span>
             </label>
@@ -224,6 +240,16 @@ export function LeadFlow({ calLink, bookingUrl, careerOpen }: { calLink: string;
               <button type="button" className="font-mono text-xs uppercase tracking-[0.16em] text-mute hover:text-lime" onClick={(e) => { collect(e.currentTarget.form!); setStep(1); }}>← Volver</button>
             </div>
           </motion.form>
+        )}
+
+        {step === 3 && resumed && !m && (
+          <motion.div key="s3r" {...anim}>
+            <div className="mb-8 border border-lime/30 bg-lime/[0.04] p-5">
+              <p className="eyebrow text-lime">Retomemos</p>
+              <p className="mt-2 text-sm leading-relaxed text-paper/80">Ya tengo el contexto que me enviaste. Solo falta elegir el horario.</p>
+            </div>
+            <CalEmbed calLink={calLink} url={bookingUrl} prefill={{ notes: `Ref. ${ref}` }} autoLoad onBooked={markBooked} />
+          </motion.div>
         )}
 
         {step === 3 && m && (

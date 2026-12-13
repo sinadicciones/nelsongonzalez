@@ -3,7 +3,7 @@ import { audiences, budgetLabel, budgetOpen, budgets, industries, isModality, la
 import { leadBriefEmail } from "@/lib/email/templates";
 import { ensureSchema, db } from "@/lib/server/db";
 import { configured, env } from "@/lib/server/env";
-import { cancel } from "@/lib/server/flows";
+import { cancel, processDue, schedule } from "@/lib/server/flows";
 import { one, readBody, reply, sameOrigin } from "@/lib/server/http";
 import { send } from "@/lib/server/mailer";
 import { clean, cleanMultiline, clientIpHash, normEmail, rateLimit, token, validEmail } from "@/lib/server/security";
@@ -66,6 +66,7 @@ export async function POST(req: Request) {
     budget: pick(one(body, "budget"), [...budgets[modality].options, ...budgetOpen].map((o) => o.id)),
     workMode: pick(one(body, "work_mode"), workModes.map((o) => o.id)),
     variant: pick(one(body, "variant"), ["A", "B"]),
+    reminder: one(body, "reminder") === "on" || one(body, "reminder") === "true",
   };
 
   // Sin base de datos el visitante igual puede agendar (el calendario no depende de esto).
@@ -75,11 +76,14 @@ export async function POST(req: Request) {
   if (!(await rateLimit(`lead:ip:${clientIpHash(req)}`, 6, 60))) return fail("Demasiados intentos. Prueba más tarde.", 429);
 
   const ref = token(12);
-  await db()`insert into leads (token, modality, name, email, company, role, phone, website, industry, audience, team, need, challenge, goal, timeline, budget, work_mode, consent_text, variant)
-    values (${ref}, ${lead.modality}, ${lead.name}, ${lead.email}, ${lead.company}, ${lead.role}, ${lead.phone}, ${lead.website}, ${lead.industry}, ${lead.audience}, ${lead.team}, ${lead.need}, ${lead.challenge}, ${lead.goal}, ${lead.timeline}, ${lead.budget}, ${lead.workMode}, ${LEAD_CONSENT}, ${lead.variant})`;
+  await db()`insert into leads (token, modality, name, email, company, role, phone, website, industry, audience, team, need, challenge, goal, timeline, budget, work_mode, consent_text, variant, reminder_consent)
+    values (${ref}, ${lead.modality}, ${lead.name}, ${lead.email}, ${lead.company}, ${lead.role}, ${lead.phone}, ${lead.website}, ${lead.industry}, ${lead.audience}, ${lead.team}, ${lead.need}, ${lead.challenge}, ${lead.goal}, ${lead.timeline}, ${lead.budget}, ${lead.workMode}, ${LEAD_CONSENT}, ${lead.variant}, ${lead.reminder})`;
 
   // La conversión detiene los correos de marketing pendientes para esta dirección.
   await cancel(email, ["contenido", "caso", "carrito"]);
+  // Carrito abandonado: si lo autorizó, un único recordatorio a las 24 h por si no elige horario.
+  if (lead.reminder) await schedule(email, "carrito", ref);
+  after(() => processDue(3).catch(() => {}));
 
   if (env.notify) {
     const brief = leadBriefEmail({

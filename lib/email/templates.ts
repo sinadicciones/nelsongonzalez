@@ -121,15 +121,15 @@ export function welcomeEmail({ baseUrl, name, interests, unsubUrl, variant }: Ba
 <p style="margin:0 0 16px">Confirmaste. Bienvenida, bienvenido: desde este momento eres parte de una automatización real, y cada correo te va a mostrar cómo funciona por dentro.</p>
 <p style="margin:0 0 16px"><strong>Qué viene:</strong></p>
 <ul style="margin:0 0 16px;padding-left:20px"><li>En 2 días, contenido sobre <strong>${esc(labels(interests.slice(0, 2)))}</strong>.</li><li>En 5 días, el caso de estudio más cercano a lo que te interesa.</li><li>Y nada más. Tres correos en total.</li></ul>
-<p style="margin:0 0 16px">Si en el camino quieres conversar sobre un rol, la solicitud de entrevista detiene automáticamente el resto del flujo.</p>
-${btn(`${baseUrl}/entrevista`, "Solicitar una entrevista")}
+<p style="margin:0 0 16px">Si en el camino quieres conversar sobre un proyecto, pedir una reunión detiene automáticamente el resto del flujo.</p>
+${btn(`${baseUrl}/agendar-reunion`, "Agendar una reunión")}
 <p style="margin:0">Nelson González Rodríguez</p>`;
   return {
     flow: f.id,
     subject,
     preheader: "Tres correos en total. Cada uno explica cómo funciona.",
     html: layout({ code: f.code, preheader: "Tres correos en total. Cada uno explica cómo funciona.", body, behind, footer: marketingFooter(unsubUrl) }),
-    text: `${hiText(name)}\n\nConfirmaste. Desde este momento eres parte de una automatización real.\n\nQué viene:\n- En 2 días, contenido sobre ${labels(interests.slice(0, 2))}.\n- En 5 días, el caso de estudio más cercano a lo que te interesa.\n- Y nada más.\n\nSolicitar una entrevista: ${baseUrl}/entrevista\n\nNelson González Rodríguez${behindText(behind)}${unsubUrl ? `\n\nDarme de baja: ${unsubUrl}` : ""}`,
+    text: `${hiText(name)}\n\nConfirmaste. Desde este momento eres parte de una automatización real.\n\nQué viene:\n- En 2 días, contenido sobre ${labels(interests.slice(0, 2))}.\n- En 5 días, el caso de estudio más cercano a lo que te interesa.\n- Y nada más.\n\nAgendar una reunión: ${baseUrl}/agendar-reunion\n\nNelson González Rodríguez${behindText(behind)}${unsubUrl ? `\n\nDarme de baja: ${unsubUrl}` : ""}`,
     behind,
   };
 }
@@ -189,43 +189,50 @@ export function caseEmail({ baseUrl, name, interests, unsubUrl }: Base & { inter
 <p style="margin:0 0 16px;color:#444">${esc(p.problem.startsWith("Pendiente") ? p.summary : p.problem)}</p>
 ${btn(url, `Leer el caso ${p.name}`)}
 <p style="margin:0 0 16px">Este es el último correo del flujo. Si te hizo sentido, conversemos.</p>
-<p style="margin:0 0 16px"><a href="${esc(baseUrl)}/entrevista" style="color:#141414">Solicitar una entrevista →</a></p>
+<p style="margin:0 0 16px"><a href="${esc(baseUrl)}/agendar-reunion" style="color:#141414">Agendar una reunión →</a></p>
 <p style="margin:0">Nelson</p>`;
   return {
     flow: f.id,
     subject: `${p.name}: ${p.headline}`,
     preheader: "El último correo del flujo. Un caso real, relacionado con lo que elegiste.",
     html: layout({ code: f.code, preheader: "El último correo del flujo.", body, behind, footer: marketingFooter(unsubUrl) }),
-    text: `${hiText(name)}\n\nCaso de estudio · ${p.name}\n${p.headline}\n\n${it.caseWhy}\n${url}\n\nSolicitar una entrevista: ${baseUrl}/entrevista\n\nNelson${behindText(behind)}${unsubUrl ? `\n\nDarme de baja: ${unsubUrl}` : ""}`,
+    text: `${hiText(name)}\n\nCaso de estudio · ${p.name}\n${p.headline}\n\n${it.caseWhy}\n${url}\n\nAgendar una reunión: ${baseUrl}/agendar-reunion\n\nNelson${behindText(behind)}${unsubUrl ? `\n\nDarme de baja: ${unsubUrl}` : ""}`,
     behind,
   };
 }
 
 /* ───────── 003 · Carrito abandonado ───────── */
 
-export function abandonEmail({ baseUrl, name, resumeUrl, optOutUrl }: Base & { resumeUrl: string; optOutUrl: string }): EmailOut {
+export function abandonEmail({ baseUrl, name, resumeUrl, optOutUrl, kind = "reunion" }: Base & { resumeUrl: string; optOutUrl: string; kind?: "reunion" | "entrevista" }): EmailOut {
   const f = getFlow("carrito");
+  const meeting = kind === "reunion";
   const behind: Behind = {
-    trigger: f.trigger,
+    trigger: meeting ? f.trigger : "Solicitud de oportunidad profesional iniciada y no terminada",
     condition: f.condition,
-    segment: "Personas que iniciaron la solicitud de entrevista y no la terminaron",
+    segment: meeting ? "Personas que contaron su proyecto y no eligieron horario" : "Personas que iniciaron una solicitud en /entrevista y no la terminaron",
     tech: TECH,
     objective: "Recuperar una conversión interrumpida, una sola vez y con permiso.",
     skills: "Marketing automation · Recuperación de carrito · CRO",
     variant: "Única",
   };
+  const line = meeting
+    ? "Esta vez no quedaron zapatillas en el carrito: quedó pendiente la conversación sobre tu proyecto. Ya tengo el contexto que me diste; solo falta elegir el horario."
+    : "Esta vez no quedaron zapatillas en el carrito: quedó una solicitud a medio camino.";
+  const cta = meeting ? "Elegir horario" : "Terminar la solicitud";
+  const subject = meeting ? "¿Dejaste tu reunión a medio agendar?" : "¿Dejaste algo en el carrito?";
+  const pre = meeting ? "Solo falta elegir el horario." : "Tu solicitud quedó a medio camino.";
   const body = `<p style="margin:0 0 16px">${hi(name)}</p>
 <p style="margin:0 0 16px">Sí, acabas de activar una automatización de carrito abandonado.</p>
-<p style="margin:0 0 16px">Esta vez no estamos vendiendo zapatillas ni tecnología. Estamos explorando una oportunidad profesional.</p>
+<p style="margin:0 0 16px">${line}</p>
 <p style="margin:0 0 16px;font-size:20px"><strong>¿Continuamos donde quedamos?</strong></p>
-${btn(resumeUrl, "Terminar la solicitud")}
-<p style="margin:0;color:#6b6b6b;font-size:14px">Pediste este recordatorio al iniciar la solicitud. Es el único: no recibirás otro.</p>`;
+${btn(resumeUrl, cta)}
+<p style="margin:0;color:#6b6b6b;font-size:14px">Pediste este recordatorio en el formulario. Es el único: no recibirás otro.</p>`;
   return {
     flow: f.id,
-    subject: "¿Dejaste un candidato en tu carrito?",
-    preheader: "Esta vez no estamos vendiendo zapatillas.",
-    html: layout({ code: f.code, preheader: "Esta vez no estamos vendiendo zapatillas.", body, behind, footer: `Recibes este único recordatorio porque lo autorizaste. <a href="${esc(optOutUrl)}" style="color:#6b6b6b">No quiero recordatorios</a>.` }),
-    text: `${hiText(name)}\n\nSí, acabas de activar una automatización de carrito abandonado.\nEsta vez no estamos vendiendo zapatillas ni tecnología. Estamos explorando una oportunidad profesional.\n\n¿Continuamos donde quedamos?\n${resumeUrl}\n\nEs el único recordatorio.${behindText(behind)}\n\nNo quiero recordatorios: ${optOutUrl}`,
+    subject,
+    preheader: pre,
+    html: layout({ code: f.code, preheader: pre, body, behind, footer: `Recibes este único recordatorio porque lo autorizaste. <a href="${esc(optOutUrl)}" style="color:#6b6b6b">No quiero recordatorios</a>.` }),
+    text: `${hiText(name)}\n\nSí, acabas de activar una automatización de carrito abandonado.\n${line}\n\n¿Continuamos donde quedamos?\n${resumeUrl}\n\nEs el único recordatorio.${behindText(behind)}\n\nNo quiero recordatorios: ${optOutUrl}`,
     behind,
   };
 }
