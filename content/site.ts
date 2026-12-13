@@ -17,6 +17,8 @@ export const site = {
   eyebrow: "Independent Digital Consultant / Chile",
   /** Posicionamiento profesional (JSON-LD jobTitle, Markdown, asistente). */
   role: "Consultor en Marketing Digital, Inteligencia Artificial y Crecimiento Empresarial",
+  /** Rol breve que acompaña al nombre en el H1 de la portada. */
+  shortRole: "Consultor de marketing digital e IA en Chile",
   /** Conceptos complementarios del posicionamiento. */
   positioning: ["Fractional CMO", "Director de Marketing Externo", "Growth Marketing Consultant", "Digital Business Builder", "Sales Intelligence", "AI-Driven Business Strategy"],
   title: "Nelson González | Consultor de Marketing Digital e IA en Chile",

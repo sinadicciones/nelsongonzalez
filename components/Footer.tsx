@@ -4,6 +4,13 @@ import { site, primaryCta } from "@/content/site";
 import { projects } from "@/content/projects";
 import { Monogram } from "./Monogram";
 
+const groups: { title: string; links: [string, string][] }[] = [
+  { title: "Trabaja conmigo", links: [["/servicios", "Servicios"], [primaryCta.href, "Agendar una reunión"], ["/diagnostico-ia", "Diagnóstico con IA"], ["/auditoria-visibilidad-ia", "Visibilidad en IA"], ["/contacto", "Contacto"]] },
+  { title: "Proyectos", links: projects.map((p) => [`/proyectos/${p.slug}`, p.name]) },
+  { title: "Sobre mí", links: [["/sobre-mi", "Quién soy"], ["/trayectoria", "Trayectoria"], ["/skills", "Skills"], ["/liderazgo", "Liderazgo"]] },
+  { title: "Laboratorio", links: [["/lab", "Laboratorio"], ["/lab/resultados", "Resultados en vivo"], ["/lab/automatizacion", "Automatización"], ["/activos-growth", "Activos de growth"], ["/insights", "Insights"]] },
+];
+
 export function Footer() {
   return (
     <footer className="border-t hairline pb-16 sm:pb-0">
@@ -18,33 +25,26 @@ export function Footer() {
           </p>
           <a href={site.linkedin} target="_blank" rel="noopener me" className="mt-2 inline-block py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/80 hover:text-lime" data-event="linkedin_click">LinkedIn ↗</a>
         </div>
-        <nav aria-label="Proyectos" className="md:col-span-3">
-          <p className="eyebrow mb-4">Proyectos</p>
-          <ul className="space-y-2 text-sm">
-            {projects.map((p) => (
-              <li key={p.slug}>
-                <Link className="link-u text-paper/80 hover:text-paper" href={`/proyectos/${p.slug}`}>{p.name}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <nav aria-label="Sitio" className="md:col-span-2">
-          <p className="eyebrow mb-4">Sitio</p>
-          <ul className="space-y-2 text-sm">
-            {[["/sobre-mi", "Sobre mí"], ["/trayectoria", "Trayectoria"], ["/skills", "Skills"], ["/liderazgo", "Liderazgo"], ["/lab/resultados", "Experimentos y dashboard"], ["/activos-growth", "Activos de growth"], ["/insights", "Insights"], ["/contacto", "Contacto"], ...(site.careerOpportunities.open ? [["/entrevista", site.careerOpportunities.label]] : []), ["/privacidad", "Privacidad"]].map(([h, l]) => (
-              <li key={h}><Link className="link-u text-paper/80 hover:text-paper" href={h}>{l}</Link></li>
-            ))}
-            <li><ConsentLink className="link-u text-left text-paper/80 hover:text-paper" /></li>
-          </ul>
-        </nav>
-        <div className="md:col-span-2">
-          <p className="eyebrow mb-4">Estado</p>
-          <p className="font-mono text-xs leading-relaxed text-mute">Nueva etapa · Consultoría independiente.<br /><Link className="underline underline-offset-4 hover:text-lime" href="/diagnostico-ia">Diagnóstico con IA →</Link><br /><Link className="underline underline-offset-4 hover:text-lime" href="/auditoria-visibilidad-ia">Visibilidad en IA →</Link><br /><Link className="underline underline-offset-4 hover:text-lime" href="/lab/resultados">Resultados en vivo →</Link></p>
+        <div className="grid grid-cols-2 gap-10 md:col-span-7 lg:grid-cols-4">
+          {groups.map((g) => (
+            <nav key={g.title} aria-label={g.title}>
+              <p className="eyebrow mb-4">{g.title}</p>
+              <ul className="space-y-2 text-sm">
+                {g.links.map(([h, l]) => (
+                  <li key={h}><Link className="link-u text-paper/80 hover:text-paper" href={h}>{l}</Link></li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
       </div>
       <div className="container-x flex flex-col justify-between gap-2 border-t hairline py-6 font-mono text-[10px] uppercase tracking-[0.18em] text-mute sm:flex-row">
-        <span>© {new Date().getFullYear()} {site.person}</span>
-        <span>Estrategia. Creatividad. Tecnología. Datos.</span>
+        <span>© {new Date().getFullYear()} {site.person} · Estrategia. Creatividad. Tecnología. Datos.</span>
+        <span className="flex flex-wrap gap-x-5 gap-y-2">
+          <Link className="hover:text-paper" href="/privacidad">Privacidad</Link>
+          <ConsentLink className="text-left uppercase hover:text-paper" />
+          {site.careerOpportunities.open && <Link className="hover:text-paper" href="/entrevista">{site.careerOpportunities.label}</Link>}
+        </span>
       </div>
     </footer>
   );

@@ -59,6 +59,7 @@ export default function Home() {
             <p className="eyebrow">{site.eyebrow}</p>
             <h1 id="hero-name" className="mt-5 font-mono text-sm uppercase tracking-[0.3em] text-paper/90 md:text-base">
               {site.person}
+              <span className="mt-2 block text-[11px] tracking-[0.22em] text-mute md:text-xs"><span className="sr-only"> · </span>{site.shortRole}</span>
             </h1>
             <div className="mt-10">
               <HeroAB />
