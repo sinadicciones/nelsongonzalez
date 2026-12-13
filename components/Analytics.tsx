@@ -4,23 +4,46 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CONSENT_EVENT, OPEN_PREFS_EVENT, getConsent, gpc, setConsent } from "@/lib/consent";
 import { flush, track } from "@/lib/track";
+import { site } from "@/content/site";
 
+const GTM_ID = site.gtmId;
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
-/** Carga GA4 solo después del consentimiento (Consent Mode v2: publicidad siempre denegada). */
-function loadGA() {
-  if (!GA_ID || window.gtag) return;
+function ensureGtag() {
   window.dataLayer = window.dataLayer ?? [];
-  // gtag necesita recibir el objeto «arguments», no un array.
-  // eslint-disable-next-line prefer-rest-params
-  window.gtag = function () { window.dataLayer!.push(arguments as unknown as Record<string, unknown>); };
-  window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
-  window.gtag("js", new Date());
-  window.gtag("config", GA_ID, { anonymize_ip: true, send_page_view: false });
+  if (!window.gtag) {
+    // gtag necesita recibir el objeto «arguments», no un array.
+    // eslint-disable-next-line prefer-rest-params
+    window.gtag = function () { window.dataLayer!.push(arguments as unknown as Record<string, unknown>); };
+  }
+}
+
+let loaded = false;
+/**
+ * Carga Google Tag Manager (o GA4 directo si no hay GTM) solo después del consentimiento.
+ * Consent Mode v2: analítica concedida, publicidad siempre denegada.
+ */
+function loadGoogle() {
+  if (loaded || (!GTM_ID && !GA_ID)) return;
+  loaded = true;
+  ensureGtag();
+  window.gtag!("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
   const s = document.createElement("script");
   s.async = true;
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+  if (GTM_ID) {
+    window.dataLayer!.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    s.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+  } else {
+    window.gtag!("js", new Date());
+    window.gtag!("config", GA_ID, { send_page_view: false });
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+  }
   document.head.appendChild(s);
+}
+
+/** Si la persona revoca el consentimiento, Google deja de medir desde ese momento. */
+function revokeGoogle() {
+  if (loaded) window.gtag?.("consent", "update", { analytics_storage: "denied" });
 }
 
 /** Banner de consentimiento + page_view por ruta. */
@@ -37,12 +60,13 @@ export function Analytics() {
     const c = getConsent();
     if (gpc()) return;
     if (!c) setOpen(true);
-    else if (c.analytics) { setGranted(true); loadGA(); }
+    else if (c.analytics) { setGranted(true); loadGoogle(); }
     const onPrefs = () => setOpen(true);
     const onConsent = (e: Event) => {
       const ok = (e as CustomEvent).detail?.analytics === true;
       setGranted(ok);
-      if (ok) loadGA();
+      if (ok) loadGoogle();
+      else revokeGoogle();
     };
     addEventListener(OPEN_PREFS_EVENT, onPrefs);
     addEventListener(CONSENT_EVENT, onConsent);

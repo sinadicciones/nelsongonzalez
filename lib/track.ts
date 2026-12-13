@@ -5,6 +5,9 @@
  * - Con consentimiento: se envía a la medición propia (/api/events) y, si está configurado, a GA4.
  */
 import { analyticsAllowed } from "./consent";
+import { site } from "@/content/site";
+
+const GTM = !!site.gtmId;
 
 type Props = Record<string, string | number | boolean | undefined>;
 declare global {
@@ -48,7 +51,8 @@ export function track(event: string, props: Props = {}) {
   window.dataLayer.push({ event, ...props });
   window.dispatchEvent(new CustomEvent("ne:track", { detail: { event, ...props } }));
   if (!analyticsAllowed()) return;
-  window.gtag?.("event", event, props);
+  // Con GTM, el contenedor lee el push al dataLayer de arriba; gtag directo solo sin GTM (evita duplicados).
+  if (!GTM) window.gtag?.("event", event, props);
   queue.push({ name: event, path: location.pathname, variant: variant(), props, ts: Date.now() });
   if (timer) clearTimeout(timer);
   timer = setTimeout(flush, 1500);

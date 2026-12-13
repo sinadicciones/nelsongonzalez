@@ -38,6 +38,8 @@ export const site = {
    */
   sameAs: ["https://cl.linkedin.com/in/nelsongonzalezr"] as string[],
   linkedin: "https://cl.linkedin.com/in/nelsongonzalezr",
+  /** Google Tag Manager (público, no es secreto). Se carga solo tras el consentimiento. */
+  gtmId: (process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-W8V42M9H") as string | null,
   targetRoles: [
     "Subgerente de Marketing Digital",
     "Jefe de Marketing Digital",
