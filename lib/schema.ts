@@ -1,5 +1,5 @@
 import { site } from "@/content/site";
-import type { Project } from "@/content/projects";
+import { projects, type Project } from "@/content/projects";
 
 export const personId = `${site.url}/#person`;
 export const websiteId = `${site.url}/#website`;
@@ -16,12 +16,6 @@ export const personSchema = () => ({
   homeLocation: { "@type": "Country", name: "Chile" },
   knowsAbout: site.knowsAbout,
   alumniOf: { "@type": "EducationalOrganization", name: "INACAP" },
-  founder: [
-    { "@type": "Organization", name: "Avizora", url: "https://avizora.cl" },
-    { "@type": "Organization", name: "SinAdicciones", url: "https://sinadicciones.org" },
-    { "@type": "Organization", name: "BaseDeDatosChile", url: "https://basededatoschile.cl" },
-    { "@type": "Organization", name: "Findatos", url: "https://findatos.com" },
-  ],
   ...(site.portrait.src ? { image: `${site.url}${site.portrait.src}` } : {}),
   ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
   ...(site.contactEmail ? { email: `mailto:${site.contactEmail}` } : {}),
@@ -47,15 +41,36 @@ export const breadcrumbSchema = (items: { name: string; path: string }[]) => ({
   itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: `${site.url}${it.path}` })),
 });
 
-export const projectSchema = (p: Project) => ({
-  "@type": p.slug === "avizora" || p.slug === "analizatext" || p.slug === "borrame" ? "SoftwareApplication" : "Organization",
-  name: p.name,
-  url: p.url,
-  description: p.summary,
-  founder: { "@id": personId },
-  ...(p.socials?.length ? { sameAs: p.socials.map((x) => x.url) } : {}),
-  ...(p.slug === "avizora" ? { applicationCategory: "BusinessApplication", operatingSystem: "Web" } : {}),
-  ...(p.slug === "analizatext" || p.slug === "borrame" ? { applicationCategory: "LifestyleApplication", operatingSystem: "Web" } : {}),
-});
+const APPS: Record<string, string> = { avizora: "BusinessApplication", analizatext: "LifestyleApplication", borrame: "LifestyleApplication" };
+
+/** @id estable de la entidad de cada proyecto (la misma en todas las páginas). */
+export const projectEntityId = (slug: string) => `${site.url}/proyectos/${slug}#org`;
+
+/**
+ * Entidad de cada proyecto. La relación va desde la empresa hacia Nelson (`founder` / `author`),
+ * que es como la define schema.org: una Person no tiene propiedad `founder`.
+ * Los proyectos NO van en `sameAs` de Nelson: sameAs significa «es la misma entidad».
+ */
+export const projectEntity = (p: Project) =>
+  p.slug === "inbound-marketing-chile"
+    ? { "@type": "Blog", "@id": projectEntityId(p.slug), name: p.name, url: p.url, description: p.summary, inLanguage: "es-CL", author: { "@id": personId } }
+    : {
+        "@type": "Organization",
+        "@id": projectEntityId(p.slug),
+        name: p.name,
+        url: p.url,
+        description: p.summary,
+        founder: { "@id": personId },
+        ...(p.socials?.length ? { sameAs: p.socials.map((x) => x.url) } : {}),
+      };
+
+/** Software publicado por el proyecto (solo productos digitales). */
+export const projectApp = (p: Project) =>
+  APPS[p.slug]
+    ? { "@type": "SoftwareApplication", "@id": `${site.url}/proyectos/${p.slug}#app`, name: p.name, url: p.url, applicationCategory: APPS[p.slug], operatingSystem: "Web", creator: { "@id": personId }, provider: { "@id": projectEntityId(p.slug) } }
+    : null;
+
+/** Grafo global: Nelson, el sitio y las entidades de sus proyectos (en el layout de todas las páginas). */
+export const siteGraphNodes = () => [personSchema(), websiteSchema(), ...projects.map(projectEntity)];
 
 export const graph = (...nodes: Record<string, unknown>[]) => ({ "@context": "https://schema.org", "@graph": nodes });

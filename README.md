@@ -44,7 +44,7 @@ Todo el contenido vive en `content/`, tipado. En una fase posterior estos tipos 
 ## Mapa del sitio
 
 `/` · `/sobre-mi` · `/trayectoria` · `/proyectos` · `/proyectos/[slug]` (9) · `/skills` · `/liderazgo` · `/contacto` · `/privacidad`
-En construcción (`noindex`): `/lab`, `/insights`.
+En construcción (`noindex`): `/lab`. `/insights` y `/insights/[slug]` quedan `noindex` hasta que exista al menos un artículo publicado.
 
 ## SEO y GEO implementado
 
@@ -160,3 +160,21 @@ Estado: **en prueba** hasta validarlo con la clave real en producción.
 - **Rutas estándar**: `/about`, `/contact`, `/privacy` redirigen (308) a las páginas en español.
 - **Marketing X-Ray → pestaña «IA · GEO»**: consulta en vivo lo que recibe un agente en cada URL.
 - **Pruebas**: `npm test` (negociación de Accept) y `npm run check:agents -- https://nelsongonzalez.online` (verifica todos los endpoints de un despliegue).
+
+## Fase 6 · Insights (en curso)
+
+Los artículos viven en `content/insights.ts` (sin CMS externo: cada cambio pasa por Git y por Vercel). Cada artículo responde **una pregunta concreta** con una respuesta directa al inicio, para que buscadores y asistentes de IA puedan citarla.
+
+**Cómo publicar un Insight**
+
+1. Agrega un objeto al arreglo `insights` con `status: "borrador"`. Campos: `slug`, `question` (termina en «?»), `answer` (30–90 palabras, la respuesta directa), `description` (70–160 caracteres), `topic`, `publishedAt` / `updatedAt` (AAAA-MM-DD), `sections` (cada una con su pregunta y párrafos), `evidence` (fuentes enlazables) y `relatedProjects` (slugs de `content/projects.ts`).
+2. Haz push: el borrador se ve en los *preview deploys* de Vercel con una franja «Borrador», queda `noindex` y no entra en el sitemap, llms.txt ni la versión Markdown pública. En producción no se muestra.
+3. `npm test` valida los publicados (largo de respuesta y descripción, fechas, al menos una fuente, proyectos existentes, slugs únicos).
+4. Cuando esté revisado, cambia a `status: "publicado"`. Al existir el primero, `/insights` pasa a indexable y el artículo aparece en sitemap, llms.txt, `/insights` en Markdown y con JSON-LD `BlogPosting` (autor y editor: Nelson).
+
+Reglas: solo cifras y casos que Nelson pueda respaldar; si un dato no tiene fuente, no se publica. `editorialBacklog` (mismo archivo) lista 7 preguntas propuestas a partir de la experiencia ya verificada; no se publican ni se muestran.
+
+Variable opcional: `INSIGHTS_DRAFTS=0` oculta los borradores también en preview.
+
+**Grafo de entidades (JSON-LD):** cada empresa del portafolio es una `Organization` con `founder` → Nelson (`#person`); InboundMarketingChile es un `Blog` con `author` → Nelson; Avizora, AnalizaText y Borra-me suman un `SoftwareApplication` con `creator` → Nelson y `provider` → la empresa. Así la relación se declara en la dirección que define schema.org.
+

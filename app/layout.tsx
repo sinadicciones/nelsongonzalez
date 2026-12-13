@@ -7,7 +7,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { XRayProvider } from "@/components/XRayProvider";
 import { JsonLd } from "@/components/JsonLd";
-import { graph, personSchema, websiteSchema } from "@/lib/schema";
+import { graph, siteGraphNodes } from "@/lib/schema";
 
 const space = Space_Grotesk({ subsets: ["latin"], variable: "--font-space", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -41,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-lime focus:px-4 focus:py-2 focus:text-ink">
           Saltar al contenido
         </a>
-        <JsonLd data={graph(personSchema(), websiteSchema())} />
+        <JsonLd data={graph(...siteGraphNodes())} />
         <XRayProvider>
           <Header />
           <main id="main">{children}</main>

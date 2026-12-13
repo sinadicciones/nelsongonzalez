@@ -1,6 +1,7 @@
 import { site } from "@/content/site";
 import { projects } from "@/content/projects";
 import { howToCall, whenToUse } from "@/content/agents";
+import { publishedInsights } from "@/content/insights";
 
 export const dynamic = "force-static";
 
@@ -42,7 +43,11 @@ ${howToCall.map((h) => `- ${h}`).join("\n")}
 
 ${projects.map((p) => `- [${p.name}](${u(`/proyectos/${p.slug}`)}): ${p.summary} Estado: ${p.status}. Rol: ${p.role}.`).join("\n")}
 
-## Busca
+${publishedInsights().length ? `## Insights
+
+${publishedInsights().map((i) => `- [${i.question}](${u(`/insights/${i.slug}`)}): ${i.answer}`).join("\n")}
+
+` : ""}## Busca
 
 ${site.targetRoles.map((r) => `- [${r}](${u("/contacto")}): cargo objetivo`).join("\n")}
 

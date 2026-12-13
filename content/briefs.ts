@@ -5,6 +5,7 @@
  * el panel lo lee en vivo del HTML real para que nunca se desactualice.
  */
 import { getProject, type Project } from "./projects";
+import { getInsight, type Insight } from "./insights";
 
 export type Funnel = "Atracción" | "Consideración" | "Conversión" | "Retención" | "Marca";
 
@@ -261,6 +262,27 @@ const briefs: Record<string, PageBrief> = {
     skills: ["CRO", "Marketing automation", "Speed to lead"],
     status: "Parcial",
   },
+  "/insights": {
+    code: "BRIEF-INSIGHTS",
+    page: "Insights",
+    objective: "Construir autoridad temática (E-E-A-T) con artículos propios que respondan preguntas reales.",
+    audience: ["Gerencias de marketing", "Reclutadores", "Buscadores con IA"],
+    insight: "El SEO y el GEO se ganan con profundidad temática y respuestas citables, no con una carta de presentación.",
+    message: "Preguntas reales, respuestas directas y la evidencia de proyectos propios.",
+    searchIntent: "Informacional · growth, SEO/GEO, IA aplicada y sales intelligence en Chile",
+    entities: ["Inbound marketing", "Growth", "GEO", "Sales intelligence", "IA aplicada"],
+    layers: [
+      { layer: "Atraer", question: "¿Qué pregunta resuelve?", answer: "Título en forma de pregunta y respuesta en el primer párrafo." },
+      { layer: "Probar", question: "¿Con qué evidencia?", answer: "Cada artículo cita fichas del sitio o fuentes externas." },
+      { layer: "Convertir", question: "¿Y después?", answer: "Casos relacionados y solicitud de entrevista." },
+    ],
+    cta: "Leer · Conversemos",
+    kpi: "Tráfico orgánico a artículos y citas en IA",
+    funnel: "Atracción",
+    tools: [...CORE_TOOLS, "Blog + BlogPosting (JSON-LD)", "Markdown para agentes", "Sitemap"],
+    skills: ["Content marketing", "SEO", "GEO"],
+    status: "Parcial",
+  },
   "/lab/asistente": {
     code: "BRIEF-LAB-ASSISTANT",
     page: "Asistente con IA",
@@ -345,9 +367,36 @@ const projectBrief = (p: Project): PageBrief => ({
   status: "Implementado",
 });
 
+const insightBrief = (i: Insight): PageBrief => ({
+  code: `BRIEF-INSIGHT-${i.slug.toUpperCase().slice(0, 24)}`,
+  page: i.question,
+  objective: "Responder una pregunta real de negocio y ser la fuente que citan buscadores y asistentes con IA.",
+  audience: ["Gerencias de marketing", "Equipos de growth", "Buscadores con IA"],
+  insight: "Las IAs citan respuestas directas con fuente, no textos de opinión sin evidencia.",
+  message: i.answer || "Respuesta pendiente.",
+  searchIntent: `Informacional · «${i.question}»`,
+  entities: [i.topic, "Nelson González Rodríguez", ...i.relatedProjects],
+  layers: [
+    { layer: "Responder", question: i.question, answer: "Respuesta completa en el primer párrafo (30–90 palabras)." },
+    { layer: "Profundizar", question: "¿Por qué y cómo?", answer: `${i.sections.length} secciones tituladas como preguntas.` },
+    { layer: "Probar", question: "¿Qué lo respalda?", answer: i.evidence.length ? `${i.evidence.length} fuente(s) citadas` : "Pendiente de fuentes" },
+  ],
+  cta: "Conversemos",
+  kpi: "Clics desde búsqueda y citas en IA",
+  funnel: "Atracción",
+  tools: [...CORE_TOOLS, "BlogPosting (JSON-LD)", "Markdown para agentes"],
+  skills: ["SEO", "GEO", "Content marketing"],
+  status: i.status === "publicado" ? "Implementado" : "Planificado",
+});
+
 export function getBrief(path: string): PageBrief | null {
   const clean = path.replace(/\/$/, "") || "/";
   if (briefs[clean]) return briefs[clean];
+  const ins = clean.match(/^\/insights\/([^/]+)$/);
+  if (ins) {
+    const i = getInsight(ins[1]);
+    if (i) return insightBrief(i);
+  }
   const m = clean.match(/^\/proyectos\/([^/]+)$/);
   if (m) {
     const p = getProject(m[1]);

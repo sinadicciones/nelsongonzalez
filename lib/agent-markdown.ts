@@ -1,4 +1,5 @@
 import { howToCall, whenToUse } from "@/content/agents";
+import { getInsight, visibleInsights } from "@/content/insights";
 import { labModules } from "@/content/lab";
 import { leadershipTeam, ninetyDays, pillars } from "@/content/leadership";
 import { metrics, type Metric } from "@/content/metrics";
@@ -203,6 +204,26 @@ function privacy() {
   ]);
 }
 
+function insightList() {
+  const list = visibleInsights();
+  return doc("Insights", "Artículos de Nelson: preguntas reales de negocio con respuesta directa y fuentes.", list.length
+    ? list.map((i) => `- ${link(i.question, `/insights/${i.slug}`)}${i.publishedAt ? ` (${i.publishedAt})` : " (borrador)"}: ${i.answer}`)
+    : ["Todavía no hay artículos publicados."]);
+}
+
+function insight(slug: string) {
+  const i = getInsight(slug);
+  if (!i) return null;
+  return doc(i.question, i.answer, [
+    `- Autor: ${site.person}`,
+    `- Tema: ${i.topic}`,
+    `- Publicado: ${i.publishedAt ?? "borrador"}${i.updatedAt && i.updatedAt !== i.publishedAt ? ` · Actualizado: ${i.updatedAt}` : ""}`,
+    "",
+    ...i.sections.flatMap((s) => [`## ${s.question}`, "", ...s.paragraphs.map((p) => `${p}\n`)]),
+    ...(i.evidence.length ? ["## Fuentes", "", ...i.evidence.map((e) => `- [${e.label}](${e.href.startsWith("/") ? u(e.href) : e.href})`)] : []),
+  ]);
+}
+
 export function notFoundMarkdown(path: string) {
   return [
     "# 404 · Página no encontrada",
@@ -233,9 +254,10 @@ export function markdownFor(rawPath: string): string | null {
     case "/contacto": return contact();
     case "/entrevista": return interview();
     case "/privacidad": return privacy();
-    case "/insights": return doc("Insights", "Este experimento está en preparación: artículos con autor, fecha, fuentes y revisión editorial.", ["Todavía no hay artículos publicados."]);
+    case "/insights": return insightList();
   }
   if (path.startsWith("/proyectos/")) return project(path.slice("/proyectos/".length));
   if (path.startsWith("/lab/")) return labPage(path);
+  if (path.startsWith("/insights/")) return insight(path.slice("/insights/".length));
   return null;
 }
