@@ -14,7 +14,7 @@ export function GET() {
 
 > ${site.description}
 
-Sitio de ${site.person} (Chile), ${site.role.toLowerCase()}. Propuesta: «${site.tagline}» El sitio es a la vez portafolio y demostración funcionando de lo que implementa para empresas. Las cifras del sitio indican su origen: «documentada» (captura o exportación revisada), «reportada por Nelson» (sin evidencia adjunta) o fuente pública con fecha. Las demostraciones usan datos ficticios y están marcadas como tales.
+Sitio de ${site.person} (Chile), ${site.role.toLowerCase()}. Propuesta: «${site.tagline}» El sitio es a la vez portafolio y demostración funcionando de lo que implementa para empresas. Cada cifra indica su fuente y su estado («documentada» o «reportada por Nelson»). Las demostraciones usan datos ficticios y están marcadas como tales.
 
 ## When to use · Cuándo consultar este sitio
 

@@ -25,7 +25,7 @@ const SUGGESTIONS = [
 const RULES = [
   { label: "Solo el sitio", text: "La base de conocimiento se genera desde los mismos archivos que publican estas páginas. Lo que el sitio no dice, el asistente no lo sabe." },
   { label: "Sin inventar", text: "Nada de cargos, fechas, títulos ni resultados que no estén publicados. Si falta un dato, lo dice y te indica cómo pedirlo." },
-  { label: "Cifras con su estado", text: "Toda cifra se cita como reportada por Nelson: ninguna está auditada. Los datos de un proyecto no se presentan como logros personales." },
+  { label: "Cifras con su estado", text: "Las cifras se citan con su fuente. Los datos de un proyecto no se presentan como logros personales." },
   { label: "Demos separadas", text: "Los ejemplos del laboratorio son ficticios y nunca se presentan como resultados." },
   { label: "Sin datos personales", text: "No responde sobre salario, dirección o vida privada: eso se conversa con Nelson." },
   { label: "No guarda tu pregunta", text: "Solo se registra el conteo de tokens para controlar el costo. Las preguntas las procesa Anthropic (Claude) para generar la respuesta." },

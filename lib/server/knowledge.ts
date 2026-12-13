@@ -89,7 +89,7 @@ function build() {
     );
   }
 
-  push("", "# Cifras profesionales (ninguna auditada; «documentada» = captura o exportación revisada; «reportada» = informada por Nelson sin evidencia adjunta)");
+  push("", "# Cifras profesionales («documentada» = captura o exportación revisada; «reportada» = informada por Nelson). Ninguna está auditada: no lo afirmes.");
   for (const m of metrics) {
     const value = `${m.approx ? "≈ " : ""}${m.prefix ?? ""}${m.value.toLocaleString("es-CL")}${m.valueMax ? `–${m.valueMax.toLocaleString("es-CL")}` : ""}${m.suffix ?? ""}`;
     push(`- ${m.id}: ${value} ${m.label}. Proyecto: ${m.project}. Periodo: ${m.period}. Fuente: ${m.source}. Verificación: ${m.verification}.${m.note ? ` Nota: ${m.note}` : ""}`);

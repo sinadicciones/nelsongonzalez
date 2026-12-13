@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 export function GET() {
   const body = `# ${site.person} · contenido completo
 
-> Hechos publicados en ${site.url}, generados desde el contenido versionado del sitio. Las cifras son reportadas por Nelson y ninguna está auditada; las demostraciones usan datos ficticios. Lo que no aparece aquí, el sitio no lo afirma.
+> Hechos publicados en ${site.url}, generados desde el contenido versionado del sitio. Cada cifra indica su fuente y su estado; las demostraciones usan datos ficticios. Lo que no aparece aquí, el sitio no lo afirma.
 
 ${knowledge()}
 `;

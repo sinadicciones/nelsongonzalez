@@ -55,7 +55,7 @@ function home() {
     "",
     pillarsClosing,
     "",
-    "## Cifras principales (reportadas por Nelson, ninguna auditada)",
+    "## Cifras principales",
     "",
     ...metrics.filter((m) => headlineMetricIds.includes(m.id)).map(metricLine),
     "",
@@ -91,7 +91,7 @@ function about() {
     "",
     "## Las cifras, con su ficha",
     "",
-    "Documentada: respaldada por una captura o exportación revisada. Reportada: informada por Nelson, sin evidencia adjunta. Ninguna cifra se presenta como auditada.",
+    "Cada cifra con su proyecto, período, fuente y estado (documentada o reportada por Nelson).",
     "",
     ...metrics.map(metricLine),
   ]);

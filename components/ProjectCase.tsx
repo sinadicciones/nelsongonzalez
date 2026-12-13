@@ -13,7 +13,6 @@ import { projectXray } from "@/content/xray";
 import { metrics } from "@/content/metrics";
 import { ProjectOffer } from "./ProjectOffer";
 
-const P = "Pendiente de confirmar";
 
 export function ProjectCase({ p }: { p: Project }) {
   const linkable = p.status === "activo";
@@ -32,13 +31,13 @@ export function ProjectCase({ p }: { p: Project }) {
             <p className="mt-8 max-w-2xl text-lg leading-relaxed text-mute">{p.summary}</p>
           </Reveal>
           <dl className="mt-12 grid gap-px bg-paper/10 font-mono text-xs sm:grid-cols-2 lg:grid-cols-5">
-            {[
+            {([
               ["URL", linkable ? <a key="u" href={p.url} target="_blank" rel="noopener" className="text-lime underline-offset-4 hover:underline">{p.domain} ↗</a> : <span key="u">{p.domain}{p.urlNote && <span className="mt-1 block text-mute">{p.urlNote}</span>}</span>],
               ["Estado", p.status],
               ["Rol", p.role],
               ["Relación", p.relation],
-              ["Creación", p.createdAt ?? P],
-            ].map(([k, v]) => (
+              ...(p.createdAt ? [["Creación", p.createdAt]] : []),
+            ] as [string, React.ReactNode][]).map(([k, v]) => (
               <div key={k as string} className="bg-ink p-5"><dt className="uppercase tracking-[0.14em] text-mute">{k}</dt><dd className="mt-2 text-paper/90">{v}</dd></div>
             ))}
           </dl>
@@ -107,13 +106,13 @@ export function ProjectCase({ p }: { p: Project }) {
               <ul className="mt-8 space-y-px">
                 {p.contribution.map((c) => <li key={c} className="border-b hairline py-4 font-display text-xl">{c}</li>)}
               </ul>
-            ) : <p className="mt-8 text-mute">{P}</p>}
+            ) : null}
           </div>
           <dl className="grid gap-8 md:col-span-7 md:grid-cols-2">
-            <Field k="Arquitectura tecnológica" v={p.stack?.join(" → ") ?? P} />
-            <Field k="Estrategia comercial" v={p.commercial ?? P} />
-            <Field k="Modelo de monetización" v={p.monetization ?? P} />
-            <Field k="Aprendizajes" v={p.learnings ?? P} />
+            {p.stack && <Field k="Arquitectura tecnológica" v={p.stack.join(" → ")} />}
+            {p.commercial && <Field k="Estrategia comercial" v={p.commercial} />}
+            {p.monetization && <Field k="Modelo de monetización" v={p.monetization} />}
+            {p.learnings && <Field k="Aprendizajes" v={p.learnings} />}
             <div className="md:col-span-2">
               <dt className="eyebrow">Competencias demostradas</dt>
               <dd className="mt-4 flex flex-wrap gap-2">{p.skills.map((s) => <span key={s} className="border hairline px-3 py-1.5 text-sm">{s}</span>)}</dd>
@@ -236,7 +235,7 @@ function Field({ k, v }: { k: string; v: string }) {
   return (
     <div>
       <dt className="eyebrow">{k}</dt>
-      <dd className={`mt-3 leading-relaxed ${v === P ? "text-mute" : "text-paper/85"}`}>{v}</dd>
+      <dd className="mt-3 leading-relaxed text-paper/85">{v}</dd>
     </div>
   );
 }
@@ -252,7 +251,7 @@ function SinAdiccionesExtra() {
         </div>
         <div className="md:col-span-7">
           <dl className="grid gap-px bg-paper/10 sm:grid-cols-3">
-            {[["≈ 2.000", "participantes registrados en Chile"], ["≈ 1.000", "participantes en otros países"], ["Pendiente", "completaron el reto / muestra del estudio"]].map(([v, l]) => (
+            {[["≈ 2.000", "participantes registrados en Chile"], ["≈ 1.000", "participantes en otros países"]].map(([v, l]) => (
               <div key={l} className="flex flex-col bg-ink p-6"><dt className="order-2 mt-2 text-sm text-mute">{l}</dt><dd className="font-display text-4xl text-lime">{v}</dd></div>
             ))}
           </dl>
@@ -272,10 +271,10 @@ function SinAdiccionesExtra() {
 function ResultStatus({ metric }: { metric?: string }) {
   const m = metric ? metrics.find((x) => x.id === metric) : undefined;
   const cls = "mt-6 block font-mono text-[10px] uppercase tracking-[0.14em] text-mute";
-  if (!m) return <p className={cls}>Reportada por Nelson · evidencia pendiente</p>;
+  if (!m) return null;
   return (
     <Link href="/sobre-mi#metricas" className={`${cls} hover:text-lime`}>
-      {m.verification === "reportada" ? "Reportada por Nelson" : m.verification === "documentada" ? "Documentada" : "Verificada"} · ficha {m.id} →
+      {m.verification === "documentada" ? "Documentada · " : ""}Ver ficha {m.id} →
     </Link>
   );
 }

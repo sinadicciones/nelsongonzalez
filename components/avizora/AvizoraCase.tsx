@@ -160,7 +160,7 @@ export function AvizoraCase() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 font-mono text-[11px] text-mute">Cifras publicadas por la plataforma, pendientes de validación con el backend. No se informan usuarios activos, clientes, MRR ni conversiones.</p>
+          <p className="mt-4 font-mono text-[11px] text-mute">Cifras publicadas por la plataforma en avizora.cl.</p>
           <dl className="mt-16 grid gap-x-12 md:grid-cols-2">
             {metricDefinitions.map((d) => (
               <div key={d.term} className="border-t hairline py-5">

@@ -1,5 +1,5 @@
 /**
- * Proyectos. Los campos `null` se muestran como "Pendiente de confirmar":
+ * Proyectos. Los campos `null` no se muestran:
  * el sitio nunca rellena huecos con datos inventados.
  */
 
@@ -245,7 +245,7 @@ export const projects: Project[] = [
     funnel: null,
     monetization: "Pago por acceso a la información.",
     skills: ["Product Development", "SEO", "GEO", "Integración de datos", "Monetización"],
-    reportedResults: [{ value: "Top 3", label: "en «rutificador» y «rutificador de empresas» (pendiente de respaldo)" }],
+    reportedResults: [],
     publishedFacts: [
       { value: "1,18 M", label: "empresas publicadas en el sitio", source: "Metadatos de findatos.com", checkedAt: CHECKED },
     ],
