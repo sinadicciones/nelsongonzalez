@@ -152,6 +152,21 @@ const SCHEMA = [
     created_at timestamptz not null default now(),
     sent_at timestamptz
   )`,
+  `create table if not exists prospects (
+    id bigserial primary key,
+    url text not null,
+    domain text not null,
+    contact_name text,
+    contact_email text,
+    notes text,
+    fingerprint jsonb not null,
+    analysis jsonb,
+    email jsonb,
+    credits int not null default 0,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now()
+  )`,
+  `create index if not exists prospects_created on prospects (created_at)`,
 ];
 
 /** Crea las tablas si no existen (idempotente, una vez por instancia). */

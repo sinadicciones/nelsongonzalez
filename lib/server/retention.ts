@@ -21,5 +21,7 @@ export async function purgeExpired() {
   const flowRuns = n(await sql`delete from flow_runs where status <> 'scheduled' and created_at < now() - interval '12 months' returning id`);
   const emailLog = n(await sql`delete from email_log where created_at < now() - interval '12 months' returning id`);
   const emailEvents = n(await sql`delete from email_events where created_at < now() - interval '12 months' returning id`);
-  return { leads, bookings, diagnoses, geoAudits, subscribers, flowRuns, emailLog, emailEvents };
+  // Prospectos (panel privado): datos de empresas y, si Nelson lo anotó, un contacto. Mismo plazo.
+  const prospects = n(await sql`delete from prospects where updated_at < now() - interval '12 months' returning id`);
+  return { prospects, leads, bookings, diagnoses, geoAudits, subscribers, flowRuns, emailLog, emailEvents };
 }

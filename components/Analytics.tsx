@@ -73,11 +73,13 @@ export function Analytics() {
     return () => { removeEventListener(OPEN_PREFS_EVENT, onPrefs); removeEventListener(CONSENT_EVENT, onConsent); };
   }, []);
 
+  // El panel privado (/admin) no se mide ni muestra el banner.
+  const admin = path?.startsWith("/admin") ?? false;
   useEffect(() => {
-    if (granted) track("page_view", { title: document.title.slice(0, 80) });
-  }, [path, granted]);
+    if (granted && !admin) track("page_view", { title: document.title.slice(0, 80) });
+  }, [path, granted, admin]);
 
-  if (!open) return null;
+  if (!open || admin) return null;
   const choose = (ok: boolean) => {
     setConsent(ok);
     setOpen(false);

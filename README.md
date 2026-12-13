@@ -190,6 +190,19 @@ Variable opcional: `INSIGHTS_DRAFTS=0` oculta los borradores también en preview
 - Tabla `geo_audits`, borrada a los 12 meses por el cron.
 - Prueba local con sitios en 127.0.0.1: `GEO_ALLOW_PRIVATE=1` (no tiene efecto en Vercel).
 
+## Panel privado (/admin)
+
+- `/admin`: estadísticas propias del sitio (sesiones medidas, páginas, interacciones, CTAs, embudo diagnóstico → auditoría → lead → reserva, últimos leads/reservas/auditorías, uso de IA y correos), por 7, 30 o 90 días. Muestra datos personales de leads: solo dentro del panel.
+- `/admin/prospectos`: escáner de prospectos. Lee la portada con ZenRows (navegador con JavaScript; si el sitio bloquea, proxy residencial de Chile), arma la huella digital (plataforma, analítica y píxeles, email marketing, chat, agenda, WhatsApp, SEO básico, robots/sitemap/llms.txt), detecta oportunidades por reglas con evidencia (`content/prospect.ts`) y Gemini las prioriza y aterriza al negocio. Luego redacta un email frío (3 asuntos, cuerpo, un enlace coherente del sitio con UTM, CTA a `/agendar-reunion`, firma y línea de baja) con botón «Abrir en Gmail» (ventana de redacción precargada; nunca envía). Los prospectos se guardan 12 meses o hasta borrarlos.
+- Fuera de buscadores (`noindex`, `robots.txt`), del sitemap, de llms.txt y del Markdown para agentes; el panel no se mide ni muestra el banner de cookies.
+- Variables:
+  - `ADMIN_EMAIL`: correo de acceso.
+  - `ADMIN_PASSWORD_HASH`: la contraseña cifrada con scrypt. Se genera en tu computador (la contraseña nunca va al repositorio):
+    `node -e 'const c=require("crypto");const s=c.randomBytes(16);c.scrypt(process.argv[1],s,32,(e,h)=>console.log("scrypt$"+s.toString("base64url")+"$"+h.toString("base64url")))' 'TU-CONTRASEÑA'`
+  - `ADMIN_SESSION_SECRET`: texto aleatorio de 32+ caracteres (`node -e 'console.log(require("crypto").randomBytes(32).toString("base64url"))'`). Cambiarlo cierra todas las sesiones.
+  - `ZENROWS_API_KEY`: lectura de sitios (≈5 créditos por escaneo; 25 más si hay que usar proxy residencial).
+- Seguridad: cookie `HttpOnly` y `Secure` de 7 días firmada con HMAC, login con 5 intentos cada 15 minutos por IP, API del panel exige sesión y mismo origen.
+
 ## Activos digitales de growth
 
 - **`/activos-growth`**: vitrina de 19 herramientas, scans, experiencias y estudios publicados en los proyectos, agrupados por objetivo (`content/growth-assets.ts`). Cada ficha: dolor, cómo funciona, objetivo, por qué funciona y solo datos que publica el propio activo.

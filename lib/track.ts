@@ -53,7 +53,7 @@ export function track(event: string, props: Props = {}) {
   window.dataLayer = window.dataLayer ?? [];
   window.dataLayer.push({ event, ...props });
   window.dispatchEvent(new CustomEvent("ne:track", { detail: { event, ...props } }));
-  if (!analyticsAllowed()) return;
+  if (!analyticsAllowed() || location.pathname.startsWith("/admin")) return;
   // Con GTM, el contenedor lee el push al dataLayer de arriba; gtag directo solo sin GTM (evita duplicados).
   if (!GTM) window.gtag?.("event", event, props);
   queue.push({ name: event, path: location.pathname, variant: variant(), props, ts: Date.now() });
