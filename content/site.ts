@@ -92,6 +92,7 @@ export const site = {
 } as const;
 
 export const nav = [
+  { href: "/servicios", label: "Servicios" },
   { href: "/proyectos", label: "Proyectos" },
   { href: "/lab", label: "Laboratorio" },
   { href: "/sobre-mi", label: "Sobre mí" },
@@ -115,6 +116,7 @@ export const publicRoutes = [
   { path: "/lab/automatizacion", priority: 0.7 },
   { path: "/lab/resultados", priority: 0.6 },
   { path: "/lab/asistente", priority: 0.7 },
+  { path: "/servicios", priority: 0.9 },
   { path: "/agendar-reunion", priority: 0.9 },
   { path: "/contacto", priority: 0.6 },
   { path: "/entrevista", priority: 0.4 },

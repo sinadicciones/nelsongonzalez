@@ -41,7 +41,7 @@ export function FlagshipCard({ p, index, label }: { p: Project; index: number; l
           </ul>
         )}
         <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-mute">
-          {p.reportedResults.length > 0 ? "Cifras reportadas por Nelson" : "Cifras publicadas por la plataforma · 12-12-2026"}
+          {p.reportedResults.length > 0 ? "Cada cifra tiene su ficha de evidencia" : "Cifras publicadas por la plataforma · 12-12-2026"}
         </p>
         <div className="mt-10 flex flex-wrap gap-3">
           <Link href={`/proyectos/${p.slug}`} className="btn-primary">Ver caso de estudio <span aria-hidden>→</span></Link>

@@ -50,7 +50,8 @@ export type Project = {
   funnel: string[] | null;
   monetization: string | null;
   skills: string[];
-  reportedResults: { value: string; label: string }[];
+  /** `metric`: id en content/metrics.ts; su estado de verificación se muestra junto a la cifra. */
+  reportedResults: { value: string; label: string; metric?: string }[];
   publishedFacts: PublishedFact[];
   learnings: string | null;
   screenshot: string | null;
@@ -145,9 +146,9 @@ export const projects: Project[] = [
     monetization: null,
     skills: ["Growth Marketing", "Content Marketing", "Community Building", "Inbound Marketing", "Automatización", "Storytelling"],
     reportedResults: [
-      { value: "3.294", label: "cotizaciones reales de tratamiento en 12 meses (dashboard, dic 2026)" },
-      { value: "≈ 200K", label: "seguidores en 6 meses (orgánico)" },
-      { value: "+1M", label: "reproducciones en varios videos" },
+      { value: "3.294", label: "cotizaciones reales de tratamiento en 12 meses (dashboard, dic 2026)", metric: "M-006" },
+      { value: "≈ 200K", label: "seguidores en 6 meses (orgánico)", metric: "M-005" },
+      { value: "+1M", label: "reproducciones en varios videos", metric: "M-007" },
       { value: "≈ 3.000", label: "participantes en el Reto de 21 días" },
     ],
     publishedFacts: [
@@ -202,9 +203,9 @@ export const projects: Project[] = [
     monetization: "Venta de productos de información empresarial.",
     skills: ["SEO", "Ecommerce", "Inbound Marketing", "Email Marketing", "Gestión comercial", "Optimización de costos"],
     reportedResults: [
-      { value: "8.818", label: "clientes con al menos una compra (Shopify, 2026)" },
-      { value: "7.479", label: "suscriptores de email (Omnisend, dic 2026)" },
-      { value: "5,15x", label: "ROAS en la campaña de Meta Ads con más inversión (nov 2023 – dic 2026)" },
+      { value: "8.818", label: "clientes con al menos una compra (Shopify, 2026)", metric: "M-004" },
+      { value: "7.479", label: "suscriptores de email (Omnisend, dic 2026)", metric: "M-010" },
+      { value: "5,15x", label: "ROAS en la campaña de Meta Ads con más inversión (nov 2023 – dic 2026)", metric: "M-014" },
     ],
     publishedFacts: [
       { value: "800.000+", label: "contactos verificados publicados en el sitio", source: "Metadatos de basededatoschile.cl", checkedAt: CHECKED },
@@ -355,8 +356,8 @@ export const projects: Project[] = [
     monetization: null,
     skills: ["Inbound Marketing", "SEO", "Liderazgo", "Ventas", "Gestión operativa"],
     reportedResults: [
-      { value: "+50K", label: "suscriptores" },
-      { value: "≈ 2.000", label: "visitas diarias" },
+      { value: "+50K", label: "suscriptores", metric: "M-008" },
+      { value: "≈ 2.000", label: "visitas diarias", metric: "M-009" },
       { value: "≈ USD 10.000", label: "inversión aproximada · ≈ 3 meses de desarrollo" },
     ],
     publishedFacts: [

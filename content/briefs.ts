@@ -6,6 +6,7 @@
  */
 import { getProject, type Project } from "./projects";
 import { getInsight, type Insight } from "./insights";
+import { getService, type Service } from "./services";
 
 export type Funnel = "Atracción" | "Consideración" | "Conversión" | "Retención" | "Marca";
 
@@ -54,6 +55,28 @@ const briefs: Record<string, PageBrief> = {
     tools: [...CORE_TOOLS, "localStorage (A/B)", "dataLayer", "Cal.com"],
     skills: ["Posicionamiento", "Copywriting", "CRO", "UX/UI", "Dirección creativa", "Experimentación"],
     status: "Parcial",
+  },
+  "/servicios": {
+    code: "BRIEF-SERVICES",
+    page: "Servicios",
+    objective: "Que una empresa identifique en segundos cuál de las tres formas de trabajo le sirve y pase a agendar con la modalidad ya elegida.",
+    audience: ["Empresarios y dueños de pymes", "Gerentes generales y comerciales", "Equipos de marketing sin dirección"],
+    insight: "Quien busca ayuda de marketing no siempre sabe qué contratar: necesita ver opciones claras y una salida si no sabe cuál elegir.",
+    message: "Tres formas de trabajar juntos: dirigir tu marketing, construir una solución o decidir mejor antes de invertir.",
+    searchIntent: "Comercial · «Fractional CMO Chile», «consultor de marketing digital Chile», «dirección de marketing externa»",
+    entities: ["Nelson González Rodríguez", "Fractional CMO", "Dirección de marketing externa", "Consultoría de marketing digital", "Inteligencia artificial"],
+    layers: [
+      { layer: "Elegir", question: "¿Qué me sirve?", answer: "Tres tarjetas con resumen, lo que incluye y CTA con la modalidad preseleccionada." },
+      { layer: "Orientar", question: "¿Y si no sé?", answer: "Salida explícita: «Necesito orientación»." },
+      { layer: "Probar", question: "¿Por qué él?", answer: "Proyectos propios y cifras con evidencia, sin casos de clientes inventados." },
+      { layer: "Resolver dudas", question: "¿Cuánto cuesta? ¿Cómo empezamos?", answer: "Preguntas frecuentes comerciales (FAQPage)." },
+    ],
+    cta: "Agendar con la modalidad elegida → /agendar-reunion?modalidad=…",
+    kpi: "Clics a agendar desde servicios / visitas",
+    funnel: "Consideración",
+    tools: [...CORE_TOOLS, "schema.org Service + FAQPage"],
+    skills: ["Diseño de oferta", "Copywriting", "CRO", "SEO"],
+    status: "Implementado",
   },
   "/agendar-reunion": {
     code: "BRIEF-MEETING",
@@ -419,10 +442,40 @@ export function getBrief(path: string): PageBrief | null {
     const i = getInsight(ins[1]);
     if (i) return insightBrief(i);
   }
+  const sv = clean.match(/^\/servicios\/([^/]+)$/);
+  if (sv) {
+    const s = getService(sv[1]);
+    if (s) return serviceBrief(s);
+  }
   const m = clean.match(/^\/proyectos\/([^/]+)$/);
   if (m) {
     const p = getProject(m[1]);
     if (p) return projectBrief(p);
   }
   return null;
+}
+
+function serviceBrief(s: Service): PageBrief {
+  return {
+    code: `BRIEF-SERV-${s.modality.toUpperCase()}`,
+    page: `Servicio · ${s.name}`,
+    objective: `Que la empresa entienda qué incluye «${s.name}», se reconozca en las señales y agende con la modalidad ya elegida.`,
+    audience: s.forWho,
+    insight: s.signals[0],
+    message: s.headline,
+    searchIntent: `Comercial · «${s.alias ?? s.name} Chile»`,
+    entities: ["Nelson González Rodríguez", s.name, ...(s.alias ? [s.alias] : [])],
+    layers: [
+      { layer: "Reconocerse", question: "¿Es para mí?", answer: "Para quién es y señales de que lo necesitas." },
+      { layer: "Entender", question: "¿Qué recibo?", answer: "Incluye, entregables, pasos y qué no incluye. Sin precios publicados." },
+      { layer: "Probar", question: "¿Lo ha hecho?", answer: "Proyectos propios relacionados y métricas con ficha de evidencia." },
+      { layer: "Convertir", question: "¿Cómo sigo?", answer: "CTA al formulario con la modalidad preseleccionada." },
+    ],
+    cta: `Agenda una reunión → /agendar-reunion?modalidad=${s.modality}`,
+    kpi: "Clics a agendar / visitas del servicio",
+    funnel: "Consideración",
+    tools: [...CORE_TOOLS, "schema.org Service"],
+    skills: ["Diseño de oferta", "Copywriting", "CRO", "SEO"],
+    status: "Implementado",
+  };
 }

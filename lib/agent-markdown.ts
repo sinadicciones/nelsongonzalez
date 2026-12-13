@@ -5,6 +5,7 @@ import { labModules } from "@/content/lab";
 import { leadershipTeam, ninetyDays, pillars } from "@/content/leadership";
 import { metrics, headlineMetricIds, type Metric } from "@/content/metrics";
 import { certifications } from "@/content/certifications";
+import { services, getService, serviceFaq, projectOffers } from "@/content/services";
 import { privacyNote, STORED } from "@/content/privacy";
 import { getProject, projects } from "@/content/projects";
 import { publicRoutes, site } from "@/content/site";
@@ -44,6 +45,7 @@ function home() {
     `- País: ${site.country}`,
     `- Disponibilidad: ${site.availability.open ? site.availability.label : "no indicada"}`,
     `- Especialidades: ${site.knowsAbout.join(", ")}`,
+    `- Servicios: ${services.map((s) => link(s.alias ?? s.name, `/servicios/${s.slug}`)).join(", ")}`,
     `- Agendar reunión: ${link("Agendar una reunión de 30 minutos", "/agendar-reunion")}${site.contactEmail ? ` · Correo: ${site.contactEmail}` : ""}`,
     site.careerOpportunities.open ? `- Alternativa secundaria: ${site.careerOpportunities.note} ${link("Oportunidades profesionales", "/entrevista")}` : "",
     "",
@@ -140,14 +142,46 @@ function project(slug: string) {
     ...(p.monetization ? ["", `**Monetización.** ${p.monetization}`] : []),
     "",
     `**Skills:** ${p.skills.join(", ")}`,
-    ...(p.reportedResults.length ? ["", "## Resultados reportados por Nelson (sin evidencia adjunta)", "", ...p.reportedResults.map((r) => `- ${r.value} ${r.label}`)] : []),
+    ...(p.reportedResults.length ? ["", "## Resultados (estado de cada cifra en /sobre-mi#metricas)", "", ...p.reportedResults.map((r) => `- ${r.value} ${r.label}`)] : []),
     ...(p.publishedFacts.length ? ["", "## Datos publicados por el proyecto (no son logros personales)", "", ...p.publishedFacts.map((f) => `- ${f.value} ${f.label} (fuente: ${f.source}, revisado ${f.checkedAt})`)] : []),
     ...(p.learnings ? ["", `**Aprendizajes.** ${p.learnings}`] : []),
+    ...(projectOffers[p.slug] ? ["", "## ¿Qué podemos construir para tu empresa?", "", `${projectOffers[p.slug].title} ${projectOffers[p.slug].text} Servicio: ${link(getService(projectOffers[p.slug].service)!.name, `/servicios/${projectOffers[p.slug].service}`)}.`] : []),
+  ]);
+}
+
+function serviceList() {
+  return doc("Servicios", "Tres formas de trabajar con Nelson. No hay precios publicados: el alcance y la inversión se definen después de la primera reunión.", [
+    ...services.flatMap((s) => [`## ${s.name}${s.alias ? ` (${s.alias})` : ""}`, "", s.summary, "", `- Detalle: ${link(s.name, `/servicios/${s.slug}`)}`, `- Agendar con esta modalidad: ${u(`/agendar-reunion?modalidad=${s.modality}`)}`, ""]),
+    `¿No sabes cuál? ${u("/agendar-reunion?modalidad=orientacion")}`,
+    "",
+    "## Preguntas frecuentes",
+    "",
+    ...serviceFaq.flatMap((f) => [`**${f.q}** ${f.a}`, ""]),
+  ]);
+}
+
+function service(slug: string) {
+  const s = getService(slug);
+  if (!s) return null;
+  const sec = (t: string, items: string[]) => [`## ${t}`, "", ...items.map((i) => `- ${i}`), ""];
+  return doc(`${s.name}${s.alias ? ` (${s.alias})` : ""}`, s.summary, [
+    `**${s.headline}**`,
+    "",
+    `- Formato: ${s.format}`,
+    `- Agendar: ${u(`/agendar-reunion?modalidad=${s.modality}`)}`,
+    "",
+    ...sec("Para quién es", s.forWho),
+    ...sec("Señales de que lo necesitas", s.signals),
+    ...sec("Incluye", s.includes),
+    ...sec("Entregables", s.deliverables),
+    ...sec("Cómo funciona", s.steps.map((st) => `${st.t}: ${st.d}`)),
+    ...sec("Qué no incluye", s.notIncluded),
+    ...sec("Evidencia (proyectos propios, no casos de clientes)", s.proof.map((p) => `${link(getProject(p.project)?.name ?? p.project, `/proyectos/${p.project}`)}: ${p.why}`)),
   ]);
 }
 
 function skills() {
-  return doc("Skills", "Diez áreas de competencia. Los niveles son autoevaluados por Nelson; las certificaciones aparecerán solo cuando estén respaldadas.", areas.flatMap((a) => {
+  return doc("Skills", "Diez áreas de competencia. Los niveles son autoevaluados por Nelson; las certificaciones obtenidas están en /sobre-mi#certificaciones.", areas.flatMap((a) => {
     const t = tools.filter((x) => x.area === a.name);
     return t.length ? [`## ${a.name}`, "", a.blurb, "", ...t.map((x) => `- ${x.name}: ${x.level}`), ""] : [];
   }));
@@ -276,11 +310,13 @@ export function markdownFor(rawPath: string): string | null {
     case "/liderazgo": return leadership();
     case "/lab": return lab();
     case "/contacto": return contact();
+    case "/servicios": return serviceList();
     case "/agendar-reunion": return meeting();
     case "/entrevista": return interview();
     case "/privacidad": return privacy();
     case "/insights": return insightList();
   }
+  if (path.startsWith("/servicios/")) return service(path.slice("/servicios/".length));
   if (path.startsWith("/proyectos/")) return project(path.slice("/proyectos/".length));
   if (path.startsWith("/lab/")) return labPage(path);
   if (path.startsWith("/insights/")) return insight(path.slice("/insights/".length));

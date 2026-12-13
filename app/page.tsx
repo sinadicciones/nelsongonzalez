@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site, primaryCta } from "@/content/site";
 import { EXPERIMENTS, ACTIVE_EXPERIMENT } from "@/content/measurement";
 import { metrics, headlineMetricIds } from "@/content/metrics";
+import { services } from "@/content/services";
 import { flagship, complementary } from "@/content/projects";
 import { chapters } from "@/content/timeline";
 import { tools } from "@/content/skills";
@@ -280,6 +281,9 @@ export default function Home() {
               <p>Me gusta trabajar con empresas que valoran la creatividad, la curiosidad, la tecnología y la valentía de hacer las cosas de manera diferente.</p>
               <p>No importa si necesitas una estrategia, transformar tu departamento de marketing o construir una solución que todavía no existe. Primero quiero comprender tu negocio. Después, encontrar juntos la mejor forma de resolver tus desafíos.</p>
               <p className="text-paper/85">Y si hace falta construir algo nuevo, también puedo hacerlo.</p>
+              <ul className="flex flex-wrap gap-x-6 gap-y-2 pt-2 font-mono text-xs uppercase tracking-[0.14em]">
+                {services.map((s) => <li key={s.slug}><Link href={`/servicios/${s.slug}`} className="text-mute hover:text-lime">{s.alias ?? s.name} →</Link></li>)}
+              </ul>
             </div>
             <div className="flex items-end md:col-span-5 md:justify-end">
               <Magnetic strength={0.4}>

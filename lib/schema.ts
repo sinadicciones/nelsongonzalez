@@ -1,3 +1,4 @@
+import type { Service } from "@/content/services";
 import { certifications } from "@/content/certifications";
 import { site } from "@/content/site";
 import { projects, type Project } from "@/content/projects";
@@ -83,3 +84,17 @@ export const projectApp = (p: Project) =>
 export const siteGraphNodes = () => [personSchema(), websiteSchema(), ...projects.map(projectEntity)];
 
 export const graph = (...nodes: Record<string, unknown>[]) => ({ "@context": "https://schema.org", "@graph": nodes });
+
+/** Nodo schema.org Service para una página de servicio (sin precios: no se publican). */
+export const serviceNode = (s: Service) => ({
+  "@type": "Service",
+  "@id": `${site.url}/servicios/${s.slug}#service`,
+  url: `${site.url}/servicios/${s.slug}`,
+  name: s.name,
+  ...(s.alias ? { alternateName: s.alias } : {}),
+  serviceType: s.name,
+  description: s.summary,
+  provider: { "@id": personId },
+  areaServed: { "@type": "Country", name: "Chile" },
+  availableLanguage: "es",
+});

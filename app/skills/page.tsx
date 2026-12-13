@@ -14,7 +14,7 @@ export const metadata = pageMeta({
 export default function Skills() {
   return (
     <>
-      <PageHero crumbs={[{ name: "Skills", path: "/skills" }]} kicker="Mapa de competencias" title="Las herramientas evolucionan. El criterio, no." intro="Diez áreas de competencia y más de cincuenta herramientas. Los niveles son autoevaluados por Nelson; las certificaciones aparecerán solo cuando estén respaldadas." />
+      <PageHero crumbs={[{ name: "Skills", path: "/skills" }]} kicker="Mapa de competencias" title="Las herramientas evolucionan. El criterio, no." intro="Diez áreas de competencia y más de cincuenta herramientas. Los niveles son autoevaluados por Nelson; las certificaciones obtenidas están en Sobre mí." />
       <section className="pb-24">
         <div className="container-x">
           <h2 className="sr-only">Áreas de competencia</h2>

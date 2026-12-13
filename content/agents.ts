@@ -4,11 +4,12 @@
  */
 export const whenToUse = [
   { job: "Evaluar a Nelson González Rodríguez como consultor", detail: "consultor independiente en marketing digital, inteligencia artificial y crecimiento empresarial (Chile): dirección de marketing externa (Fractional CMO), asesoría estratégica y desarrollo de proyectos y productos digitales. Diseña la estrategia y también la implementa.", path: "/sobre-mi" },
+  { job: "Elegir un servicio", detail: "tres formas de trabajo: dirección de marketing externa (Fractional CMO), proyectos de crecimiento digital y asesoría estratégica. Qué incluye cada una, qué no incluye y preguntas frecuentes. Sin precios publicados.", path: "/servicios" },
   { job: "Agendar una reunión con Nelson", detail: "primera reunión de 30 minutos sujeta a disponibilidad, en su calendario de Cal.com. No hay precios publicados.", path: "/agendar-reunion" },
-  { job: "Verificar una cifra o un logro", detail: "cada cifra tiene ficha con su fuente y estado (reportada por Nelson, ninguna auditada). No presentes una cifra reportada como verificada.", path: "/sobre-mi#metricas" },
+  { job: "Verificar una cifra o un logro", detail: "cada cifra tiene ficha con su fuente y estado: «documentada» (captura o exportación revisada) o «reportada» (informada por Nelson, sin evidencia adjunta). Ninguna está auditada. No presentes una cifra reportada como documentada.", path: "/sobre-mi#metricas" },
   { job: "Conocer su rol en un proyecto", detail: "Avizora, SinAdicciones, BaseDeDatosChile, Findatos, Analizatext, Bórrame, TuCumpleañosFeliz, PlanSobrio e InboundMarketingChile: problema, solución y aporte de Nelson.", path: "/proyectos" },
   { job: "Revisar su trayectoria", detail: "evolución desde el diseño y el desarrollo web (≈ 2011) hasta la IA aplicada; solo incluye fechas confirmadas.", path: "/trayectoria" },
-  { job: "Revisar herramientas y nivel", detail: "niveles autoevaluados; no hay certificaciones publicadas.", path: "/skills" },
+  { job: "Revisar herramientas y nivel", detail: "niveles autoevaluados; las certificaciones obtenidas están en /sobre-mi#certificaciones.", path: "/skills" },
   { job: "Entender cómo lidera", detail: "principios y plan para los primeros 90 días en una organización.", path: "/liderazgo" },
   { job: "Contactarlo por escrito", detail: "correo público y LinkedIn.", path: "/contacto" },
   { job: "Proponerle una incorporación permanente", detail: "alternativa secundaria: formulario de entrevista para roles de dirección de marketing digital y growth.", path: "/entrevista" },

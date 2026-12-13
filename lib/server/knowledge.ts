@@ -1,5 +1,6 @@
 import "server-only";
 import { certifications } from "@/content/certifications";
+import { services, serviceFaq, projectOffers } from "@/content/services";
 import { pillars as brandPillars } from "@/content/pillars";
 import { site } from "@/content/site";
 import { chapters } from "@/content/timeline";
@@ -39,6 +40,21 @@ function build() {
     site.careerOpportunities.open ? "Oportunidades profesionales (incorporación permanente): /entrevista." : null,
     "Página de contacto: /contacto",
     "",
+    "# Servicios (no hay precios publicados; el alcance se define en la reunión)",
+    ...services.flatMap((s) => [
+      `## ${s.name}${s.alias ? ` (${s.alias})` : ""} — /servicios/${s.slug}`,
+      s.summary,
+      `Para quién: ${s.forWho.join(" ")}`,
+      `Incluye: ${s.includes.join(" ")}`,
+      `Entregables: ${s.deliverables.join(" ")}`,
+      `No incluye: ${s.notIncluded.join(" ")}`,
+      `Formato: ${s.format}`,
+      `Agendar con esta modalidad: /agendar-reunion?modalidad=${s.modality}`,
+    ]),
+    "Si no sabe qué servicio necesita: /agendar-reunion?modalidad=orientacion.",
+    "## Preguntas frecuentes comerciales",
+    ...serviceFaq.map((f) => `${f.q} ${f.a}`),
+    "",
     "# Trayectoria (capítulos; solo hay fechas donde Nelson las confirmó)",
   );
   for (const c of chapters) {
@@ -58,20 +74,21 @@ function build() {
       `Oportunidad: ${p.opportunity}`,
       `Propuesta de valor: ${p.valueProp}`,
       `Solución: ${p.solution}`,
+      projectOffers[p.slug] ? `Qué podría construir para otra empresa a partir de este proyecto: ${projectOffers[p.slug].title} ${projectOffers[p.slug].text} (servicio: /servicios/${projectOffers[p.slug].service})` : null,
       `Aporte de Nelson: ${p.contribution.join("; ")}.`,
       `Stack: ${p.stack?.join(", ") ?? "no publicado"}.`,
       p.commercial && `Estrategia comercial: ${p.commercial}`,
       p.funnel && `Funnel: ${p.funnel.join(" → ")}.`,
       p.monetization && `Monetización: ${p.monetization}`,
       `Skills: ${p.skills.join(", ")}.`,
-      p.reportedResults.length ? `Resultados reportados por Nelson (sin evidencia adjunta): ${p.reportedResults.map((r) => `${r.value} ${r.label}`).join("; ")}.` : null,
+      p.reportedResults.length ? `Resultados (el estado de cada cifra está en «Cifras profesionales»): ${p.reportedResults.map((r) => `${r.value} ${r.label}`).join("; ")}.` : null,
       p.publishedFacts.length ? `Datos publicados por el propio proyecto (no son resultados de Nelson): ${p.publishedFacts.map((f) => `${f.value} ${f.label} (fuente: ${f.source}, revisado ${f.checkedAt})`).join("; ")}.` : null,
       p.socials?.length ? `Redes oficiales (seguidores reportados): ${p.socials.map((s) => `${s.network} ${s.handle}: ${s.followers.toLocaleString("es-CL")} (${s.reportedAt})`).join("; ")}.` : null,
       p.learnings && `Aprendizajes: ${p.learnings}`,
     );
   }
 
-  push("", "# Cifras profesionales (todas reportadas por Nelson; ninguna auditada; evidencia pendiente de adjuntar)");
+  push("", "# Cifras profesionales (ninguna auditada; «documentada» = captura o exportación revisada; «reportada» = informada por Nelson sin evidencia adjunta)");
   for (const m of metrics) {
     const value = `${m.approx ? "≈ " : ""}${m.prefix ?? ""}${m.value.toLocaleString("es-CL")}${m.valueMax ? `–${m.valueMax.toLocaleString("es-CL")}` : ""}${m.suffix ?? ""}`;
     push(`- ${m.id}: ${value} ${m.label}. Proyecto: ${m.project}. Periodo: ${m.period}. Fuente: ${m.source}. Verificación: ${m.verification}.${m.note ? ` Nota: ${m.note}` : ""}`);

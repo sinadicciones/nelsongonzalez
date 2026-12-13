@@ -49,12 +49,12 @@ export function Header() {
         </Link>
 
         <nav aria-label="Principal" className="hidden lg:block">
-          <ul className="flex items-center gap-8">
+          <ul className="flex items-center gap-5 xl:gap-8">
             {nav.map((n) => {
               const active = path === n.href || path.startsWith(n.href + "/");
               return (
-                <li key={n.href}>
-                  <Link href={n.href} className={`link-u text-sm transition-colors ${active ? "text-lime" : "text-paper/80 hover:text-paper"}`} aria-current={active ? "page" : undefined}>
+                <li key={n.href} className={"soon" in n && n.soon ? "hidden xl:block" : undefined}>
+                  <Link href={n.href} className={`link-u whitespace-nowrap text-sm transition-colors ${active ? "text-lime" : "text-paper/80 hover:text-paper"}`} aria-current={active ? "page" : undefined}>
                     {n.label}
                   </Link>
                 </li>
@@ -65,7 +65,7 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           {path !== primaryCta.href && (
-            <Link href={primaryCta.href} className="hidden items-center gap-2 bg-lime px-3.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-ink transition-opacity hover:opacity-85 sm:inline-flex" data-event="meeting_started" data-event-id="nav">
+            <Link href={primaryCta.href} className="hidden items-center gap-2 whitespace-nowrap bg-lime px-3.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-ink transition-opacity hover:opacity-85 sm:inline-flex" data-event="meeting_started" data-event-id="nav">
               {primaryCta.label} <span aria-hidden>→</span>
             </Link>
           )}
@@ -79,8 +79,8 @@ export function Header() {
             <span className={`relative h-3.5 w-6 rounded-full transition-colors ${on ? "bg-lime" : "bg-paper/20"}`}>
               <span className={`absolute top-0.5 h-2.5 w-2.5 rounded-full bg-ink transition-transform ${on ? "translate-x-3" : "translate-x-0.5"}`} />
             </span>
-            <span className="hidden sm:inline">Marketing X-Ray</span>
-            <span className="sm:hidden">X-Ray</span>
+            <span className="hidden xl:inline">Marketing X-Ray</span>
+            <span className="whitespace-nowrap xl:hidden">X-Ray</span>
           </button>
           <button
             type="button"

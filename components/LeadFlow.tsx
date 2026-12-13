@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
-  audiences, budgetLabel, budgetOpen, budgets, industries, labelOf, LEAD_CONSENT, modalities, teams, timelines, workModes, type ModalityId,
+  audiences, budgetLabel, budgetOpen, budgets, industries, labelOf, LEAD_CONSENT, modalities, teams, timelines, workModes, isModality, type ModalityId,
 } from "@/content/leadForm";
 import { ACTIVE_EXPERIMENT, EXPERIMENTS } from "@/content/measurement";
 import { track } from "@/lib/track";
@@ -28,6 +28,15 @@ export function LeadFlow({ calLink, bookingUrl, careerOpen }: { calLink: string;
   const reduce = useReducedMotion();
   const modality = data.modality as ModalityId | undefined;
   const m = modalities.find((x) => x.id === modality);
+
+  // Llegada desde /servicios: ?modalidad=… preselecciona la modalidad y abre el paso «Tu empresa».
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("modalidad");
+    if (!isModality(q)) return;
+    setData((d) => (d.modality ? d : { ...d, modality: q }));
+    setStep((s) => (s === 0 ? 1 : s));
+    track("lead_started", { id: q });
+  }, []);
 
   useEffect(() => {
     if (step > 0) top.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });

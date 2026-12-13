@@ -3,6 +3,7 @@ import { projects } from "@/content/projects";
 import { howToCall, whenToUse } from "@/content/agents";
 import { publishedInsights } from "@/content/insights";
 import { metrics } from "@/content/metrics";
+import { services } from "@/content/services";
 
 export const dynamic = "force-static";
 
@@ -13,7 +14,7 @@ export function GET() {
 
 > ${site.description}
 
-Sitio de ${site.person} (Chile), ${site.role.toLowerCase()}. Propuesta: «${site.tagline}» El sitio es a la vez portafolio y demostración funcionando de lo que implementa para empresas. Las cifras del sitio indican su origen: «reportada por Nelson» (evidencia pendiente) o fuente pública con fecha. Las demostraciones usan datos ficticios y están marcadas como tales.
+Sitio de ${site.person} (Chile), ${site.role.toLowerCase()}. Propuesta: «${site.tagline}» El sitio es a la vez portafolio y demostración funcionando de lo que implementa para empresas. Las cifras del sitio indican su origen: «documentada» (captura o exportación revisada), «reportada por Nelson» (sin evidencia adjunta) o fuente pública con fecha. Las demostraciones usan datos ficticios y están marcadas como tales.
 
 ## When to use · Cuándo consultar este sitio
 
@@ -37,9 +38,14 @@ ${howToCall.map((h) => `- ${h}`).join("\n")}
 - [Resultados en vivo](${u("/lab/resultados")}): datos agregados de los A/B del hero (EXP-002 activo; EXP-001 archivado, de la etapa laboral) y del funnel de automatización.
 - [Automatización de marketing en vivo](${u("/lab/automatizacion")}): suscripción con doble opt-in, flujos por intereses, carrito abandonado y simulador.
 - [Asistente con IA](${u("/lab/asistente")}): responde preguntas sobre Nelson usando solo el contenido del sitio (en prueba).
+- [Servicios](${u("/servicios")}): dirección de marketing externa, proyectos digitales y asesoría estratégica, con preguntas frecuentes.
 - [Agendar una reunión](${u("/agendar-reunion")}): primera reunión de 30 minutos en el calendario de Cal.com (CTA principal).
 - [Contacto](${u("/contacto")}): cómo contactar a Nelson${site.contactEmail ? ` (${site.contactEmail})` : ""}.
 - [Oportunidades profesionales](${u("/entrevista")}): solicitar una entrevista para una incorporación permanente (alternativa secundaria).
+
+## Servicios
+
+${services.map((s) => `- [${s.name}${s.alias ? ` (${s.alias})` : ""}](${u(`/servicios/${s.slug}`)}): ${s.summary}`).join("\n")}
 
 ## Proyectos
 
@@ -51,7 +57,7 @@ ${publishedInsights().map((i) => `- [${i.question}](${u(`/insights/${i.slug}`)})
 
 ` : ""}## Cómo trabaja
 
-${site.positioning.map((r) => `- [${r}](${u("/agendar-reunion")})`).join("\n")}
+${site.positioning.map((r) => `- [${r}](${u("/servicios")})`).join("\n")}
 
 ## Perfiles
 

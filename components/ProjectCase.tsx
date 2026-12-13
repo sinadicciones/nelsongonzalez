@@ -10,6 +10,8 @@ import { YouTubeLite } from "./YouTubeLite";
 import { ReelPlayer } from "./ReelPlayer";
 import { XRay } from "./XRay";
 import { projectXray } from "@/content/xray";
+import { metrics } from "@/content/metrics";
+import { ProjectOffer } from "./ProjectOffer";
 
 const P = "Pendiente de confirmar";
 
@@ -130,7 +132,7 @@ export function ProjectCase({ p }: { p: Project }) {
                 <li key={r.label} className="bg-ink p-8">
                   <p className="font-display text-5xl tracking-tight text-lime">{r.value}</p>
                   <p className="mt-3 text-sm text-paper/80">{r.label}</p>
-                  <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.14em] text-mute">Reportada por Nelson · evidencia pendiente</p>
+                  <ResultStatus metric={r.metric} />
                 </li>
               ))}
               {p.publishedFacts.map((r) => (
@@ -209,6 +211,8 @@ export function ProjectCase({ p }: { p: Project }) {
         </section>
       )}
 
+      <ProjectOffer slug={p.slug} name={p.name} />
+
       <nav aria-label="Otros proyectos" className="border-t hairline py-24">
         <div className="container-x">
           <p className="eyebrow">Sigue explorando</p>
@@ -262,5 +266,16 @@ function SinAdiccionesExtra() {
         </div>
       </div>
     </section>
+  );
+}
+
+function ResultStatus({ metric }: { metric?: string }) {
+  const m = metric ? metrics.find((x) => x.id === metric) : undefined;
+  const cls = "mt-6 block font-mono text-[10px] uppercase tracking-[0.14em] text-mute";
+  if (!m) return <p className={cls}>Reportada por Nelson · evidencia pendiente</p>;
+  return (
+    <Link href="/sobre-mi#metricas" className={`${cls} hover:text-lime`}>
+      {m.verification === "reportada" ? "Reportada por Nelson" : m.verification === "documentada" ? "Documentada" : "Verificada"} · ficha {m.id} →
+    </Link>
   );
 }

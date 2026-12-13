@@ -10,6 +10,7 @@ import { XRay } from "../XRay";
 import { BrandLogo } from "../BrandLogo";
 import { Magnetic } from "../Magnetic";
 import { SourceGraph } from "./SourceGraph";
+import { ProjectOffer } from "../ProjectOffer";
 import { SignalRadar } from "./SignalRadar";
 import { ScoringDemo } from "./ScoringDemo";
 import { SignalInterpreter } from "./SignalInterpreter";
@@ -263,6 +264,8 @@ export function AvizoraCase() {
         </div>
       </section>
 
+      <ProjectOffer slug="avizora" name="Avizora" />
+
       {/* CIERRE */}
       <section className="border-t hairline py-32 md:py-48">
         <div className="container-x">
@@ -270,7 +273,7 @@ export function AvizoraCase() {
           <div className="mt-14 flex flex-wrap gap-3">
             <Magnetic><a href="https://avizora.cl" target="_blank" rel="noopener" className="btn-primary">Explorar Avizora <span aria-hidden>↗</span></a></Magnetic>
             <a href="#arquitectura" className="btn-ghost">Ver cómo construí este proyecto</a>
-            <Link href="/contacto" className="btn-ghost">Conversemos</Link>
+            <Link href="/servicios/proyectos-digitales" className="btn-ghost">Un proyecto así para tu empresa</Link>
           </div>
         </div>
       </section>

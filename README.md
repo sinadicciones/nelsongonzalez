@@ -43,7 +43,7 @@ Todo el contenido vive en `content/`, tipado. En una fase posterior estos tipos 
 
 ## Mapa del sitio
 
-`/` · `/agendar-reunion` · `/sobre-mi` · `/trayectoria` · `/proyectos` · `/proyectos/[slug]` (9) · `/skills` · `/liderazgo` · `/contacto` · `/privacidad`
+`/` · `/servicios` · `/servicios/[slug]` (3) · `/agendar-reunion` · `/sobre-mi` · `/trayectoria` · `/proyectos` · `/proyectos/[slug]` (9) · `/skills` · `/liderazgo` · `/contacto` · `/privacidad`
 En construcción (`noindex`): `/lab`. `/insights` y `/insights/[slug]` quedan `noindex` hasta que exista al menos un artículo publicado.
 
 ## SEO y GEO implementado
@@ -176,6 +176,14 @@ Reglas: solo cifras y casos que Nelson pueda respaldar; si un dato no tiene fuen
 Variable opcional: `INSIGHTS_DRAFTS=0` oculta los borradores también en preview.
 
 **Grafo de entidades (JSON-LD):** cada empresa del portafolio es una `Organization` con `founder` → Nelson (`#person`); InboundMarketingChile es un `Blog` con `author` → Nelson; Avizora, AnalizaText y Borra-me suman un `SoftwareApplication` con `creator` → Nelson y `provider` → la empresa. Así la relación se declara en la dirección que define schema.org.
+
+## Reorientación comercial · Fase B (servicios)
+
+- **`content/services.ts`**: tres servicios (dirección de marketing externa / Fractional CMO, proyectos de crecimiento digital, asesoría estratégica), preguntas frecuentes comerciales y el bloque «¿Qué podemos construir para tu empresa?» de cada proyecto. Sin precios, sin duraciones inventadas y sin casos de clientes: la evidencia son proyectos propios y métricas con ficha. Un test lo comprueba.
+- **`/servicios`** (CollectionPage + Service + FAQPage) y **`/servicios/[slug]`** (Service): para quién, señales, incluye, entregables, pasos, qué no incluye, evidencia y CTA.
+- Los CTA llevan a `/agendar-reunion?modalidad=…`: el formulario abre con la modalidad elegida y salta al paso «Tu empresa».
+- «Servicios» en la navegación (Insights se oculta bajo 1280 px para que el menú quepa), enlaces en «¿Hacemos match?», sitemap, Markdown, llms.txt, asistente y X-Ray (`SERV-001`, briefs por servicio).
+- Las cifras de cada proyecto enlazan a su métrica (`reportedResults[].metric`) y muestran su estado real: documentada o reportada.
 
 ## Reorientación comercial · Fase A (mensaje y base)
 
