@@ -19,7 +19,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
     <section className="container-x max-w-md">
       <p className="eyebrow text-lime">Panel privado</p>
       <h1 className="mt-3 font-display text-4xl">Entrar</h1>
-      {!ready && <p className="mt-6 border border-lime/40 p-4 text-sm text-paper/80">Faltan ADMIN_EMAIL, ADMIN_PASSWORD_HASH o ADMIN_SESSION_SECRET (mínimo 32 caracteres) en las variables de entorno.</p>}
+      {!ready && <p className="mt-6 border border-lime/40 p-4 text-sm text-paper/80">Faltan ADMIN_EMAIL o ADMIN_PASSWORD (mínimo 8 caracteres) en las variables de entorno de Vercel.</p>}
       {error && ERRORS[error] && <p role="alert" className="mt-6 border border-red-400/50 p-4 text-sm text-red-200">{ERRORS[error]}</p>}
       <form action="/api/admin/login" method="post" className="mt-8 space-y-5">
         <label className="block">

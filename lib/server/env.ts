@@ -23,8 +23,9 @@ export const env = {
   openaiModel: process.env.OPENAI_MODEL || "gpt-5-mini",
   /** Tope global de preguntas por día (control de costo). */
   assistantDailyCap: Math.max(0, Number(process.env.ASSISTANT_DAILY_CAP ?? 200) || 0),
-  /** Panel privado /admin. La contraseña se guarda cifrada (ADMIN_PASSWORD_HASH, formato scrypt$sal$hash). */
+  /** Panel privado /admin. ADMIN_PASSWORD (texto) o ADMIN_PASSWORD_HASH (scrypt$sal$hash); si están ambas, manda el hash. */
   adminEmail: (process.env.ADMIN_EMAIL || "").trim().toLowerCase(),
+  adminPassword: process.env.ADMIN_PASSWORD || "",
   adminPasswordHash: process.env.ADMIN_PASSWORD_HASH || "",
   adminSecret: process.env.ADMIN_SESSION_SECRET || "",
   /** ZenRows: lectura de sitios de prospectos (con JavaScript y proxies). */
@@ -54,6 +55,6 @@ export const configured = () => ({
   gemini: !!env.geminiKey && !env.assistantDisabled,
   openai: !!env.openaiKey && !env.assistantDisabled,
   claude: !!env.anthropicKey && !env.assistantDisabled,
-  admin: !!env.adminEmail && !!env.adminPasswordHash && env.adminSecret.length >= 32,
+  admin: !!env.adminEmail && (!!env.adminPasswordHash || env.adminPassword.length >= 8),
   zenrows: !!env.zenrowsKey,
 });

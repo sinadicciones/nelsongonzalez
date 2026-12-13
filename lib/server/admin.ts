@@ -1,5 +1,5 @@
 import "server-only";
-import { createHmac, scrypt as scryptCb, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, scrypt as scryptCb, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -10,8 +10,13 @@ const scrypt = promisify(scryptCb) as (pw: string, salt: Buffer, len: number) =>
 export const ADMIN_COOKIE = "ne_admin";
 export const SESSION_DAYS = 7;
 
-/** Compara la contraseña con ADMIN_PASSWORD_HASH (formato «scrypt$sal$hash», ambos en base64url). */
+/** Compara con ADMIN_PASSWORD_HASH («scrypt$sal$hash», base64url) o, si no existe, con ADMIN_PASSWORD. Tiempo constante. */
 export async function checkPassword(password: string) {
+  if (!env.adminPasswordHash) {
+    if (!env.adminPassword) return false;
+    const digest = (v: string) => createHash("sha256").update(v.normalize("NFKC")).digest();
+    return timingSafeEqual(digest(password), digest(env.adminPassword));
+  }
   const [alg, salt, hash] = env.adminPasswordHash.split("$");
   if (alg !== "scrypt" || !salt || !hash) return false;
   const want = Buffer.from(hash, "base64url");
@@ -25,7 +30,14 @@ export function checkEmail(email: string) {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-const sign = (payload: string) => createHmac("sha256", env.adminSecret).update(payload).digest("base64url");
+/**
+ * Clave para firmar la sesión: ADMIN_SESSION_SECRET si existe (32+ caracteres); si no, se deriva de la contraseña.
+ * Cambiar la contraseña (o el secreto) cierra todas las sesiones.
+ */
+const sessionKey = () => env.adminSecret.length >= 32
+  ? env.adminSecret
+  : createHash("sha256").update(`ne-admin-session:${env.ipSalt}:${env.adminPasswordHash || env.adminPassword}:${env.adminEmail}`).digest("hex");
+const sign = (payload: string) => createHmac("sha256", sessionKey()).update(payload).digest("base64url");
 
 /** Cookie de sesión: «expira.firma». Sin datos personales dentro. */
 export function sessionValue(now = Date.now()) {

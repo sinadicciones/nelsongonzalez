@@ -197,9 +197,10 @@ Variable opcional: `INSIGHTS_DRAFTS=0` oculta los borradores también en preview
 - Fuera de buscadores (`noindex`, `robots.txt`), del sitemap, de llms.txt y del Markdown para agentes; el panel no se mide ni muestra el banner de cookies.
 - Variables:
   - `ADMIN_EMAIL`: correo de acceso.
-  - `ADMIN_PASSWORD_HASH`: la contraseña cifrada con scrypt. Se genera en tu computador (la contraseña nunca va al repositorio):
-    `node -e 'const c=require("crypto");const s=c.randomBytes(16);c.scrypt(process.argv[1],s,32,(e,h)=>console.log("scrypt$"+s.toString("base64url")+"$"+h.toString("base64url")))' 'TU-CONTRASEÑA'`
-  - `ADMIN_SESSION_SECRET`: texto aleatorio de 32+ caracteres (`node -e 'console.log(require("crypto").randomBytes(32).toString("base64url"))'`). Cambiarlo cierra todas las sesiones.
+  - `ADMIN_PASSWORD`: contraseña de acceso (mínimo 8 caracteres). Vive solo en Vercel; nunca en el repositorio. Cambiarla cierra todas las sesiones.
+  - Opcionales, más seguras: `ADMIN_PASSWORD_HASH` (la contraseña cifrada con scrypt, que reemplaza a `ADMIN_PASSWORD`; se genera con
+    `node -e 'const c=require("crypto");const s=c.randomBytes(16);c.scrypt(process.argv[1],s,32,(e,h)=>console.log("scrypt$"+s.toString("base64url")+"$"+h.toString("base64url")))' 'TU-CONTRASEÑA'`)
+    y `ADMIN_SESSION_SECRET` (32+ caracteres aleatorios para firmar la sesión; si falta, se deriva de la contraseña).
   - `ZENROWS_API_KEY`: lectura de sitios (≈5 créditos por escaneo; 25 más si hay que usar proxy residencial).
 - Seguridad: cookie `HttpOnly` y `Secure` de 7 días firmada con HMAC, login con 5 intentos cada 15 minutos por IP, API del panel exige sesión y mismo origen.
 
