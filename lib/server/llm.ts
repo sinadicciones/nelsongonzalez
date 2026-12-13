@@ -28,8 +28,8 @@ function deadline(ms: number, signal?: AbortSignal) {
 
 function httpError(provider: string, status: number, body: string): AiError {
   // Solo se registra el estado y el tipo de error, nunca la clave ni el contenido del usuario.
-  const kinds = [...body.matchAll(/"(?:status|type|code|reason)"\s*:\s*"([\w.-]{1,60})"/g)].map((m) => m[1]);
-  const kind = [...new Set(kinds)].slice(0, 3).join(" ");
+  const kinds = [...body.matchAll(/"(?:status|type|code|reason|quotaId|quotaValue)"\s*:\s*"([\w.-]{1,80})"/g)].map((m) => m[1]);
+  const kind = [...new Set(kinds)].slice(0, 5).join(" ");
   const detail = `${provider} ${status} ${kind}`.trim();
   console.warn(`[${provider}] ${status} ${kind}`);
   return new AiError(status === 429 ? "ocupado" : "error", detail);
@@ -69,22 +69,55 @@ function geminiCheck(r: GeminiResponse) {
 /** Modelos a probar en orden: el configurado y respaldos estables, por si uno no existe o no tiene cuota. */
 const chain = (first: string, backups: string[]) => [...new Set([first, ...backups])];
 let geminiWorking = "";
+let geminiFound: Promise<string[]> | null = null;
+
+/**
+ * Modelos «flash» que esta clave puede usar, según la API de Google (se consulta una vez por instancia).
+ * Primero los estables, luego las versiones más nuevas; los «lite» y las vistas previas al final.
+ */
+function discoverGemini(): Promise<string[]> {
+  geminiFound ??= (async () => {
+    try {
+      const r = await fetch(`${GEMINI}/models?pageSize=1000`, { headers: { "x-goog-api-key": env.geminiKey }, signal: AbortSignal.timeout(8000) });
+      if (!r.ok) { console.warn(`[gemini] lista de modelos → ${r.status}`); return []; }
+      const d = (await r.json()) as { models?: { name?: string; supportedGenerationMethods?: string[] }[] };
+      const names = (d.models ?? [])
+        .filter((m) => m.supportedGenerationMethods?.includes("generateContent"))
+        .map((m) => (m.name ?? "").replace(/^models\//, ""))
+        .filter((n) => /^gemini-.*flash/.test(n) && !/image|tts|audio|live|embed|exp|thinking|robotics|computer/.test(n));
+      const ver = (n: string) => Number(n.match(/gemini-(\d+(?:\.\d+)?)/)?.[1] ?? 0);
+      const rank = (n: string) => (n.includes("lite") ? 2 : 0) + (n.includes("preview") ? 1 : 0) + (n.includes("latest") ? 0.5 : 0);
+      const out = names.sort((a, b) => rank(a) - rank(b) || ver(b) - ver(a)).slice(0, 5);
+      console.warn(`[gemini] modelos disponibles: ${out.join(", ") || "ninguno"}`);
+      return out;
+    } catch {
+      return [];
+    }
+  })();
+  return geminiFound;
+}
 
 async function geminiPost(method: string, body: unknown, signal: AbortSignal) {
-  const models = chain(geminiWorking || env.geminiModel, [env.geminiModel, "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-latest"]);
-  let res: Response | null = null;
-  for (const model of models) {
-    res = await fetch(`${GEMINI}/models/${encodeURIComponent(model)}:${method}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": env.geminiKey },
-      body: JSON.stringify(body),
-      signal,
-    });
-    // 404: el modelo no existe para esta clave; 429: sin cuota para ese modelo. Se prueba el siguiente.
+  const send = (model: string) => fetch(`${GEMINI}/models/${encodeURIComponent(model)}:${method}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": env.geminiKey },
+    body: JSON.stringify(body),
+    signal,
+  });
+  const first = geminiWorking || env.geminiModel;
+  let res = await send(first);
+  if (res.status !== 404 && res.status !== 429) { if (res.ok) geminiWorking = first; return res; }
+  // 404: el modelo no existe para esta clave; 429: sin cuota para ese modelo. Se prueban los disponibles.
+  let worst = res.status === 429 ? res : null;
+  console.warn(`[gemini] ${first} → ${res.status}`);
+  for (const model of (await discoverGemini()).filter((m) => m !== first)) {
+    res = await send(model);
     if (res.status !== 404 && res.status !== 429) { if (res.ok) geminiWorking = model; return res; }
+    if (res.status === 429 && !worst) worst = res;
     console.warn(`[gemini] ${model} → ${res.status}`);
   }
-  return res!;
+  // Si alguno respondió «sin cuota», ese es el error que importa.
+  return worst ?? res;
 }
 
 /** Quita lo que el esquema de Gemini no necesita (additionalProperties). */
