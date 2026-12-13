@@ -282,7 +282,7 @@ function privacy() {
     "",
     "## Qué se guarda y para qué",
     "",
-    ...STORED.map((s) => `- **${s.what}**: ${s.data} Para: ${s.why}`),
+    ...STORED.map((s) => `- **${s.what}**: ${s.data} Para: ${s.why}${s.keep ? ` Se conserva: ${s.keep}` : ""}`),
   ]);
 }
 

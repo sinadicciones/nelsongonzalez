@@ -129,6 +129,8 @@ Reglas: máximo 1 correo de marketing cada 20 h · List-Unsubscribe de un clic (
 
 En el plan Hobby de Vercel el cron corre una vez al día; además, cada interacción procesa pasos vencidos. Por eso un correo «+24 h» puede llegar hasta un día más tarde.
 
+**Conservación (12 meses):** el mismo cron elimina cada día las solicitudes de reunión y entrevista, los diagnósticos, el registro de envíos y los eventos de entrega con más de 12 meses, las suscripciones dadas de baja hace más de 12 meses y las pendientes nunca confirmadas (`lib/server/retention.ts`). Las suscripciones activas se conservan.
+
 
 ## Funcionalidades de la Fase 3 · Medición
 

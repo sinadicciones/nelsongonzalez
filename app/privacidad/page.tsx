@@ -29,15 +29,17 @@ export default function Privacidad() {
                 <p className="font-display text-lg text-paper">{s.what}</p>
                 <p className="mt-2 text-paper/75">{s.data}</p>
                 <p className="mt-2 font-mono text-xs text-mute">Para qué: {s.why}</p>
+                {s.keep && <p className="mt-1 font-mono text-xs text-mute">Se conserva: {s.keep}</p>}
               </div>
             ))}
           </div>
           <p><strong className="text-paper">Proveedores.</strong> Los datos se almacenan en una base de datos Postgres de Neon, los correos se envían con Resend y el sitio se aloja en Vercel. Si usas el <Link href="/diagnostico-ia" className="underline underline-offset-4">diagnóstico con IA</Link>, tus respuestas y tus preguntas se envían a Anthropic (Claude) solo para generar la respuesta; no escribas datos personales en ella. Si agendas una reunión en <Link href="/agendar-reunion" className="underline underline-offset-4">/agendar-reunion</Link>, el calendario de Cal.com se carga solo cuando lo pides y los datos que ingreses ahí (nombre, correo, notas) los trata Cal.com para gestionar la reserva, sus confirmaciones y recordatorios. No se venden ni se comparten con terceros para publicidad.</p>
+          <p><strong className="text-paper">Cuánto tiempo se guardan.</strong> Las solicitudes de reunión y de entrevista, los diagnósticos y el registro de envíos se eliminan automáticamente a los 12 meses. Una suscripción se conserva mientras esté activa y se elimina 12 meses después de darte de baja. Los eventos de medición son anónimos.</p>
           <p><strong className="text-paper">Doble opt-in y baja.</strong> No recibirás correos de marketing sin confirmar tu dirección. Cada correo trae un enlace de baja de un clic, que también cancela todos los envíos programados. El flujo completo son tres correos y se detiene solo si solicitas una entrevista.</p>
           <p><strong className="text-paper">Tus derechos.</strong> Puedes pedir acceso, corrección o eliminación de tus datos {site.contactEmail ? <>escribiendo a <a className="underline underline-offset-4" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></> : <>escribiendo por <a className="underline underline-offset-4" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a></>}.</p>
           <p><strong className="text-paper">Demostraciones.</strong> El <Link href="/lab/automatizacion" className="underline underline-offset-4">simulador de flujos</Link> no envía nada ni guarda datos. Las demostraciones de inteligencia comercial usan ejemplos ficticios. No se muestran datos personales de ningún proyecto.</p>
           <ConsentLink className="btn-ghost" />
-          <p className="font-mono text-xs text-mute">Este texto es un borrador y debe revisarse legalmente (Ley 19.628 y su actualización) antes de considerarse definitivo. Los plazos de conservación de suscripciones y solicitudes están pendientes de definir.</p>
+          <p className="font-mono text-xs text-mute">Este texto es un borrador y debe revisarse legalmente (Ley 19.628 y su actualización) antes de considerarse definitivo.</p>
         </div>
       </section>
     </>
