@@ -91,15 +91,23 @@ export const site = {
   ],
 } as const;
 
-export const nav = [
+/** Herramientas gratuitas: menú «Herramientas», portada y páginas de servicio. */
+export const freeTools = [
+  { href: "/auditoria-visibilidad-ia", label: "Auditoría de visibilidad en IA", short: "Visibilidad en IA", hint: "¿Te recomienda la IA cuando tus clientes preguntan? Puntaje, diagnóstico y solución.", cta: "Auditar mi sitio" },
+  { href: "/diagnostico-ia", label: "Diagnóstico con IA", short: "Diagnóstico con IA", hint: "Oportunidades de crecimiento para tu negocio, a partir de tus respuestas.", cta: "Hacer el diagnóstico" },
+] as const;
+
+export type NavItem = { href: string; label: string; items?: readonly { href: string; label: string; hint: string }[] };
+
+export const nav: NavItem[] = [
   { href: "/servicios", label: "Servicios" },
+  { href: freeTools[0].href, label: "Herramientas", items: freeTools },
   { href: "/proyectos", label: "Proyectos" },
   { href: "/ecosistema-de-datos", label: "Ecosistema" },
   { href: "/lab", label: "Laboratorio" },
   { href: "/sobre-mi", label: "Sobre mí" },
-  { href: "/insights", label: "Insights", soon: true },
   { href: "/contacto", label: "Contacto" },
-] as const;
+];
 
 /** CTA principal del sitio: visible siempre en la navegación (y en móvil). */
 export const primaryCta = { href: "/agendar-reunion", label: "Agendar reunión", long: "Agenda una reunión conmigo" } as const;

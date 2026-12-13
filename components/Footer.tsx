@@ -31,7 +31,7 @@ export function Footer() {
         <nav aria-label="Sitio" className="md:col-span-2">
           <p className="eyebrow mb-4">Sitio</p>
           <ul className="space-y-2 text-sm">
-            {[["/sobre-mi", "Sobre mí"], ["/trayectoria", "Trayectoria"], ["/skills", "Skills"], ["/liderazgo", "Liderazgo"], ["/lab/resultados", "Experimentos y dashboard"], ["/contacto", "Contacto"], ...(site.careerOpportunities.open ? [["/entrevista", site.careerOpportunities.label]] : []), ["/privacidad", "Privacidad"]].map(([h, l]) => (
+            {[["/sobre-mi", "Sobre mí"], ["/trayectoria", "Trayectoria"], ["/skills", "Skills"], ["/liderazgo", "Liderazgo"], ["/lab/resultados", "Experimentos y dashboard"], ["/insights", "Insights"], ["/contacto", "Contacto"], ...(site.careerOpportunities.open ? [["/entrevista", site.careerOpportunities.label]] : []), ["/privacidad", "Privacidad"]].map(([h, l]) => (
               <li key={h}><Link className="link-u text-paper/80 hover:text-paper" href={h}>{l}</Link></li>
             ))}
             <li><ConsentLink className="link-u text-left text-paper/80 hover:text-paper" /></li>

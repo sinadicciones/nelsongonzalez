@@ -63,6 +63,19 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
+      {s.modality === "proyecto" && (
+        <section className="border-t hairline">
+          <Link href="/auditoria-visibilidad-ia" className="container-x group flex flex-col gap-4 py-10 md:flex-row md:items-center md:justify-between" data-event="tool_click" data-event-id="service-geo">
+            <span>
+              <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-lime">Herramienta gratis</span>
+              <span className="mt-2 block font-display text-2xl leading-tight md:text-3xl">¿No sabes si la IA te ve? Audítalo gratis.</span>
+              <span className="mt-2 block text-mute">Revisa si ChatGPT, Gemini y Perplexity pueden leer tu sitio y si una IA te recomienda.</span>
+            </span>
+            <span className="btn-ghost shrink-0 group-hover:border-lime group-hover:text-lime">Auditar mi sitio <span aria-hidden>→</span></span>
+          </Link>
+        </section>
+      )}
+
       <section className="border-t hairline py-24 md:py-32">
         <div className="container-x">
           <SectionHead kicker="Qué incluye" title="Lo básico, por escrito." intro="El alcance exacto se ajusta en la reunión según tu empresa y tu desafío." />

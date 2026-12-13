@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { nav, primaryCta, site } from "@/content/site";
+import { nav, primaryCta, site, type NavItem } from "@/content/site";
 import { Monogram } from "./Monogram";
 import { useXRay } from "./XRayProvider";
 
@@ -51,9 +51,10 @@ export function Header() {
         <nav aria-label="Principal" className="hidden lg:block">
           <ul className="flex items-center gap-5 xl:gap-8">
             {nav.map((n) => {
+              if (n.items) return <li key={n.label}><ToolsMenu label={n.label} items={n.items} path={path} /></li>;
               const active = path === n.href || path.startsWith(n.href + "/");
               return (
-                <li key={n.href} className={"soon" in n && n.soon ? "hidden xl:block" : undefined}>
+                <li key={n.href}>
                   <Link href={n.href} className={`link-u whitespace-nowrap text-sm transition-colors ${active ? "text-lime" : "text-paper/80 hover:text-paper"}`} aria-current={active ? "page" : undefined}>
                     {n.label}
                   </Link>
@@ -112,11 +113,20 @@ export function Header() {
           >
             <ul className="container-x py-6">
               {nav.map((n, i) => (
-                <li key={n.href} className="border-b hairline">
-                  <Link href={n.href} className="flex items-baseline justify-between py-4 font-display text-3xl">
-                    {n.label}
-                    <span className="font-mono text-xs text-mute">0{i + 1}</span>
-                  </Link>
+                <li key={n.label} className="border-b hairline">
+                  {n.items ? (
+                    <div className="py-4">
+                      <p className="flex items-baseline justify-between font-display text-3xl">{n.label}<span className="font-mono text-xs text-mute">0{i + 1}</span></p>
+                      <ul className="mt-3 space-y-1">
+                        {n.items.map((t) => <li key={t.href}><Link href={t.href} className="flex items-center gap-2 py-2 text-lg text-paper/85 hover:text-lime"><span className="text-lime" aria-hidden>→</span>{t.label}</Link></li>)}
+                      </ul>
+                    </div>
+                  ) : (
+                    <Link href={n.href} className="flex items-baseline justify-between py-4 font-display text-3xl">
+                      {n.label}
+                      <span className="font-mono text-xs text-mute">0{i + 1}</span>
+                    </Link>
+                  )}
                 </li>
               ))}
               <li className="pt-6">
@@ -146,5 +156,46 @@ export function Header() {
       )}
     </AnimatePresence>
     </>
+  );
+}
+
+/** Desplegable «Herramientas»: abre con clic, teclado o al pasar el cursor; cierra con Escape, al salir o al navegar. */
+function ToolsMenu({ label, items, path }: { label: string; items: NonNullable<NavItem["items"]>; path: string }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const btn = useRef<HTMLButtonElement>(null);
+  const hoveredAt = useRef(0);
+  const active = items.some((t) => path === t.href);
+  useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); btn.current?.focus(); } };
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", esc); };
+  }, [open]);
+  return (
+    <div ref={box} className="relative" onMouseEnter={() => { hoveredAt.current = Date.now(); setOpen(true); }} onMouseLeave={() => setOpen(false)} onBlur={(e) => { if (!box.current?.contains(e.relatedTarget as Node)) setOpen(false); }}>
+      <button ref={btn} type="button" aria-expanded={open} aria-controls="menu-herramientas" onClick={() => { if (Date.now() - hoveredAt.current > 500) setOpen((v) => !v); }}
+        className={`link-u flex items-center gap-1.5 whitespace-nowrap text-sm transition-colors ${active || open ? "text-lime" : "text-paper/80 hover:text-paper"}`}>
+        {label}<span aria-hidden className={`text-[10px] transition-transform ${open ? "rotate-180" : ""}`}>▾</span>
+      </button>
+      {open && (
+        <div id="menu-herramientas" className="absolute left-1/2 top-full w-[22rem] -translate-x-1/2 pt-4">
+          <ul className="border hairline bg-ink/95 p-2 shadow-2xl backdrop-blur-md">
+            {items.map((t) => (
+              <li key={t.href}>
+                <Link href={t.href} aria-current={path === t.href ? "page" : undefined} className="block p-4 transition-colors hover:bg-coal focus-visible:bg-coal">
+                  <span className={`block font-display text-base ${path === t.href ? "text-lime" : "text-paper"}`}>{t.label} <span className="text-lime" aria-hidden>→</span></span>
+                  <span className="mt-1 block text-xs leading-relaxed text-mute">{t.hint}</span>
+                </Link>
+              </li>
+            ))}
+            <li className="border-t hairline px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-mute">Gratis · sin registro</li>
+          </ul>
+        </div>
+      )}
+    </div>
   );
 }

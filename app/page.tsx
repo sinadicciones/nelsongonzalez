@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site, primaryCta } from "@/content/site";
+import { site, primaryCta, freeTools } from "@/content/site";
 import { EXPERIMENTS, ACTIVE_EXPERIMENT } from "@/content/measurement";
 import { metrics, headlineMetricIds } from "@/content/metrics";
 import { services } from "@/content/services";
@@ -128,6 +128,26 @@ export default function Home() {
               Cuatro capacidades. <span className="text-lime">Una sola visión:</span> hacer crecer tu negocio.
             </p>
           </Reveal>
+        </div>
+      </section>
+
+      {/* ── HERRAMIENTAS GRATIS ───────────────────────── */}
+      <section className="border-t hairline py-20 md:py-28" aria-labelledby="herramientas">
+        <div className="container-x">
+          <p className="eyebrow">Herramientas gratis</p>
+          <h2 id="herramientas" className="mt-3 max-w-3xl font-display text-[clamp(1.9rem,4vw,3.2rem)] leading-tight">¿Aún no quieres agendar? Empieza por un diagnóstico.</h2>
+          <ul className="mt-12 grid gap-px bg-paper/10 md:grid-cols-2">
+            {freeTools.map((t, n) => (
+              <li key={t.href}>
+                <Link href={t.href} className="group flex h-full flex-col bg-ink p-7 transition-colors hover:bg-coal md:p-10" data-event="tool_click" data-event-id={`home-${t.href.slice(1)}`}>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-lime">0{n + 1} · Gratis · sin registro</span>
+                  <span className="mt-4 font-display text-2xl leading-tight md:text-3xl">{t.label}</span>
+                  <span className="mt-3 max-w-md text-mute">{t.hint}</span>
+                  <span className="mt-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-paper group-hover:text-lime">{t.cta} <span aria-hidden>→</span></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
