@@ -33,7 +33,7 @@ export function AvizoraCase() {
           <p className="eyebrow mt-10 flex flex-wrap items-center gap-3">
             <span className="text-lime">Proyecto insignia</span>·<span>Sales Intelligence B2B</span>·<span>Fundador</span>
           </p>
-          <WordReveal as="h1" text="De vender datos a construir inteligencia comercial." className="mt-6 block max-w-6xl font-display text-[clamp(2.8rem,7.6vw,7.6rem)] font-medium leading-[0.9]" />
+          <WordReveal as="h1" text="De vender datos a construir inteligencia comercial." className="mt-6 block max-w-6xl font-display text-[clamp(2.4rem,5.6vw,5.6rem)] font-medium leading-[0.95]" />
           <Reveal delay={0.25}>
             <p className="mt-10 max-w-2xl text-xl leading-relaxed text-mute">Un radar B2B que transforma acontecimientos empresariales en oportunidades comerciales contextualizadas.</p>
             <div className="mt-10 flex flex-wrap gap-3">

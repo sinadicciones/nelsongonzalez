@@ -14,6 +14,7 @@ import { Manifesto } from "@/components/Manifesto";
 import { MetricsGrid } from "@/components/MetricsGrid";
 import { FlagshipCard } from "@/components/FlagshipCard";
 import { SectionHead } from "@/components/SectionHead";
+import { SubscribeForm } from "@/components/automation/SubscribeForm";
 import { Reveal } from "@/components/Reveal";
 import { AIImpact } from "@/components/AIImpact";
 import { XRay } from "@/components/XRay";
@@ -220,6 +221,21 @@ export default function Home() {
             <div className="md:col-span-2 border-t hairline pt-6"><dt className="text-xs uppercase tracking-[0.16em] text-mute">Estado</dt><dd className="mt-2 text-paper/90">Asignación aleatoria persistente activa. La medición de resultados (con consentimiento) se habilita en la Fase 3; hasta entonces no se publica ningún ganador. Para ver cada variante sin contaminar la muestra: <Link className="text-lime underline" href="/?variante=A">A</Link> · <Link className="text-lime underline" href="/?variante=B">B</Link>.</dd></div>
           </dl>
         </XRay>
+      </section>
+
+      {/* ── SUSCRIPCIÓN ────────────────────────── */}
+      <section id="suscribirse" className="scroll-mt-24 py-24 md:py-32" aria-labelledby="sub-h">
+        <div className="container-x"><XRay entry={{ id: "SUB-HOME", name: "Suscripción en la portada", objective: "Dar un siguiente paso liviano a quien todavía no está listo para una entrevista.", strategy: "La experiencia de la automatización es el contenido: tres correos que explican su propia lógica.", tech: ["Route Handler (Next.js)", "Neon Postgres", "Resend", "Doble opt-in"], skills: ["Email marketing", "Lifecycle marketing", "CRO"], hypothesis: "Un compromiso menor captura interés que hoy se pierde al salir del sitio.", kpi: "Suscripciones confirmadas por visita", events: ["subscribe_submit", "subscribe_success"], funnel: "Conversión", status: "Parcial" }} className="grid gap-px bg-paper/10 lg:grid-cols-12">
+          <div className="bg-ink p-8 md:p-12 lg:col-span-5">
+            <p className="eyebrow"><span className="text-lime">Experimento en vivo</span> · Automatización</p>
+            <h2 id="sub-h" className="mt-6 font-display text-[clamp(2.2rem,4.5vw,4rem)] font-medium leading-[0.95]">¿Todavía no es momento de conversar? <span className="text-lime">Entra al experimento.</span></h2>
+            <p className="mt-6 text-lg leading-relaxed text-mute">Tres correos según lo que te interesa. Cada uno te muestra por qué te llegó, qué lo activó y con qué tecnología se envió. Sin spam y con baja en un clic.</p>
+            <Link href="/lab/automatizacion" className="mt-8 inline-block font-mono text-xs uppercase tracking-[0.16em] text-mute transition-colors hover:text-lime">O mira el flujo completo en 7 segundos →</Link>
+          </div>
+          <div className="bg-ink p-8 md:p-12 lg:col-span-7">
+            <SubscribeForm source="home" />
+          </div>
+        </XRay></div>
       </section>
 
       {/* ── MATCH ─────────────────────────────── */}

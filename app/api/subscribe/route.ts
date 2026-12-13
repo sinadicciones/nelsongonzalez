@@ -15,7 +15,8 @@ const OK = { ok: true, message: "Revisa tu correo: te envié un enlace para conf
 export async function POST(req: Request) {
   const { body, isForm } = await readBody(req);
   const back = "/confirmar?enviado=1";
-  const fail = (message: string, status = 400) => reply(req, isForm, { ok: false, message }, `/lab/automatizacion?error=${encodeURIComponent(message)}#suscribirse`, status);
+  const from = clean(one(body, "source"), 40) === "home" ? "/" : "/lab/automatizacion";
+  const fail = (message: string, status = 400) => reply(req, isForm, { ok: false, message }, `${from}?error=${encodeURIComponent(message)}#suscribirse`, status);
 
   if (!sameOrigin(req)) return fail("Origen no permitido.", 403);
   if (!configured().database || !configured().resend || !configured().from) return fail("La suscripción todavía no está activa.", 503);
