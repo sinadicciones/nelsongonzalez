@@ -52,7 +52,9 @@ export function HeroPortrait() {
           const a = (i / 60) * Math.PI * 2;
           const long = i % 5 === 0;
           const r1 = 86, r2 = long ? 82 : 84;
-          return <line key={i} x1={100 + Math.cos(a) * r1} y1={100 + Math.sin(a) * r1} x2={100 + Math.cos(a) * r2} y2={100 + Math.sin(a) * r2} stroke={i === 45 ? "#C1FF38" : "rgba(245,245,245,.35)"} strokeWidth={long ? ".6" : ".3"} />;
+          // Redondeo: el servidor y el navegador imprimen distinto los decimales largos (error de hidratación).
+          const p = (n: number) => Math.round(n * 1000) / 1000;
+          return <line key={i} x1={p(100 + Math.cos(a) * r1)} y1={p(100 + Math.sin(a) * r1)} x2={p(100 + Math.cos(a) * r2)} y2={p(100 + Math.sin(a) * r2)} stroke={i === 45 ? "#C1FF38" : "rgba(245,245,245,.35)"} strokeWidth={long ? ".6" : ".3"} />;
         })}
         <line x1="100" y1="2" x2="100" y2="10" stroke="#C1FF38" strokeWidth=".6" />
         <line x1="100" y1="190" x2="100" y2="198" stroke="#C1FF38" strokeWidth=".6" />
@@ -61,19 +63,18 @@ export function HeroPortrait() {
       </svg>
 
       {/* Retrato */}
-      <motion.div style={reduce ? undefined : { rotateX: rx, rotateY: ry }} className="absolute inset-[14%]">
-        <motion.div style={reduce ? undefined : { x: px, y: py }} className="relative h-full w-full overflow-hidden rounded-full">
+      <motion.div style={{ rotateX: rx, rotateY: ry }} className="absolute inset-[14%]">
+        <motion.div style={{ x: px, y: py }} className="relative h-full w-full overflow-hidden rounded-full">
           {site.portrait.src && (
             <Image src={site.portrait.src} alt={site.portrait.alt} fill priority sizes="(min-width: 1024px) 30vw, 80vw" className="scale-[1.06] object-cover contrast-[1.05]" />
           )}
-          {!reduce && (
-            <motion.div
-              aria-hidden
-              className="absolute inset-x-0 h-1/3 bg-gradient-to-b from-transparent via-lime/20 to-transparent mix-blend-screen"
-              animate={{ top: ["-35%", "105%"] }}
-              transition={{ duration: 3.6, repeat: Infinity, repeatDelay: 2.4, ease: [0.65, 0, 0.35, 1] }}
-            />
-          )}
+          {/* Siempre en el HTML (misma estructura en servidor y cliente); con movimiento reducido se oculta. */}
+          <motion.div
+            aria-hidden
+            className="absolute inset-x-0 h-1/3 bg-gradient-to-b from-transparent via-lime/20 to-transparent mix-blend-screen motion-reduce:hidden"
+            animate={reduce ? undefined : { top: ["-35%", "105%"] }}
+            transition={{ duration: 3.6, repeat: Infinity, repeatDelay: 2.4, ease: [0.65, 0, 0.35, 1] }}
+          />
           <div aria-hidden className="absolute inset-0 rounded-full shadow-[inset_0_0_80px_30px_rgba(8,8,8,.55)]" />
         </motion.div>
       </motion.div>

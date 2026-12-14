@@ -13,10 +13,10 @@ export function WordReveal({ text, className = "", delay = 0, stagger = 0.06, as
           <motion.span
             data-reveal
             className="inline-block"
-            initial={reduce ? false : { y: "105%" }}
+            initial={{ y: "105%" }}
             whileInView={{ y: "0%" }}
             viewport={{ once: true }}
-            transition={{ duration: 0.9, delay: delay + i * stagger, ease: [0.16, 1, 0.3, 1] }}
+            transition={reduce ? { duration: 0 } : { duration: 0.9, delay: delay + i * stagger, ease: [0.16, 1, 0.3, 1] }}
           >
             {w}
             {i < words.length - 1 ? " " : ""}

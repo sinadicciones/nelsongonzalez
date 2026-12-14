@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotionAfterMount } from "@/lib/reduced-motion";
 import { pillars } from "@/content/pillars";
 import { track } from "@/lib/track";
 
@@ -22,7 +23,7 @@ const spokes = NODES.map((n, i) => ({ a: i, d: `M${n.x} ${n.y} L${C.x} ${C.y}` }
 
 export function Pillars() {
   const [active, setActive] = useState<number | null>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionAfterMount();
   const on = (i: number) => active === null || active === i;
 
   const focus = (i: number) => {
@@ -41,7 +42,7 @@ export function Pillars() {
             </radialGradient>
           </defs>
           <circle cx={C.x} cy={C.y} r="120" fill="url(#pl-glow)" />
-          <circle cx={C.x} cy={C.y} r="146" fill="none" stroke="currentColor" strokeOpacity="0.08" strokeDasharray="2 6" className={reduce ? "" : "origin-center animate-[spin_60s_linear_infinite]"} style={{ transformBox: "fill-box" }} />
+          <circle cx={C.x} cy={C.y} r="146" fill="none" stroke="currentColor" strokeOpacity="0.08" strokeDasharray="2 6" className="origin-center motion-safe:animate-[spin_60s_linear_infinite]" style={{ transformBox: "fill-box" }} />
 
           {[...ring.map((r) => ({ ...r, hot: active !== null && (r.a === active || r.b === active) })), ...spokes.map((s) => ({ ...s, b: -1, hot: active === s.a }))].map((l, i) => (
             <g key={i}>

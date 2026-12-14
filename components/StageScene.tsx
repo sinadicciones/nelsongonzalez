@@ -3,13 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { XRay } from "./XRay";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useReducedMotionAfterMount } from "@/lib/reduced-motion";
 
 /** Sección editorial «En escena»: foto real a sangre con parallax + loop de video B/N. */
 export function StageScene() {
   const ref = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionAfterMount();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-10%", "10%"]);
   const clip = useTransform(scrollYProgress, [0, 0.35], reduce ? ["inset(0% 0% 0% 0%)", "inset(0% 0% 0% 0%)"] : ["inset(18% 12% 18% 12%)", "inset(0% 0% 0% 0%)"]);

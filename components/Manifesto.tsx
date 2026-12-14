@@ -1,6 +1,7 @@
 "use client";
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useReducedMotionAfterMount } from "@/lib/reduced-motion";
+import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 
 /** Manifiesto de la etapa comercial. `ACCENT` marca la frase que se enciende en verde. */
 const PARAGRAPHS = [
@@ -18,7 +19,7 @@ const ACCENT = new Set([2, 7]);
 /** Manifiesto: las palabras se encienden a medida que avanza el scroll. */
 export function Manifesto() {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionAfterMount();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.8", "end 0.6"] });
   const words = PARAGRAPHS.flatMap((p, pi) => p.split(" ").map((w, wi) => ({ w, pi, last: wi === p.split(" ").length - 1 })));
   const total = words.length;

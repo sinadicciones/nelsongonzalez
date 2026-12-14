@@ -44,10 +44,10 @@ function Bar({ label, pct, muted, reduce }: { label: string; pct: number; muted?
           data-reveal
           className={`h-3 ${muted ? "bg-paper/35" : "bg-lime"}`}
           style={{ minWidth: 4 }}
-          initial={reduce ? false : { width: 0 }}
+          initial={{ width: 0 }}
           whileInView={{ width: `${pct}%` }}
           viewport={{ once: true }}
-          transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+          transition={reduce ? { duration: 0 } : { duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
         />
       </div>
       <span className="w-28 text-right font-mono text-xs text-paper/80">{label}</span>

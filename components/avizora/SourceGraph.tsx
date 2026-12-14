@@ -1,10 +1,11 @@
 "use client";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotionAfterMount } from "@/lib/reduced-motion";
 import { avizoraSources } from "@/content/avizora";
 
 /** Grafo animado: múltiples fuentes conectadas al motor Avizora. */
 export function SourceGraph() {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionAfterMount();
   const W = 1000, H = 560, cx = 700, cy = 280;
   const n = avizoraSources.length;
   const nodes = avizoraSources.map((s, i) => ({ ...s, x: 215, y: 30 + (i * (H - 60)) / (n - 1) }));

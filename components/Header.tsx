@@ -73,6 +73,7 @@ export function Header() {
           <button
             type="button"
             role="switch"
+            data-xray-switch
             aria-checked={on}
             aria-label="Marketing X-Ray"
             onClick={toggle}

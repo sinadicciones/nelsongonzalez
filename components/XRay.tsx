@@ -60,7 +60,7 @@ export function XRay({ id, entry, children, className = "", align = "left" }: { 
                 {size[0]} × {size[1]} · {e.funnel.toUpperCase()}
               </span>
             )}
-            <div className={`pointer-events-auto absolute top-2 ${align === "right" ? "right-2" : "left-2"} max-w-[min(92vw,380px)]`}>
+            <div data-xray-card className={`pointer-events-auto absolute top-2 ${align === "right" ? "right-2" : "left-2"} max-w-[min(92vw,380px)]`}>
               <motion.button
                 type="button"
                 initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}

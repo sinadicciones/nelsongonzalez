@@ -13,10 +13,10 @@ export function IndustryMap() {
         <motion.li
           key={ind}
           data-reveal
-          initial={reduce ? false : { opacity: 0, scale: 0.94 }}
+          initial={{ opacity: 0, scale: 0.94 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: i * 0.035, duration: 0.5 }}
+          transition={reduce ? { duration: 0 } : { delay: i * 0.035, duration: 0.5 }}
           onMouseEnter={() => setHover(ind)}
           onMouseLeave={() => setHover(null)}
           className={`relative flex aspect-[4/3] flex-col justify-between p-4 transition-colors ${hover === ind ? "bg-lime text-ink" : "bg-ink"}`}

@@ -58,9 +58,11 @@ export function HeroAB() {
               <motion.span
                 data-reveal
                 className={`block ${i === lines.length - 1 ? "text-lime" : i === 1 && lines.length > 2 ? "text-paper/55" : ""}`}
-                initial={reduce ? false : { y: "110%" }}
+                // Mismo estado inicial en servidor y cliente (evita el error de hidratación);
+                // con movimiento reducido el texto aparece al instante.
+                initial={{ y: "110%" }}
                 animate={{ y: "0%" }}
-                transition={{ duration: 1, delay: 0.15 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
+                transition={reduce ? { duration: 0 } : { duration: 1, delay: 0.15 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
               >
                 {l}
               </motion.span>

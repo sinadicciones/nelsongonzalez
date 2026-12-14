@@ -36,7 +36,7 @@ export function SignalInterpreter() {
         </div>
         <p className="eyebrow mt-8">Paso 3 · Lo que podría significar para ti</p>
         <AnimatePresence mode="wait">
-          <motion.div data-reveal key={sel.id} initial={reduce ? false : { opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={reduce ? undefined : { opacity: 0, x: -16 }} transition={{ duration: 0.35 }} aria-live="polite">
+          <motion.div data-reveal key={sel.id} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={reduce ? undefined : { opacity: 0, x: -16 }} transition={{ duration: reduce ? 0 : 0.35 }} aria-live="polite">
             <p className="mt-4 font-display text-2xl leading-snug">{sel.read}</p>
             <p className="mt-6 border-l-2 border-lime pl-4 text-paper/75">{sel.angle}</p>
           </motion.div>

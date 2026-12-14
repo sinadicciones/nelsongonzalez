@@ -16,10 +16,10 @@ export function Evolution() {
           <motion.li
             key={s.name}
             data-reveal
-            initial={reduce ? false : { opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: i * 0.25, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            transition={reduce ? { duration: 0 } : { delay: i * 0.25, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className={`p-8 md:p-10 ${i === 2 ? "bg-lime text-ink" : "bg-ink"}`}
           >
             <span className={`font-mono text-xs ${i === 2 ? "text-ink/60" : "text-lime"}`}>0{i + 1} · {s.tag}</span>
