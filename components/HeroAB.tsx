@@ -5,14 +5,14 @@ import { track } from "@/lib/track";
 import { ACTIVE_EXPERIMENT, EXPERIMENTS } from "@/content/measurement";
 
 /**
- * EXP-002 — Propuesta de valor comercial (EXP-001, de la etapa laboral, quedó archivado).
+ * EXP-003 — Titular del home comercial (EXP-002 y EXP-001 quedaron archivados con sus datos).
  * El HTML del servidor siempre entrega la variante A (identidad indexable estable, sin cloaking).
  * En el navegador se asigna una variante aleatoria persistente y se declara al visitante.
  * El resto del hero (texto, CTA, foto) es idéntico en ambas variantes.
  */
 const VARIANTS = {
-  A: ["No solo te asesoro.", "También lo hago."],
-  B: ["Estrategia, datos e", "inteligencia artificial", "para hacer crecer tu empresa."],
+  A: ["Tu empresa tiene desafíos.", "Yo tengo la estrategia,", "los datos y la tecnología."],
+  B: ["Consultoría de marketing", "con plataformas propias", "de datos e IA."],
 } as const;
 type V = keyof typeof VARIANTS;
 const EXP = EXPERIMENTS.find((e) => e.id === ACTIVE_EXPERIMENT)!;
@@ -49,7 +49,7 @@ export function HeroAB() {
         <motion.p
           key={v}
           aria-live="polite"
-          className="font-display text-[clamp(2.5rem,5.6vw,6rem)] font-medium leading-[0.92] tracking-[-0.045em]"
+          className="font-display text-[clamp(2.05rem,4.1vw,4.4rem)] font-medium leading-[0.98] tracking-[-0.045em]"
           initial={false}
           exit={reduce ? undefined : { opacity: 0 }}
         >

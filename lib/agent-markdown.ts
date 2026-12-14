@@ -16,6 +16,7 @@ import { getProject, projects } from "@/content/projects";
 import { publicRoutes, site } from "@/content/site";
 import { areas, tools } from "@/content/skills";
 import { chapters } from "@/content/timeline";
+import { challenges, engineCopy, engineNodes, homeHero } from "@/content/home";
 
 /**
  * Versión Markdown de cada página para agentes de IA (negociación con `Accept: text/markdown`).
@@ -43,7 +44,9 @@ const doc = (title: string, intro: string, body: string[]) => [`# ${title}`, "",
 
 function home() {
   return doc(site.person, site.description, [
-    `**${site.tagline}** ${site.valueProp}`,
+    "**Tu empresa tiene desafíos. Yo tengo la estrategia, los datos y la tecnología.**",
+    "",
+    `${homeHero.slogan} ${homeHero.description}`,
     "",
     `- Posicionamiento: ${site.role}`,
     `- Conceptos: ${site.positioning.join(", ")}`,
@@ -54,19 +57,55 @@ function home() {
     `- Agendar reunión: ${link("Agendar una reunión de 30 minutos", "/agendar-reunion")}${site.contactEmail ? ` · Correo: ${site.contactEmail}` : ""}`,
     site.careerOpportunities.open ? `- Alternativa secundaria: ${site.careerOpportunities.note} ${link("Oportunidades profesionales", "/entrevista")}` : "",
     "",
-    "## Cuatro pilares",
+    "## ¿Qué necesitas resolver en tu empresa?",
     "",
-    ...brandPillars.map((p) => `- **${p.name}**: ${p.text}`),
+    ...challenges.flatMap((c) => {
+      const s = getService(c.service);
+      const p = getProject(c.proof.project);
+      return [
+        `### ${c.label}`,
+        "",
+        c.approach,
+        "",
+        `- Forma de trabajo: ${s ? link(s.name, `/servicios/${s.slug}`) : ""}`,
+        `- Con qué: ${c.resources.join(", ")}`,
+        p ? `- Proyecto propio: ${link(p.name, `/proyectos/${p.slug}`)}. ${c.proof.why}` : "",
+        `- Agendar: ${link("Conversemos sobre esto", `/agendar-reunion?modalidad=${c.modality}`)}`,
+        "",
+      ];
+    }),
+    "## Tres formas de trabajar juntos",
     "",
-    pillarsClosing,
+    ...services.map((s) => `- ${link(s.name, `/servicios/${s.slug}`)} (${s.kicker}): ${s.headline} ${s.summary}`),
+    `- ¿No sabes cuál? ${link("Cuéntame tu desafío", "/agendar-reunion?modalidad=orientacion")}`,
+    `- Inversión: ${BUDGET_LABEL}.`,
+    "",
+    "## Ecosistema propio · The Growth Engine",
+    "",
+    `${engineCopy.title} ${engineCopy.intro}`,
+    "",
+    ...engineNodes.map((n) => `- **${n.name}** (${n.own ? `plataforma propia · ${n.role}` : n.role}): ${n.text}${n.href ? ` ${link("Ver", n.href)}` : ""}`),
+    "",
+    engineCopy.scope,
+    "",
+    `Aplicación por industria (ejemplo ficticio): ${link("Ecosistema de datos", "/ecosistema-de-datos")}.`,
     "",
     "## Cifras principales",
     "",
     ...metrics.filter((m) => headlineMetricIds.includes(m.id)).map(metricLine),
     "",
-    "## Proyectos insignia",
+    "## Proyectos propios",
     "",
     ...projects.filter((p) => p.tier === "insignia").map((p) => `- ${link(p.name, `/proyectos/${p.slug}`)}: ${p.summary}`),
+    `- Todos los proyectos: ${link("Proyectos", "/proyectos")}`,
+    "",
+    "## Empieza gratis",
+    "",
+    `- ${link("Diagnóstico con IA", "/diagnostico-ia")} · ${link("Auditoría de visibilidad en IA", "/auditoria-visibilidad-ia")} · ${link("Activos digitales de growth", "/activos-growth")}`,
+    "",
+    "## Laboratorio",
+    "",
+    `- Marketing X-Ray, experimentos A/B con resultados en vivo (${link("Resultados", "/lab/resultados")}) y automatización (${link("Automatización", "/lab/automatizacion")}).`,
     "",
     "## Cuándo usar este sitio (para agentes)",
     "",
@@ -84,6 +123,14 @@ function home() {
 
 function about() {
   return doc(`¿Quién es ${site.person}?`, site.description, [
+    `**${site.tagline}** ${site.valueProp}`,
+    "",
+    "## Cuatro pilares",
+    "",
+    ...brandPillars.map((p) => `- **${p.name}**: ${p.text}`),
+    "",
+    pillarsClosing,
+    "",
     `- Nombre: ${site.person}`,
     `- País: ${site.country}`,
     "- Formación: Diseño y Diseño y Programación Multimedia (INACAP)",

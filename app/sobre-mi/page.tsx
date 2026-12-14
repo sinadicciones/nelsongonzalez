@@ -11,6 +11,9 @@ import { pageMeta } from "@/lib/meta";
 import { XRay } from "@/components/XRay";
 import { personId } from "@/lib/schema";
 import { Certifications } from "@/components/Certifications";
+import { Manifesto } from "@/components/Manifesto";
+import { Pillars } from "@/components/Pillars";
+import { StageScene } from "@/components/StageScene";
 
 export const metadata = pageMeta({
   title: "¿Quién es Nelson González Rodríguez?",
@@ -93,6 +96,29 @@ export default function SobreMi() {
           </div>
         </div>
       </section>
+
+      <section id="manifiesto" className="scroll-mt-24 border-t hairline py-24 md:py-40" aria-labelledby="manifiesto-h">
+        <XRay id="MANIFIESTO-001" className="container-x grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-3">
+            <h2 id="manifiesto-h" className="eyebrow">Manifiesto</h2>
+            <p className="mt-6 font-mono text-xs leading-relaxed text-mute">Esta página no es un folleto.<br />Es una demostración de cómo trabajo.</p>
+          </div>
+          <div className="md:col-span-9">
+            <Manifesto />
+          </div>
+        </XRay>
+      </section>
+
+      <section id="pilares" className="scroll-mt-24 border-t hairline py-24 md:py-32">
+        <div className="container-x">
+          <SectionHead kicker="Cuatro pilares" title="Estrategia. Creatividad. Tecnología. Datos." intro="No son servicios separados: son capacidades que se alimentan entre sí. Pasa el cursor (o el foco) por cada una para ver cómo se conecta con las demás." />
+          <XRay id="PILLARS-001" className="mt-16">
+            <Pillars />
+          </XRay>
+        </div>
+      </section>
+
+      <StageScene />
 
       <section id="metricas" className="scroll-mt-24 border-t hairline py-24 md:py-32">
         <div className="container-x">

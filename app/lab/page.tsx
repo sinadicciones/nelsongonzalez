@@ -4,6 +4,7 @@ import { SectionHead } from "@/components/SectionHead";
 import { JsonLd } from "@/components/JsonLd";
 import { XRay } from "@/components/XRay";
 import { Reveal } from "@/components/Reveal";
+import { AIImpact } from "@/components/AIImpact";
 import { EcosystemMap, StatusBadge } from "@/components/lab/EcosystemMap";
 import { labModules } from "@/content/lab";
 import { site } from "@/content/site";
@@ -57,6 +58,20 @@ export default function Lab() {
               </Reveal>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section id="impacto-ia" className="scroll-mt-24 border-t hairline py-24 md:py-32">
+        <div className="container-x">
+          <SectionHead n="03" kicker="El impacto empresarial de la IA" title="De USD 10.000 a USD 500." intro="Antes, muchas de mis ideas dependían de los recursos disponibles. Hoy puedo convertirlas en productos, probarlas y evolucionarlas con mucha mayor autonomía." />
+          <XRay id="AI-001" className="mt-16">
+            <Reveal>
+              <AIImpact />
+            </Reveal>
+          </XRay>
+          <p className="mt-6 max-w-3xl font-mono text-[11px] leading-relaxed text-mute">
+            Comparación ilustrativa entre proyectos diferentes, con cifras aproximadas reportadas por Nelson. No es un experimento controlado. La IA reduce costos de desarrollo, pero el contenido y las decisiones siguen pasando por validación humana.
+          </p>
         </div>
       </section>
 

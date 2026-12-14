@@ -10,7 +10,7 @@ export const ALLOWED_EVENTS = [
   "assistant_question", "assistant_answer", "assistant_error",
   // Etapa comercial (desde la reorientación de diciembre de 2026).
   "meeting_started", "meeting_calendar_load", "meeting_booked", "lead_started", "lead_step", "lead_submitted", "lead_resumed",
-  "business_diagnosis_started", "business_diagnosis_completed", "pillar_focus", "ecosystem_industry",
+  "business_diagnosis_started", "business_diagnosis_completed", "pillar_focus", "ecosystem_industry", "challenge_select",
   "tool_click", "growth_asset_open", "growth_filter", "geo_audit_started", "geo_audit_scanned", "geo_audit_completed",
   "whatsapp_click",
 ] as const;
@@ -21,7 +21,7 @@ export const ALLOWED_PROPS = ["experiment", "variant", "industry", "flow", "tab"
 export type ExperimentStatus = "activo" | "archivado";
 
 /** Experimento activo: el que asigna el hero y etiqueta los eventos con su variante. */
-export const ACTIVE_EXPERIMENT = "EXP-002";
+export const ACTIVE_EXPERIMENT = "EXP-003";
 
 /**
  * Cada experimento solo cuenta exposiciones y conversiones dentro de su ventana
@@ -29,10 +29,33 @@ export const ACTIVE_EXPERIMENT = "EXP-002";
  */
 export const EXPERIMENTS = [
   {
+    id: "EXP-003",
+    name: "Titular del home comercial",
+    stage: "Home comercial (10 bloques)",
+    status: "activo" as ExperimentStatus,
+    storageKey: "ne:exp-003",
+    hypothesis: "Un titular que parte del desafío del cliente podría generar más clics en agendar reunión que uno que parte del ecosistema propio de plataformas.",
+    variants: {
+      A: "«Tu empresa tiene desafíos. Yo tengo la estrategia, los datos y la tecnología.»",
+      B: "«Consultoría de marketing con plataformas propias de datos e IA.»",
+    },
+    primary: { event: "meeting_started", label: "Clic en agendar reunión" },
+    secondary: [
+      { event: "challenge_select", label: "Desafíos explorados" },
+      { event: "business_diagnosis_started", label: "Diagnósticos iniciados" },
+      { event: "lead_submitted", label: "Solicitudes comerciales" },
+      { event: "meeting_booked", label: "Reuniones confirmadas" },
+    ],
+    minPerVariant: 200,
+    alpha: 0.05,
+    startedAt: "2026-12-14T00:28:00Z",
+    endedAt: null as string | null,
+  },
+  {
     id: "EXP-002",
     name: "Propuesta de valor comercial",
-    stage: "Etapa comercial",
-    status: "activo" as ExperimentStatus,
+    stage: "Etapa comercial (home anterior)",
+    status: "archivado" as ExperimentStatus,
     storageKey: "ne:exp-002",
     hypothesis: "Una propuesta centrada en la capacidad de ejecución podría generar una respuesta diferente a una centrada en resultados empresariales.",
     variants: {
@@ -49,7 +72,8 @@ export const EXPERIMENTS = [
     minPerVariant: 200,
     alpha: 0.05,
     startedAt: "2026-12-13T02:41:00Z",
-    endedAt: null as string | null,
+    /** Archivado al reestructurar el home en 10 bloques: sus datos se conservan como registro. */
+    endedAt: "2026-12-14T00:28:00Z" as string | null,
   },
   {
     id: "EXP-001",

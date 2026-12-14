@@ -23,7 +23,7 @@ export const site = {
   positioning: ["Fractional CMO", "Director de Marketing Externo", "Growth Marketing Consultant", "Digital Business Builder", "Sales Intelligence", "AI-Driven Business Strategy"],
   title: "Nelson González | Consultor de Marketing Digital e IA en Chile",
   description:
-    "Consultor en marketing digital, IA y crecimiento empresarial con 15 años de experiencia: estrategia, dirección de marketing externa, datos y soluciones digitales.",
+    "Consultor de marketing digital e IA en Chile con 15 años de experiencia: dirección de marketing externa, inteligencia comercial B2B, implementación de IA y un ecosistema propio de datos.",
   tagline: "No solo te asesoro. También lo hago.",
   /** Propuesta de valor ampliada. */
   valueProp: "No solamente diseño estrategias. Tengo las herramientas, los datos, la experiencia y la tecnología para hacerlas realidad.",
@@ -94,6 +94,7 @@ export const site = {
     "Sales intelligence",
     "Ecommerce",
     "Inteligencia artificial aplicada a negocios",
+    "Implementación de inteligencia artificial en empresas",
     "Desarrollo de productos digitales",
     "Creatividad",
   ],
