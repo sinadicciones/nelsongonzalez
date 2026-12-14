@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { nav, primaryCta, site, type NavItem } from "@/content/site";
 import { Monogram } from "./Monogram";
 import { useXRay } from "./XRayProvider";
+import { WaIcon } from "./WhatsAppFloat";
 
 export function Header() {
   const path = usePathname();
@@ -13,6 +14,8 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [deep, setDeep] = useState(false);
+  // Cuántos botones de «agendar» de la página están a la vista: si hay alguno, la barra fija sobra.
+  const [ctaInView, setCtaInView] = useState(0);
 
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
@@ -24,6 +27,25 @@ export function Header() {
     window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, []);
+  useEffect(() => {
+    setCtaInView(0);
+    if (typeof IntersectionObserver === "undefined") return;
+    const seen = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+      setCtaInView(seen.size);
+    });
+    // Espera a que la página pinte sus bloques antes de buscar los botones.
+    const t = setTimeout(() => document.querySelectorAll('main [data-event="meeting_started"]').forEach((el) => io.observe(el)), 300);
+    return () => { clearTimeout(t); io.disconnect(); };
+  }, [path]);
+  const sticky = deep && !open && !on && ctaInView === 0 && path !== primaryCta.href && !path?.startsWith("/admin");
+  // El botón flotante de WhatsApp se esconde en móvil mientras la barra está a la vista (la barra lo incluye).
+  useEffect(() => {
+    if (sticky) document.documentElement.dataset.sticky = "on";
+    else delete document.documentElement.dataset.sticky;
+  }, [sticky]);
+  const wa = site.whatsapp;
 
   return (
     <>
@@ -139,20 +161,33 @@ export function Header() {
       </AnimatePresence>
 
     </header>
-    {/* CTA permanente en móvil: aparece tras el hero, sin tapar el menú ni el panel X-Ray. */}
+    {/* CTA permanente en móvil: aparece tras el hero y solo cuando no hay otro botón de agendar a la vista. */}
     <AnimatePresence>
-      {deep && !open && !on && path !== primaryCta.href && (
+      {sticky && (
         <motion.div
           initial={{ y: "120%" }}
           animate={{ y: 0 }}
           exit={{ y: "120%" }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-x-3 bottom-3 z-40 sm:hidden"
+          className="fixed inset-x-3 bottom-3 z-40 flex gap-2 sm:hidden"
           style={{ marginBottom: "env(safe-area-inset-bottom)" }}
         >
-          <Link href={primaryCta.href} className="flex items-center justify-between bg-lime px-5 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ink shadow-2xl" data-event="meeting_started" data-event-id="sticky">
+          <Link href={primaryCta.href} className="flex flex-1 items-center justify-between bg-lime px-5 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ink shadow-2xl" data-event="meeting_started" data-event-id="sticky">
             {primaryCta.long} <span aria-hidden>→</span>
           </Link>
+          {wa && (
+            <a
+              href={`https://wa.me/${wa.number}?text=${encodeURIComponent(wa.message)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Escribir a Nelson por WhatsApp (${wa.display})`}
+              data-event="whatsapp_click"
+              data-event-id="sticky"
+              className="flex w-12 shrink-0 items-center justify-center bg-[#25D366] text-white shadow-2xl"
+            >
+              <WaIcon className="h-5 w-5" />
+            </a>
+          )}
         </motion.div>
       )}
     </AnimatePresence>

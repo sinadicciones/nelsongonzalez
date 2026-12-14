@@ -109,7 +109,7 @@ export default function Home() {
       </section>
 
       {/* ── 2 · ¿QUÉ NECESITAS RESOLVER? ─────────────── */}
-      <section id="desafios" className="scroll-mt-24 border-t hairline py-24 md:py-32" aria-labelledby="desafios-h">
+      <section id="desafios" className="scroll-mt-24 border-t hairline py-16 md:py-32" aria-labelledby="desafios-h">
         <div className="container-x">
           <SectionHead n="01" kicker="Tu desafío primero" title="¿Qué necesitas resolver en tu empresa?" intro="Elige lo que más se parece a tu situación: te muestro cómo lo abordaría, con qué forma de trabajo y en qué proyecto propio ya lo hice." id="desafios-h" />
           <XRay id="CHALLENGE-001" className="mt-14">
@@ -119,7 +119,7 @@ export default function Home() {
       </section>
 
       {/* ── 3 · TRES FORMAS DE TRABAJAR ─────────────── */}
-      <section id="como-contratar" className="scroll-mt-24 border-t hairline py-24 md:py-32" aria-labelledby="modalidades-h">
+      <section id="como-contratar" className="scroll-mt-24 border-t hairline py-16 md:py-32" aria-labelledby="modalidades-h">
         <div className="container-x">
           <SectionHead n="02" kicker="Cómo contratarme" title="Tres formas de trabajar juntos." intro="Consultoría de marketing digital con el alcance que tu empresa necesita. El presupuesto se conversa en la reunión, según el alcance." id="modalidades-h" />
           <XRay id="MODES-001" className="mt-14">
@@ -148,7 +148,7 @@ export default function Home() {
       </section>
 
       {/* ── 4 · ECOSISTEMA · THE GROWTH ENGINE ──────── */}
-      <section id="ecosistema" className="scroll-mt-24 border-t hairline py-24 md:py-32" aria-labelledby="ecosistema-h">
+      <section id="ecosistema" className="scroll-mt-24 border-t hairline py-16 md:py-32" aria-labelledby="ecosistema-h">
         <div className="container-x">
           <SectionHead n="03" kicker="Ecosistema propio · The Growth Engine" title={engineCopy.title} intro={engineCopy.intro} id="ecosistema-h" />
           <XRay id="ENGINE-001" className="mt-14">
@@ -165,7 +165,7 @@ export default function Home() {
       </section>
 
       {/* ── 5 · RESULTADOS ─────────────────────────────── */}
-      <section className="border-t hairline py-24 md:py-32" aria-labelledby="resultados">
+      <section className="border-t hairline py-16 md:py-32" aria-labelledby="resultados">
         <div className="container-x">
           <SectionHead n="04" kicker="Resultados documentados" title="Números con nombre, fecha y fuente." intro="Resultados de mis propios proyectos. Abre cada ficha para ver el período, la fuente y si la cifra está documentada o es reportada." id="resultados" />
           <XRay id="METRICS-001" className="mt-16">
@@ -178,7 +178,7 @@ export default function Home() {
       </section>
 
       {/* ── 6 · PROYECTOS PROPIOS ─────────────────────── */}
-      <section id="proyectos" className="scroll-mt-24 border-t hairline py-24 md:py-32" aria-labelledby="proyectos-h">
+      <section id="proyectos" className="scroll-mt-24 border-t hairline py-16 md:py-32" aria-labelledby="proyectos-h">
         <div className="container-x">
           <SectionHead n="05" kicker="Proyectos propios con resultados" title="No solo campañas. Negocios." intro="Detectar una necesidad, construir el producto, desarrollar el mercado y generar ingresos. Son mis propios negocios: la evidencia de lo que puedo construir para el tuyo." id="proyectos-h" />
           <XRay id="PROJECTS-001" className="mt-16">
@@ -206,7 +206,7 @@ export default function Home() {
       </section>
 
       {/* ── 7 · EMPIEZA GRATIS ───────────────────────── */}
-      <section id="herramientas" className="scroll-mt-24 border-t hairline py-24 md:py-32" aria-labelledby="herramientas-h">
+      <section id="herramientas" className="scroll-mt-24 border-t hairline py-16 md:py-32" aria-labelledby="herramientas-h">
         <div className="container-x">
           <SectionHead n="06" kicker="Empieza gratis" title="¿Aún no quieres agendar? Empieza por un diagnóstico." intro="Herramientas gratuitas y sin registro para entender dónde está tu empresa antes de conversar." id="herramientas-h" />
           <XRay id="FREE-001" className="mt-14">
@@ -235,10 +235,10 @@ export default function Home() {
       </section>
 
       {/* ── 8 · TRAYECTORIA, LIDERAZGO Y TECNOLOGÍAS ──── */}
-      <section className="border-t hairline py-24 md:py-32" aria-labelledby="trayectoria">
+      <section className="border-t hairline py-16 md:py-32" aria-labelledby="trayectoria">
         <XRay id="CAREER-HOME" className="container-x">
           <SectionHead n="07" kicker="Trayectoria y liderazgo" title="15 años. Ocho capítulos. Una constante: crear." intro="De los primeros sitios web a la IA aplicada y la inteligencia comercial, liderando personas y no solamente proyectos." id="trayectoria" />
-          <div className="mt-14 grid gap-px bg-paper/10 lg:grid-cols-12">
+          <div className="mt-10 md:mt-14 grid gap-px bg-paper/10 lg:grid-cols-12">
             <ol className="grid gap-px bg-paper/10 sm:grid-cols-2 lg:col-span-8">
               {chapters.map((c) => (
                 <li key={c.n} className="bg-ink">
@@ -275,10 +275,10 @@ export default function Home() {
       </section>
 
       {/* ── 9 · LABORATORIO ───────────────────────── */}
-      <section id="laboratorio" className="scroll-mt-24 border-t hairline py-24 md:py-32" aria-labelledby="lab-h">
+      <section id="laboratorio" className="scroll-mt-24 border-t hairline py-16 md:py-32" aria-labelledby="lab-h">
         <div className="container-x">
           <SectionHead n="08" kicker="Laboratorio de marketing" title="Este sitio es la demostración." intro="Lo que aplicaría en tu empresa, funcionando aquí: el Marketing X-Ray muestra la estrategia detrás de cada bloque, los experimentos A/B se publican con su estadística y la automatización se puede probar." id="lab-h" />
-          <ul className="mt-14 grid gap-px bg-paper/10 md:grid-cols-3">
+          <ul className="mt-10 md:mt-14 grid gap-px bg-paper/10 md:grid-cols-3">
             {[
               { t: "Marketing X-Ray", d: "Actívalo en el menú superior para ver el objetivo, la hipótesis y los eventos de cada bloque.", href: "/lab", cta: "Ver el laboratorio" },
               { t: "Experimentos A/B", d: "Hipótesis escrita antes, una métrica principal y resultados en vivo, sin declarar ganadores antes de tiempo.", href: "/lab/resultados", cta: "Ver resultados" },
@@ -330,7 +330,7 @@ export default function Home() {
       </section>
 
       {/* ── 10 · ¿HACEMOS MATCH? ─────────────────────── */}
-      <section className="relative overflow-hidden border-t hairline py-32 md:py-44" aria-labelledby="match">
+      <section className="relative overflow-hidden border-t hairline py-20 md:py-44" aria-labelledby="match">
         <XRay id="CTA-001" className="container-x">
           <p className="eyebrow"><span className="text-lime">09</span> · ¿Hacemos match?</p>
           <h2 id="match" className="mt-8 max-w-6xl font-display text-[clamp(2.8rem,8vw,8.5rem)] font-medium leading-[0.9]">
