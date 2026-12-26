@@ -92,6 +92,7 @@ function build() {
       p.publishedFacts.length ? `Datos publicados por el propio proyecto (no son resultados de Nelson): ${p.publishedFacts.map((f) => `${f.value} ${f.label} (fuente: ${f.source}, revisado ${f.checkedAt})`).join("; ")}.` : null,
       p.socials?.length ? `Redes oficiales (seguidores reportados): ${p.socials.map((s) => `${s.network} ${s.handle}: ${s.followers.toLocaleString("es-CL")} (${s.reportedAt})`).join("; ")}.` : null,
       p.learnings && `Aprendizajes: ${p.learnings}`,
+      p.sale && `Se vende como producto: ${p.sale.title} ${p.sale.intro} Precio: ${p.sale.price} (${p.sale.priceNote}). Para quién: ${p.sale.audiences.map((a) => a.t).join("; ")}. Beneficios: ${p.sale.benefits.map((b) => `${b.t}: ${b.d}`).join(" ")} Incluye: ${p.sale.includes.join("; ")}. Preguntas frecuentes: ${p.sale.faq.map((f) => `${f.q} ${f.a}`).join(" ")} Demo sin registro: ${p.sale.demoUrl}. Para comprarla: agendar en /agendar-reunion?modalidad=proyecto o escribir por WhatsApp. ${p.sale.disclaimer}`,
     );
   }
 

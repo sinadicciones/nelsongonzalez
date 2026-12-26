@@ -206,6 +206,7 @@ export const projectOffers: Record<string, { title: string; text: string; servic
   analizatext: { title: "Una herramienta con IA lanzada en semanas.", text: "Validar una idea con un producto real y un costo de desarrollo acotado.", service: "proyectos-digitales" },
   borrame: { title: "Un trámite complejo convertido en un flujo simple.", text: "Un servicio digital con pasos guiados, pago y comunicación clara de lo que incluye y lo que no.", service: "proyectos-digitales" },
   tucumpleanosfeliz: { title: "Un directorio que conecta demanda con proveedores.", text: "Captar a las personas con contenido útil y vender visibilidad a las empresas que las atienden.", service: "asesoria-estrategica" },
+  reaprende: { title: "Una web app educativa con tu marca, o una a tu medida.", text: "Lecciones cortas que se juegan, privacidad por diseño y un panel para quien las ofrece. Si tu caso no es la recuperación, el mismo enfoque sirve para formar a clientes, pacientes o equipos.", service: "proyectos-digitales" },
   plansobrio: { title: "Una app de comunidad con un lanzamiento medible.", text: "Registro, perfiles y conexión entre usuarios, lanzada con landing, contenido y un embudo claro.", service: "proyectos-digitales" },
   "inbound-marketing-chile": { title: "Posicionar a tu empresa como referente de un tema.", text: "Una estrategia de contenido para liderar una conversación donde todavía no hay referentes.", service: "asesoria-estrategica" },
 };

@@ -197,6 +197,7 @@ function project(slug: string) {
     ...(p.reportedResults.length ? ["", "## Resultados (estado de cada cifra en /sobre-mi#metricas)", "", ...p.reportedResults.map((r) => `- ${r.value} ${r.label}`)] : []),
     ...(p.publishedFacts.length ? ["", "## Datos publicados por el proyecto (no son logros personales)", "", ...p.publishedFacts.map((f) => `- ${f.value} ${f.label} (fuente: ${f.source}, revisado ${f.checkedAt})`)] : []),
     ...(p.learnings ? ["", `**Aprendizajes.** ${p.learnings}`] : []),
+    ...(p.sale ? ["", `## ${p.sale.title}`, "", p.sale.intro, "", `**Precio:** ${p.sale.price}. ${p.sale.priceNote}`, "", "**Para quién:**", ...p.sale.audiences.map((a) => `- ${a.t}: ${a.d}`), "", "**Por qué una web app propia:**", ...p.sale.benefits.map((b) => `- ${b.t}: ${b.d}`), "", "**Incluye:**", ...p.sale.includes.map((x) => `- ${x}`), "", "**Preguntas frecuentes:**", ...p.sale.faq.map((f) => `- ${f.q} ${f.a}`), "", `Probar una lección: ${p.sale.demoUrl}. Agendar una demo: ${link("agendar reunión", "/agendar-reunion?modalidad=proyecto")}.`, "", p.sale.disclaimer] : []),
     ...(projectOffers[p.slug] ? ["", "## ¿Qué podemos construir para tu empresa?", "", `${projectOffers[p.slug].title} ${projectOffers[p.slug].text} Servicio: ${link(getService(projectOffers[p.slug].service)!.name, `/servicios/${projectOffers[p.slug].service}`)}.`] : []),
   ]);
 }

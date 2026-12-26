@@ -51,7 +51,7 @@ export const breadcrumbSchema = (items: { name: string; path: string }[]) => ({
   itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: `${site.url}${it.path}` })),
 });
 
-const APPS: Record<string, string> = { avizora: "BusinessApplication", analizatext: "LifestyleApplication", borrame: "LifestyleApplication" };
+const APPS: Record<string, string> = { avizora: "BusinessApplication", analizatext: "LifestyleApplication", borrame: "LifestyleApplication", plansobrio: "SocialNetworkingApplication", reaprende: "EducationalApplication" };
 
 /** @id estable de la entidad de cada proyecto (la misma en todas las páginas). */
 export const projectEntityId = (slug: string) => `${site.url}/proyectos/${slug}#org`;
@@ -77,8 +77,15 @@ export const projectEntity = (p: Project) =>
 /** Software publicado por el proyecto (solo productos digitales). */
 export const projectApp = (p: Project) =>
   APPS[p.slug]
-    ? { "@type": "SoftwareApplication", "@id": `${site.url}/proyectos/${p.slug}#app`, name: p.name, url: p.url, applicationCategory: APPS[p.slug], operatingSystem: "Web", creator: { "@id": personId }, provider: { "@id": projectEntityId(p.slug) } }
+    ? { "@type": "SoftwareApplication", "@id": `${site.url}/proyectos/${p.slug}#app`, name: p.name, url: p.url, applicationCategory: APPS[p.slug], operatingSystem: "Web", creator: { "@id": personId }, provider: { "@id": projectEntityId(p.slug) }, ...(p.sale ? { offers: saleOffer(p) } : {}) }
     : null;
+
+/** Precio referencial publicado («Desde USD 1.500»): Offer con minPrice. */
+function saleOffer(p: Project) {
+  const m = p.sale?.price.match(/USD\s*([\d.]+)/);
+  if (!m) return undefined;
+  return { "@type": "Offer", url: `${site.url}/proyectos/${p.slug}`, priceSpecification: { "@type": "PriceSpecification", minPrice: Number(m[1].replace(/\./g, "")), priceCurrency: "USD" } };
+}
 
 /** Grafo global: Nelson, el sitio y las entidades de sus proyectos (en el layout de todas las páginas). */
 export const siteGraphNodes = () => [personSchema(), websiteSchema(), ...projects.map(projectEntity)];

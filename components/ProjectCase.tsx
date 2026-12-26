@@ -12,6 +12,7 @@ import { XRay } from "./XRay";
 import { projectXray } from "@/content/xray";
 import { metrics } from "@/content/metrics";
 import { ProjectOffer } from "./ProjectOffer";
+import { ProductSale } from "./ProductSale";
 
 
 export function ProjectCase({ p }: { p: Project }) {
@@ -46,11 +47,13 @@ export function ProjectCase({ p }: { p: Project }) {
           <Reveal delay={0.3} className="container-x relative mt-16">
             <div className="relative aspect-[16/9] overflow-hidden border hairline">
               <Image src={p.screenshot} alt={`Captura real de ${p.domain}`} fill priority sizes="100vw" className="object-cover object-top" />
-              <p className="absolute bottom-4 left-4 bg-ink/80 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-paper/80">Captura real · {p.domain} · 12-12-2026</p>
+              <p className="absolute bottom-4 left-4 bg-ink/80 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-paper/80">Captura real · {p.domain} · {p.screenshotDate ?? "12-12-2026"}</p>
             </div>
           </Reveal>
         )}
       </header>
+
+      <ProductSale p={p} />
 
       <section className="py-24 md:py-32">
         <div className="container-x"><XRay entry={projectXray(p, "case")} className="grid gap-px bg-paper/10 md:grid-cols-2">

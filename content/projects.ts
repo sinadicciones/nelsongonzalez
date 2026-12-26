@@ -26,6 +26,26 @@ export type ProjectReel = {
   aiGenerated?: boolean;
 };
 
+/** Producto a la venta (marca blanca, licencia, etc.). Solo se muestra en proyectos que Nelson ofrece como producto. */
+export type ProductSale = {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  /** Precio referencial publicado por decisión de Nelson. */
+  price: string;
+  priceNote: string;
+  audiences: { t: string; d: string }[];
+  benefits: { t: string; d: string }[];
+  forUsers: { t: string; d: string }[];
+  includes: string[];
+  faq: { q: string; a: string }[];
+  demoUrl: string;
+  demoShot: string | null;
+  /** Mensaje prellenado para WhatsApp. */
+  whatsappText: string;
+  disclaimer: string;
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -55,6 +75,10 @@ export type Project = {
   publishedFacts: PublishedFact[];
   learnings: string | null;
   screenshot: string | null;
+  /** Fecha de la captura (DD-MM-AAAA). Por defecto, la de la revisión general. */
+  screenshotDate?: string;
+  /** Oferta comercial del proyecto como producto. */
+  sale?: ProductSale;
   /** Nota visible sobre la URL (p. ej. sitio no activo). */
   urlNote?: string;
   videos?: ProjectVideo[];
@@ -64,6 +88,7 @@ export type Project = {
 };
 
 const CHECKED = "2026-12-12";
+const CHECKED_DEC26 = "2026-12-26";
 
 export const projects: Project[] = [
   {
@@ -379,36 +404,119 @@ export const projects: Project[] = [
     slug: "plansobrio",
     name: "PlanSobrio",
     domain: "plansobrio.com",
-    url: "https://plansobrio.com/promocion",
+    url: "https://www.plansobrio.com",
     tier: "complementario",
     status: "activo",
     role: "Fundador",
     relation: "Proyecto propio",
     createdAt: null,
-    category: "App · Comunidad sin alcohol ni drogas",
+    category: "App · Conocer personas sobrias en Chile",
     headline: "Conocer personas por el plan, no por la copa.",
-    summary: "App para conocer personas que viven sin alcohol ni drogas: citas, amistad, apoyo entre pares y grupos con planes reales. Nace desde el ecosistema de SinAdicciones.org.",
+    summary: "App gratuita para conocer personas sobrias en Chile y hacer planes sin alcohol ni drogas: amistad, pareja o grupo. Propones algo concreto, como un café o una caminata, y la otra persona responde. Nace desde el ecosistema de SinAdicciones.org.",
     problem: "Para quien vive sin alcohol, la mayoría de los espacios para conocer gente giran en torno al trago: bares, fiestas y apps donde hay que explicar por qué no se toma.",
-    opportunity: "Una comunidad hispanohablante que busca vínculos sanos (personas en recuperación, sobriedad consciente o simple preferencia) sin una app pensada para ella.",
-    valueProp: "Match por afinidad de planes, no solo por foto: café, caminatas, ferias, cine o conversar online, en un entorno sin alcohol ni drogas.",
-    solution: "App gratuita en beta abierta con cuatro modos de conexión (citas, amistad, apoyo y grupos), comunidad moderada, información sensible privada por defecto, reporte y bloqueo en un clic, y enlaces visibles a líneas de ayuda.",
-    contribution: ["Concepto y posicionamiento del producto", "Estrategia de captación y contenidos", "Conexión con el ecosistema SinAdicciones.org"],
+    opportunity: "Personas en recuperación, en sobriedad consciente o que simplemente no beben, sin una app chilena pensada para conocer gente desde un plan y no desde un bar.",
+    valueProp: "Conectar por un plan concreto (un café, un cerro, el cine) y no solo por una foto, en un espacio donde nadie pregunta por qué no tomas.",
+    solution: "App web gratuita, abierta en todo Chile: perfil por actividades y ciudad; propuestas de plan que la otra persona acepta, ajusta o rechaza; chat que se abre solo cuando ambas personas aceptan; planes en grupo con cupos; panoramas con cartelera de cine y eventos (por ahora en Santiago). Seguridad desde el diseño: fotos revisadas por el equipo, se muestra la ciudad y no la ubicación, bloqueo que cierra chat y planes, denuncias revisadas por una persona y recordatorio de juntarse en un lugar público.",
+    contribution: ["Concepto y posicionamiento del producto", "Diseño de la experiencia y de las normas de seguridad", "Estrategia de captación: contenidos, páginas por ciudad y panoramas", "Conexión con el ecosistema SinAdicciones.org"],
     stack: null,
     commercial: null,
-    funnel: ["Contenido y blog", "Landing de promoción", "Registro gratuito", "Perfil y modo de conexión", "Plan compartido"],
+    funnel: ["Blog, páginas por ciudad y panoramas", "Registro gratuito", "Perfil por actividades y ciudad", "Plan propuesto", "Chat cuando ambas personas aceptan"],
     monetization: null,
-    skills: ["Product Development", "Community Building", "Growth", "Marketing de contenidos"],
+    skills: ["Product Development", "Community Building", "Growth", "SEO local", "Marketing de contenidos"],
     reportedResults: [],
     publishedFacts: [
-      { value: "22", label: "países de Latinoamérica y España con disponibilidad declarada", source: "plansobrio.com/promocion", checkedAt: CHECKED },
-      { value: "4", label: "modos de conexión: citas, amistad, apoyo y grupos", source: "plansobrio.com/promocion", checkedAt: CHECKED },
-      { value: "Gratis", label: "beta abierta · solo mayores de 18 años", source: "plansobrio.com/promocion", checkedAt: CHECKED },
+      { value: "3", label: "formas de conectar: amistad, pareja o grupo", source: "plansobrio.com", checkedAt: CHECKED_DEC26 },
+      { value: "Todo Chile", label: "abierta de Arica a Punta Arenas, desde el navegador", source: "plansobrio.com", checkedAt: CHECKED_DEC26 },
+      { value: "Gratis", label: "crear cuenta, proponer planes, conversar y sumarse a grupos · solo mayores de 18", source: "plansobrio.com", checkedAt: CHECKED_DEC26 },
     ],
     learnings: null,
     screenshot: "/projects/plansobrio.webp",
+    screenshotDate: "26-12-2026",
     seo: {
-      title: "PlanSobrio: conocer gente sin alcohol ni drogas",
-      description: "PlanSobrio, proyecto de Nelson González Rodríguez: app gratuita de citas, amistad, apoyo y grupos sin alcohol ni drogas, en beta abierta en 22 países.",
+      title: "PlanSobrio: conocer personas sobrias en Chile",
+      description: "PlanSobrio, proyecto de Nelson González: app gratuita para conocer personas sobrias en Chile y hacer planes sin alcohol ni drogas.",
+    },
+  },
+  {
+    slug: "reaprende",
+    name: "ReAprende",
+    domain: "reaprende.app",
+    url: "https://www.reaprende.app",
+    tier: "complementario",
+    status: "activo",
+    role: "Fundador",
+    relation: "Proyecto propio",
+    createdAt: null,
+    category: "Web app · Educación en adicciones · Marca blanca",
+    headline: "Aprender sobre la adicción como se aprende un idioma: de a poco y jugando.",
+    summary: "Web app educativa con lecciones de cuatro minutos que se juegan, para comprender la adicción, reconocer patrones y practicar herramientas de recuperación. Se ofrece con la marca de centros terapéuticos, profesionales y creadores de contenido.",
+    problem: "La información sobre adicciones suele llegar en textos largos, con culpa o en momentos de crisis. Entre una sesión y otra, la persona se queda sin un apoyo simple para seguir aprendiendo.",
+    opportunity: "Los formatos de micro aprendizaje con juego funcionan para crear hábito. Nadie los había llevado a la recuperación en español, y centros y creadores necesitan una herramienta propia que complemente lo que ya hacen.",
+    valueProp: "Lecciones cortas e interactivas, sin rachas que perder ni castigos, con contenido que cita sus fuentes y privacidad por diseño. Personalizable con tu marca.",
+    solution: "Web app que funciona desde el navegador, con seis formatos de juego (el semáforo, elige tu camino, mito o realidad, conecta las piezas, ordena el camino y la voz interior) y una primera aventura, «El Mapa Inverso», de 6 territorios, 30 lecciones y 168 actividades. Para centros: versión con nombre, logotipo y colores propios, rutas asignables, administración de cupos y participación del grupo, nunca de una persona.",
+    contribution: ["Concepto, producto y diseño de la experiencia", "Diseño de los formatos de juego y la ruta de aprendizaje", "Modelo de marca blanca para centros y creadores", "Privacidad por diseño y criterios de contenido con fuentes"],
+    stack: ["Next.js", "Web app instalable (PWA)"],
+    commercial: "Producto de marca blanca: cada centro, profesional o creador ofrece su propia versión con su marca, como complemento educativo de su servicio.",
+    funnel: ["Lección de prueba sin registro", "Creación de cuenta", "Ruta de aprendizaje", "Herramientas guardadas"],
+    monetization: "Implementación de versiones con marca propia para centros terapéuticos, profesionales y creadores de contenido.",
+    skills: ["Product Development", "Gamificación", "UX Writing", "Diseño instruccional", "Privacidad por diseño"],
+    reportedResults: [],
+    publishedFacts: [
+      { value: "30", label: "lecciones y 168 actividades en la primera aventura, en 6 territorios", source: "reaprende.app", checkedAt: CHECKED_DEC26 },
+      { value: "6", label: "formatos de juego para aprender haciendo", source: "reaprende.app", checkedAt: CHECKED_DEC26 },
+      { value: "4 min", label: "por lección · la prueba no pide registro", source: "reaprende.app", checkedAt: CHECKED_DEC26 },
+    ],
+    learnings: null,
+    screenshot: "/projects/reaprende.webp",
+    screenshotDate: "26-12-2026",
+    sale: {
+      eyebrow: "Producto · Tu propia app con tu marca",
+      title: "Tu app de recuperación, con tu nombre, tu logo y tus colores.",
+      intro: "ReAprende convierte lo que enseñas en lecciones de cuatro minutos que se juegan. Si tienes un centro de rehabilitación, eres terapeuta o creas contenido sobre recuperación, puedes ofrecer tu propia web app a tus pacientes o seguidores, sin desarrollarla desde cero.",
+      price: "Desde USD 1.500",
+      priceNote: "Valor referencial de una versión con tu marca. El precio final depende de la personalización que necesites; lo vemos juntos en una reunión.",
+      audiences: [
+        { t: "Centros de rehabilitación y comunidades terapéuticas", d: "Un complemento educativo entre sesiones, con tu marca, rutas asignadas y cupos para tus pacientes." },
+        { t: "Influencers y creadores sobre recuperación", d: "Pasa de publicar contenido a entregar una herramienta: tu comunidad aprende contigo en tu propia app." },
+        { t: "Terapeutas, consejeros y fundaciones", d: "Material interactivo para tus grupos o programas, sin depender de PDF ni de presentaciones." },
+      ],
+      benefits: [
+        { t: "Confianza", d: "Una herramienta propia, seria y cuidada habla de tu servicio antes que tú. Las lecciones citan sus fuentes y muestran si ya fueron revisadas por profesionales." },
+        { t: "Liderazgo", d: "Te diferencias de quienes solo informan: tu marca entrega una experiencia de aprendizaje que tus pacientes o seguidores usan día a día." },
+        { t: "Complementa tu servicio", d: "El trabajo no se detiene al terminar la sesión o el video. Entre un encuentro y otro, la persona sigue aprendiendo y practicando herramientas." },
+        { t: "Tu espacio, no el del algoritmo", d: "Tu comunidad aprende en una app con tu nombre, no en una red social donde compites por atención." },
+        { t: "Sin instalar nada", d: "Funciona desde el navegador del teléfono o del computador, y se puede agregar a la pantalla de inicio como una app." },
+        { t: "Privacidad que puedes defender", d: "Ves la participación del grupo, nunca la de una persona. Las reflexiones y herramientas de cada usuario son privadas." },
+      ],
+      forUsers: [
+        { t: "Cuatro minutos bastan", d: "Lecciones cortas que se juegan, para avanzar sin agobio." },
+        { t: "Sin rachas ni castigos", d: "Pueden parar un mes y volver: todo sigue donde lo dejaron." },
+        { t: "Sin preguntas invasivas", d: "No se pregunta por consumo, diagnósticos ni recaídas." },
+        { t: "Aprender haciendo", d: "Historias con decisiones, mitos y realidades, y ejercicios para reconocer emociones y pensamientos." },
+      ],
+      includes: [
+        "Tu nombre, tu logotipo y tus colores",
+        "La primera aventura completa: 6 territorios, 30 lecciones y 168 actividades",
+        "Seis formatos de juego para aprender haciendo",
+        "Rutas asignables y administración de cupos",
+        "Vista de participación del grupo, sin datos individuales",
+        "Funciona en teléfono y computador, sin descargas",
+      ],
+      faq: [
+        { q: "¿Reemplaza la terapia o el tratamiento?", a: "No. ReAprende es una plataforma educativa que complementa el acompañamiento profesional. No constituye tratamiento médico ni psicológico." },
+        { q: "¿Puedo ver lo que hace cada paciente o seguidor?", a: "No. Ves la participación del grupo, nunca la de una persona. Eso protege a quien aprende y te da una herramienta que puedes recomendar con tranquilidad." },
+        { q: "¿Mis usuarios tienen que descargar algo?", a: "No. Funciona desde el navegador y se puede agregar a la pantalla de inicio del teléfono." },
+        { q: "¿Puedo probarla antes?", a: "Sí. La lección de prueba no pide registro. Y en la reunión te muestro cómo se vería con tu marca." },
+        { q: "¿Cuánto cuesta?", a: "Desde USD 1.500. El valor final depende de la personalización; te lo confirmo después de conocer tu caso." },
+      ],
+      demoUrl: "https://www.reaprende.app/demo",
+      demoShot: "/projects/reaprende-demo.webp",
+      whatsappText: "Hola Nelson, quiero conversar sobre ReAprende con mi marca.",
+      disclaimer: "ReAprende es una plataforma educativa. Complementa el acompañamiento profesional y no constituye tratamiento médico ni psicológico.",
+    },
+    seo: {
+      title: "ReAprende: web app de recuperación con tu marca",
+      description: "ReAprende: lecciones de 4 minutos que se juegan para comprender la adicción. Ofrécela con tu marca en tu centro o comunidad. Desde USD 1.500.",
     },
   },
   {
